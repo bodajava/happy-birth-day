@@ -1,7 +1,12 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animate, stagger } from "animejs";
+import { Check } from "lucide-react";
 import { ScrollSplitCard, type SplitService } from "@/components/scroll-split-card";
 import { LiquidGlass } from "@/components/liquid-glass";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSplitSectionProps {
   isDark: boolean;
@@ -49,7 +54,25 @@ const HERO_CHAPTERS: [SplitService, SplitService, SplitService] = [
   },
 ];
 
-function MonikaCoverFront({ isDark }: { isDark: boolean }) {
+function useIsDesktop(breakpoint = 768) {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= breakpoint : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${breakpoint}px)`);
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [breakpoint]);
+
+  return isDesktop;
+}
+
+/** Desktop 12-column unified cover artwork for ScrollSplitCard (no backdrop-filter inside 3D face for Safari safety) */
+function MonikaDesktopCoverFront({ isDark }: { isDark: boolean }) {
+  const plateBg = isDark ? "rgba(29, 28, 58, 0.9)" : "rgba(251, 247, 234, 0.92)";
   return (
     <div
       className="relative w-full h-full overflow-hidden select-none"
@@ -60,16 +83,13 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
         color: "var(--foreground)",
       }}
     >
-      {/* Halftone dot screen texture across the cover */}
+      {/* Halftone dot screen texture */}
       <div
         className="absolute inset-0 pointer-events-none opacity-80"
-        style={{
-          backgroundImage: "var(--grain)",
-          backgroundSize: "6px 6px",
-        }}
+        style={{ backgroundImage: "var(--grain)", backgroundSize: "6px 6px" }}
       />
 
-      {/* Misregistered Fluorescent Pink geometric press drum shape */}
+      {/* Misregistered Fluorescent Pink press block */}
       <div
         className="absolute -left-10 -bottom-16 w-[48%] h-[68%] rounded-[4px] pointer-events-none"
         style={{
@@ -77,14 +97,9 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
           transform: "rotate(-4deg)",
         }}
       />
-      {/* Riso Blue outline offset by 4px for genuine misregistration */}
       <div
         className="absolute -left-9 -bottom-14 w-[48%] h-[68%] rounded-[4px] pointer-events-none border-2"
-        style={{
-          borderColor: "var(--primary)",
-          transform: "rotate(-4deg)",
-          opacity: 0.65,
-        }}
+        style={{ borderColor: "var(--primary)", transform: "rotate(-4deg)", opacity: 0.65 }}
       />
 
       {/* Giant Background Numeral "18" */}
@@ -92,7 +107,7 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
         aria-hidden="true"
         className="absolute -left-2 top-[12%] font-heading font-extrabold leading-none pointer-events-none"
         style={{
-          fontSize: "clamp(130px, 24vw, 290px)",
+          fontSize: "clamp(150px, 22vw, 290px)",
           letterSpacing: "-0.06em",
           color: isDark ? "rgba(244, 237, 220, 0.08)" : "rgba(29, 58, 168, 0.09)",
         }}
@@ -100,36 +115,90 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
         18
       </div>
 
-      {/* Cover layout: Stacked editorial on mobile (<640px), 12-col zine spread on desktop */}
-      <div className="relative z-10 w-full h-full flex flex-col sm:grid sm:grid-cols-12 items-stretch p-3.5 sm:p-7 gap-3 sm:gap-5">
-        {/* Top colophon strip spanning full width */}
+      <div className="relative z-10 w-full h-full grid grid-cols-12 items-stretch p-7 gap-5">
         <div
-          className="sm:col-span-12 flex items-center justify-between border-b-2 pb-2 self-start w-full shrink-0"
+          className="col-span-12 flex items-center justify-between border-b-2 pb-2.5 self-start"
           style={{ borderColor: "var(--primary)" }}
         >
-          <span className="font-code text-[10px] sm:text-xs tracking-[0.1em] uppercase font-medium">
-            RISO ZINE · ISSUE NO. 18
+          <span className="font-code text-xs tracking-[0.12em] uppercase font-medium">
+            RISOGRAPH ZINE · ISSUE NO. 18
           </span>
-          <span className="hidden sm:inline font-code text-[11px] tracking-[0.1em] uppercase opacity-80">
+          <span className="font-code text-[11px] tracking-[0.1em] uppercase opacity-80">
             31 DECEMBER · NEW YEAR&apos;S EVE EDITION
           </span>
           <span
-            className="font-code text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 uppercase font-medium"
-            style={{
-              background: "var(--primary)",
-              color: "var(--primary-foreground)",
-            }}
+            className="font-code text-xs px-3 py-1 uppercase font-medium"
+            style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
           >
             #05 APPROVED
           </span>
         </div>
 
-        {/* Portrait Frame: Top on mobile, Right side on desktop */}
-        <div className="order-1 sm:order-2 sm:col-span-5 flex items-center justify-center relative h-[46%] sm:h-auto shrink-0 sm:py-1">
-          <div className="relative w-full h-full sm:max-h-[340px]">
-            {/* Misregistered Pink offset plate behind photo */}
+        <div className="col-span-7 flex flex-col justify-between py-2 min-w-0">
+          <div className="space-y-2">
             <div
-              className="absolute inset-0 translate-x-[5px] translate-y-[5px] sm:translate-x-[6px] sm:translate-y-[6px] rounded-[4px]"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-current/40"
+              style={{ background: plateBg }}
+            >
+              <span className="w-2 h-2 rounded-full" style={{ background: "var(--accent)" }} />
+              <span className="font-code text-[11px] uppercase tracking-widest">
+                Turning Eighteen
+              </span>
+            </div>
+
+            <div className="relative pt-1">
+              <div
+                aria-hidden="true"
+                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                style={{
+                  fontSize: "clamp(54px, 7.2vw, 94px)",
+                  color: "var(--accent)",
+                  opacity: isDark ? 0.65 : 0.85,
+                }}
+              >
+                MONIKA
+              </div>
+              <div
+                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] relative"
+                style={{
+                  fontSize: "clamp(54px, 7.2vw, 94px)",
+                  color: "var(--foreground)",
+                }}
+              >
+                MONIKA
+              </div>
+            </div>
+
+            <p className="font-body text-base max-w-[34ch] leading-snug opacity-90 pt-1">
+              Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the
+              very last night of the year.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {[
+              { k: "DATE", v: "31.12" },
+              { k: "CHAPTER", v: "NO. 18" },
+              { k: "VIP GUEST", v: "JUDE #5" },
+            ].map((item) => (
+              <div
+                key={item.k}
+                className="px-3.5 py-2 border"
+                style={{ background: plateBg, borderColor: "var(--primary)" }}
+              >
+                <div className="font-code text-[9px] uppercase tracking-widest opacity-70">
+                  {item.k}
+                </div>
+                <div className="font-heading font-extrabold text-lg leading-tight">{item.v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="col-span-5 flex items-center justify-center relative py-1">
+          <div className="relative w-full h-full max-h-[340px]">
+            <div
+              className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-[4px]"
               style={{ background: "var(--accent)", opacity: 0.85 }}
             />
             <div
@@ -141,11 +210,10 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
                 alt="Monika turning 18 cover portrait"
                 className="w-full h-full object-cover object-center"
               />
-              {/* Subtle edge glass label inside portrait */}
               <div
-                className="absolute bottom-2 left-2 right-2 px-3 py-1.5 backdrop-blur-md border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
+                className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-2 border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
                 style={{
-                  background: isDark ? "rgba(21,20,43,0.72)" : "rgba(251,247,234,0.85)",
+                  background: plateBg,
                   borderColor: "var(--primary)",
                   color: "var(--foreground)",
                 }}
@@ -156,101 +224,243 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
 
-        {/* Editorial Typography Block: Below photo on mobile, Left side on desktop */}
-        <div className="order-2 sm:order-1 sm:col-span-7 flex flex-col justify-between flex-1 py-0.5 sm:py-2 min-w-0">
-          <div className="space-y-1.5 sm:space-y-2">
+/** Dedicated Mobile (<768px) Editorial Hero — 100% readable, zero clipping, zero iOS 3D bleed-through */
+function MobileEditorialHero({ isDark }: { isDark: boolean }) {
+  const mobileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".mobile-chapter-card", {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.14,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".mobile-chapters-stack",
+          start: "top 86%",
+          once: true,
+        },
+      });
+    }, mobileRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={mobileRef} className="riso-container pt-24 pb-12 space-y-10">
+      {/* Intro Heading */}
+      <div className="flex flex-col items-center text-center gap-3">
+        <LiquidGlass
+          variant="regular"
+          tone={isDark ? "dark" : "light"}
+          radius="capsule"
+          bezel={12}
+          tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+          className="lg-badge-pill"
+        >
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ background: isDark ? "#1a0f2e" : "#ffb7d9" }}
+          />
+          <span className="type-label text-[11px]">DEC 31 · COLLECTOR&apos;S ISSUE NO. 18</span>
+        </LiquidGlass>
+
+        <h1 className="type-h1 text-foreground">Happy 18th, Monika.</h1>
+      </div>
+
+      {/* Full-Height Mobile Zine Cover Card */}
+      <article className="riso-glass-panel p-4 sm:p-6 space-y-4 overflow-hidden">
+        <div
+          className="flex items-center justify-between gap-2 pb-2.5 border-b-2"
+          style={{ borderColor: "var(--primary)" }}
+        >
+          <span className="font-code text-[11px] uppercase tracking-wider font-medium">
+            RISO ZINE · ISSUE NO. 18
+          </span>
+          <span
+            className="font-code text-[10px] px-2.5 py-1 uppercase font-medium"
+            style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
+          >
+            #05 APPROVED
+          </span>
+        </div>
+
+        {/* Cover Portrait */}
+        <div className="relative pr-1.5 pb-1.5">
+          <div
+            className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-[4px]"
+            style={{ background: "var(--accent)", opacity: 0.88 }}
+          />
+          <div
+            className="relative rounded-[4px] overflow-hidden border-2 aspect-[4/3]"
+            style={{ borderColor: "var(--primary)" }}
+          >
+            <img
+              src="/images/monika-1.jpg"
+              alt="Monika turning 18 cover portrait"
+              className="w-full h-full object-cover object-center"
+            />
             <div
-              className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 border border-current/40 backdrop-blur-md"
-              style={{ background: "var(--glass-surface)" }}
-            >
-              <span className="w-2 h-2 rounded-full" style={{ background: "var(--accent)" }} />
-              <span className="font-code text-[10px] sm:text-[11px] uppercase tracking-widest">
-                Turning Eighteen
-              </span>
-            </div>
-
-            <div className="relative pt-0.5 sm:pt-1">
-              <div
-                aria-hidden="true"
-                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
-                style={{
-                  fontSize: "clamp(38px, 7.6vw, 96px)",
-                  color: "var(--accent)",
-                  opacity: isDark ? 0.65 : 0.85,
-                }}
-              >
-                MONIKA
-              </div>
-              <div
-                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] relative"
-                style={{
-                  fontSize: "clamp(38px, 7.6vw, 96px)",
-                  color: "var(--foreground)",
-                }}
-              >
-                MONIKA
-              </div>
-            </div>
-
-            <p className="hidden sm:block font-body text-sm sm:text-base max-w-[34ch] leading-snug opacity-90 pt-1">
-              Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the
-              very last night of the year.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
-            <div
-              className="px-3 py-1.5 sm:px-3.5 sm:py-2 border backdrop-blur-md"
+              className="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
               style={{
-                background: "var(--glass-surface-strong)",
+                background: isDark ? "rgba(21,20,43,0.88)" : "rgba(251,247,234,0.92)",
                 borderColor: "var(--primary)",
+                color: "var(--foreground)",
               }}
             >
-              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">DATE</div>
-              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
-                31.12
-              </div>
-            </div>
-            <div
-              className="px-3 py-1.5 sm:px-3.5 sm:py-2 border backdrop-blur-md"
-              style={{
-                background: "var(--glass-surface-strong)",
-                borderColor: "var(--primary)",
-              }}
-            >
-              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">
-                CHAPTER
-              </div>
-              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
-                NO. 18
-              </div>
-            </div>
-            <div
-              className="px-3 py-1.5 sm:px-3.5 sm:py-2 border backdrop-blur-md"
-              style={{
-                background: "var(--glass-surface-strong)",
-                borderColor: "var(--primary)",
-              }}
-            >
-              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">
-                VIP GUEST
-              </div>
-              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
-                JUDE #5
-              </div>
+              <span>COVER STAR</span>
+              <span>31 / 12</span>
             </div>
           </div>
         </div>
+
+        {/* Cover Editorial Typography */}
+        <div className="space-y-3 pt-1">
+          <span className="badge badge-soft" data-tone="pink">
+            TURNING EIGHTEEN · 31 DECEMBER
+          </span>
+
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="font-heading font-extrabold uppercase leading-[0.9] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
+              style={{
+                fontSize: "clamp(46px, 14vw, 64px)",
+                color: "var(--accent)",
+                opacity: isDark ? 0.65 : 0.85,
+              }}
+            >
+              MONIKA
+            </div>
+            <div
+              className="font-heading font-extrabold uppercase leading-[0.9] tracking-[-0.045em] relative"
+              style={{
+                fontSize: "clamp(46px, 14vw, 64px)",
+                color: "var(--foreground)",
+              }}
+            >
+              MONIKA
+            </div>
+          </div>
+
+          <p className="type-small text-muted-foreground leading-relaxed">
+            Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the very
+            last night of the year.
+          </p>
+
+          <div className="grid grid-cols-3 gap-2 pt-1">
+            {[
+              { k: "DATE", v: "31.12" },
+              { k: "CHAPTER", v: "NO. 18" },
+              { k: "VIP GUEST", v: "JUDE #5" },
+            ].map((item) => (
+              <div
+                key={item.k}
+                className="px-2.5 py-2 border-2 text-center"
+                style={{
+                  background: "var(--card)",
+                  borderColor: "var(--primary)",
+                }}
+              >
+                <div className="font-code text-[9px] uppercase tracking-wider opacity-70">
+                  {item.k}
+                </div>
+                <div className="font-heading font-extrabold text-sm leading-tight mt-0.5">
+                  {item.v}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      {/* Three Full Chapters Header */}
+      <div className="text-center space-y-2.5 pt-2">
+        <span className="badge badge-solid" data-tone="pink">
+          THREE CHAPTERS · ONE ICONIC NIGHT
+        </span>
+        <h2 className="type-h1 text-foreground">Eighteen starts at midnight.</h2>
+      </div>
+
+      {/* Three Full-Height, 100% Unclipped Chapter Cards */}
+      <div className="mobile-chapters-stack space-y-5">
+        {HERO_CHAPTERS.map((ch, idx) => (
+          <article
+            key={ch.kicker}
+            className="mobile-chapter-card riso-glass-panel p-5 sm:p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="inline-flex items-center justify-center h-7 px-3 rounded-full font-code text-xs font-medium"
+                  style={{
+                    background: "var(--foreground)",
+                    color: "var(--background)",
+                  }}
+                >
+                  0{idx + 1}
+                </span>
+                <span className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full inline-block shrink-0"
+                    style={{ background: ch.accent }}
+                  />
+                  {ch.kicker}
+                </span>
+              </div>
+
+              {ch.glyph && (
+                <span
+                  className="font-heading font-extrabold text-2xl leading-none tracking-tight"
+                  style={{ color: ch.accent }}
+                >
+                  {ch.glyph}
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="type-h2">{ch.title}</h3>
+              <p className="type-small text-muted-foreground leading-relaxed">{ch.body}</p>
+            </div>
+
+            <ul className="space-y-2 pt-1">
+              {ch.points.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5 type-small font-medium">
+                  <Check
+                    className="w-4 h-4 shrink-0 mt-0.5"
+                    style={{ color: ch.accent }}
+                    strokeWidth={2.5}
+                  />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div
+              className="pt-3 border-t border-dashed font-code text-[11px] uppercase tracking-wider opacity-80"
+              style={{ borderColor: "var(--border)" }}
+            >
+              {ch.meta}
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   );
 }
 
 export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
+  const isDesktop = useIsDesktop(768);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    if (!isDesktop) return;
     const el = titleRef.current;
     if (!el) return;
     const chars = el.querySelectorAll(".hero-char");
@@ -264,64 +474,71 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
     return () => {
       anim.pause();
     };
-  }, []);
+  }, [isDesktop]);
 
   const headline = "Happy 18th, Monika.";
 
   return (
     <section id="cover" className="relative z-10">
-      <ScrollSplitCard
-        className="monika-hero-split"
-        style={
-          {
-            "--fd-ssc-bg": "transparent",
-            "--fd-ssc-back": "var(--card)",
-            "--fd-ssc-ink": "var(--foreground)",
-            "--fd-ssc-muted": "var(--muted-foreground)",
-          } as CSSProperties
-        }
-        length={2.9}
-        cue="Scroll to split & flip"
-        front={<MonikaCoverFront isDark={isDark} />}
-        services={HERO_CHAPTERS}
-        intro={
-          <div className="flex flex-col items-center gap-2.5">
-            <LiquidGlass
-              variant="regular"
-              tone={isDark ? "dark" : "light"}
-              radius="capsule"
-              bezel={12}
-              tint={isDark ? "#ff6fb5" : "#1d3aa8"}
-              className="lg-badge-pill"
-            >
-              <span
-                className="w-2 h-2 rounded-full shrink-0"
-                style={{ background: isDark ? "#1a0f2e" : "#ffb7d9" }}
-              />
-              <span className="type-label">DEC 31 · COLLECTOR&apos;S ISSUE NO. 18</span>
-            </LiquidGlass>
-            <h1 ref={titleRef} className="type-h1 text-foreground flex flex-wrap justify-center gap-x-[0.26em]">
-              {headline.split(" ").map((word, wIdx) => (
-                <span key={wIdx} className="inline-block whitespace-nowrap">
-                  {word.split("").map((ch, cIdx) => (
-                    <span key={cIdx} className="hero-char inline-block">
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </h1>
-          </div>
-        }
-        outro={
-          <div className="flex flex-col items-center gap-2">
-            <span className="badge badge-solid" data-tone="pink">
-              THREE CHAPTERS · ONE ICONIC NIGHT
-            </span>
-            <h2 className="type-h1 text-foreground">Eighteen starts at midnight.</h2>
-          </div>
-        }
-      />
+      {isDesktop ? (
+        <ScrollSplitCard
+          className="monika-hero-split"
+          style={
+            {
+              "--fd-ssc-bg": "transparent",
+              "--fd-ssc-back": "var(--card)",
+              "--fd-ssc-ink": "var(--foreground)",
+              "--fd-ssc-muted": "var(--muted-foreground)",
+            } as CSSProperties
+          }
+          length={2.9}
+          cue="Scroll to split & flip"
+          front={<MonikaDesktopCoverFront isDark={isDark} />}
+          services={HERO_CHAPTERS}
+          intro={
+            <div className="flex flex-col items-center gap-2.5">
+              <LiquidGlass
+                variant="regular"
+                tone={isDark ? "dark" : "light"}
+                radius="capsule"
+                bezel={12}
+                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                className="lg-badge-pill"
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ background: isDark ? "#1a0f2e" : "#ffb7d9" }}
+                />
+                <span className="type-label">DEC 31 · COLLECTOR&apos;S ISSUE NO. 18</span>
+              </LiquidGlass>
+              <h1
+                ref={titleRef}
+                className="type-h1 text-foreground flex flex-wrap justify-center gap-x-[0.26em]"
+              >
+                {headline.split(" ").map((word, wIdx) => (
+                  <span key={wIdx} className="inline-block whitespace-nowrap">
+                    {word.split("").map((ch, cIdx) => (
+                      <span key={cIdx} className="hero-char inline-block">
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </h1>
+            </div>
+          }
+          outro={
+            <div className="flex flex-col items-center gap-2">
+              <span className="badge badge-solid" data-tone="pink">
+                THREE CHAPTERS · ONE ICONIC NIGHT
+              </span>
+              <h2 className="type-h1 text-foreground">Eighteen starts at midnight.</h2>
+            </div>
+          }
+        />
+      ) : (
+        <MobileEditorialHero isDark={isDark} />
+      )}
     </section>
   );
 }

@@ -163,7 +163,7 @@ export const JUDE_PHOTOS = [
     id: "fc25",
     label: "Riso Blue Fit",
     src: "/images/jude-fc25.jpg",
-    tag: "ROYAL BLUE EDITION · FC25",
+    tag: "ROYAL BLUE · FC25",
     caption: "Matching Monika's Risograph Blue palette — certified iconic.",
   },
   {

@@ -107,8 +107,8 @@ export function ScrollSplitCard({
       } else {
         gap = Math.round(Math.min(32, w * 0.022));
         R = 26;
-        W = Math.min(1000, w - 96 - gap * 2);
-        H = Math.min(h * 0.58, W * 0.6);
+        W = Math.min(1020, w - 80 - gap * 2);
+        H = Math.min(h * 0.64, Math.max(460, W * 0.54));
       }
       cd.style.width = `${Math.round(W)}px`;
       cd.style.height = `${Math.round(H)}px`;

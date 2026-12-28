@@ -865,6 +865,7 @@
     rgba(255, 122, 184, 0.1) 100%
   );
   border: 2px solid var(--primary);
+  padding: clamp(16px, 2vw, 26px);
   transform: rotateY(180deg) translateZ(1px);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
@@ -872,6 +873,36 @@
     inset 0 1px 0 var(--glass-rim),
     var(--shadow-md),
     0 24px 54px -26px rgba(26, 42, 122, 0.22);
+}
+
+.fd-ssc.monika-hero-split .fd-ssc-glyph {
+  margin: 12px 0 4px;
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 800;
+}
+
+.fd-ssc.monika-hero-split .fd-ssc-title {
+  margin: 8px 0 8px;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  line-height: 1.1;
+}
+
+.fd-ssc.monika-hero-split .fd-ssc-body {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.44;
+}
+
+.fd-ssc.monika-hero-split .fd-ssc-points {
+  margin: 12px 0 0;
+  gap: 6px;
+}
+
+.fd-ssc.monika-hero-split .fd-ssc-meta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--foreground);
 }
 
 .dark .fd-ssc.monika-hero-split .fd-ssc-back {
