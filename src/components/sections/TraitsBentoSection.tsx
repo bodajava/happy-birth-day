@@ -1,11 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Clock, Heart, Sparkles, Star, Trophy } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Clock, Heart } from "lucide-react";
 import { LiquidGlass } from "@/components/liquid-glass";
-import { MONIKA_TRAITS, type TraitCard } from "@/data/monika";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface TraitsBentoSectionProps {
   isDark: boolean;
@@ -24,7 +19,14 @@ function getBirthdayCountdown(): CountdownState {
   const now = new Date();
   const isDec31 = now.getMonth() === 11 && now.getDate() === 31;
   if (isDec31) {
-    return { isBirthdayToday: true, days: 0, hours: 0, minutes: 0, seconds: 0, targetYear: now.getFullYear() };
+    return {
+      isBirthdayToday: true,
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      targetYear: now.getFullYear(),
+    };
   }
   const targetYear = now.getFullYear();
   const target = new Date(targetYear, 11, 31, 0, 0, 0);
@@ -39,22 +41,7 @@ function getBirthdayCountdown(): CountdownState {
   };
 }
 
-const ICONS: Record<TraitCard["accent"], typeof Sparkles> = {
-  pink: Sparkles,
-  primary: Heart,
-  violet: Star,
-  teal: Trophy,
-};
-
-const ICON_GRADIENTS: Record<TraitCard["accent"], string> = {
-  pink: "linear-gradient(135deg, #ff8ac4, #e84c96)",
-  primary: "linear-gradient(135deg, #f05ca3, #c92772)",
-  violet: "linear-gradient(135deg, #e09eff, #b75be0)",
-  teal: "linear-gradient(135deg, #ffb6c9, #e8589a)",
-};
-
 export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null);
   const [countdown, setCountdown] = useState<CountdownState>(getBirthdayCountdown);
 
   useEffect(() => {
@@ -62,30 +49,16 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
     return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".trait-bento-card", {
-        y: 18,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".trait-bento-grid", start: "top 86%", once: true },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
   const marqueeItems = [
     "HAPPY 18TH MONIKA ♡",
-    "31 DECEMBER PRINCESS",
-    "SWEET EIGHTEEN ERA",
-    "JUDE BELLINGHAM #5 FAN",
-    "BUON COMPLEANNO BELLISSIMA",
+    "31 DECEMBER",
+    "WELL, LOOK WHO'S FINALLY 18",
+    "BUON COMPLEANNO MONIKA 🇮🇹",
+    "SWEET EIGHTEEN ♡",
   ];
 
   return (
-    <section id="story" ref={sectionRef} className="relative z-10">
+    <section className="relative z-10">
       {/* Silky Pink Ribbon Ticker */}
       <div
         className="border-y overflow-hidden py-2.5 select-none"
@@ -109,9 +82,9 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
         </div>
       </div>
 
-      <div className="riso-section riso-container space-y-5">
-        {/* Compact Countdown Banner */}
-        <div className="riso-glass-panel p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* Compact Live 31.12 Countdown */}
+      <div className="riso-section riso-container !pb-2">
+        <div className="riso-glass-panel p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 max-w-4xl mx-auto">
           <div className="flex items-center gap-3">
             <div
               className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 text-white"
@@ -128,7 +101,7 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
               <div className="type-h3 text-lg">
                 {countdown.isBirthdayToday
                   ? "Happy 18th Birthday, Monika! ♡"
-                  : "Until Monika turns 18"}
+                  : "Until Monika officially turns 18"}
               </div>
             </div>
           </div>
@@ -175,37 +148,6 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
               ))}
             </div>
           )}
-        </div>
-
-        {/* Compact 4-up Highlight Row */}
-        <div className="trait-bento-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {MONIKA_TRAITS.map((item) => {
-            const Icon = ICONS[item.accent];
-            return (
-              <div
-                key={item.id}
-                className="trait-bento-card riso-glass-panel riso-glass-interactive p-5 flex flex-col justify-between gap-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="badge badge-soft !min-h-[24px] !py-1 !px-2.5 !text-[10px]" data-tone="pink">
-                    {item.stamp}
-                  </span>
-                  <div
-                    className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-white"
-                    style={{ background: ICON_GRADIENTS[item.accent] }}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="type-h3 text-[17px] leading-snug mb-1.5">{item.title}</h3>
-                  <p className="type-small text-[13.5px] text-muted-foreground leading-snug">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>

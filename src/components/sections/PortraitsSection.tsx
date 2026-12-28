@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronLeft, ChevronRight, Maximize2, Sparkles, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, X } from "lucide-react";
 import { LiquidGlass } from "@/components/liquid-glass";
 import { PORTRAIT_FRAMES, type PortraitFrame } from "@/data/monika";
 
@@ -56,20 +56,12 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
 
   return (
     <section id="frames" ref={sectionRef} className="riso-section riso-container relative z-10">
-      <div className="folio-rule">
-        <span className="badge badge-solid">PHOTOS ♡</span>
-        <span className="type-label text-muted-foreground">SIX PRETTY FRAMES OF MONIKA</span>
-        <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-          TAP ANY PHOTO TO VIEW FULLSCREEN
-        </span>
-      </div>
-
-      {/* Compact Header + Original Glow / Blush Film Toggle */}
+      {/* Header + Filter Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <h2 className="type-h1">
-          Monika&apos;s{" "}
+          6 mogging pics of{" "}
           <span className="italic" style={{ color: "var(--primary)" }}>
-            Gallery.
+            our baddie
           </span>
         </h2>
 
@@ -110,7 +102,7 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
         </LiquidGlass>
       </div>
 
-      {/* Clean Compact 6-Photo Grid (2x3 mobile, 3x2 desktop!) */}
+      {/* Pure 6-Photo Grid — Zero extra text, just photos + "m o n i k a" */}
       <div className="gallery-grid grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
         {PORTRAIT_FRAMES.map((frame, idx) => (
           <article
@@ -126,63 +118,47 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
             >
               <img
                 src={frame.src}
-                alt={`${frame.title} — Monika`}
+                alt="m o n i k a"
                 className={`w-full h-full object-cover ${
                   frame.orientation === "portrait" ? "object-top" : "object-center"
                 } transition-transform duration-500 group-hover:scale-[1.05]`}
               />
-              <span
-                className="absolute top-2 left-2 z-10 px-2.5 py-0.5 rounded-full text-[9.5px] font-semibold uppercase tracking-wider backdrop-blur-md border"
-                style={{
-                  background: "var(--glass-surface-strong)",
-                  borderColor: "rgba(255, 255, 255, 0.85)",
-                  color: "var(--primary)",
-                }}
-              >
-                0{idx + 1} / 06
-              </span>
-              <span
-                className="absolute bottom-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center backdrop-blur-md text-white"
-                style={{ background: "rgba(40, 12, 32, 0.45)" }}
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-              </span>
             </div>
 
-            <div className="px-1">
-              <h3 className="font-heading font-bold text-sm sm:text-base leading-tight truncate">
-                {frame.title}
-              </h3>
-              <p className="text-[11.5px] sm:text-xs text-muted-foreground truncate mt-0.5">
-                {frame.subtitle}
-              </p>
+            <div
+              className="text-center font-heading italic text-sm sm:text-base tracking-[0.42em] pl-[0.42em] lowercase py-0.5"
+              style={{ color: "var(--primary)" }}
+            >
+              monika
             </div>
           </article>
         ))}
       </div>
 
-      {/* Fullscreen Liquid Glass Lightbox */}
+      {/* Clean Fullscreen Lightbox (just photo + "m o n i k a" + Prev/Next) */}
       {lightboxFrame && lightboxIdx !== null && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-8"
           style={{
-            background: "rgba(38, 12, 32, 0.72)",
+            background: "rgba(38, 12, 32, 0.76)",
             backdropFilter: "blur(16px)",
           }}
           onClick={() => setLightboxIdx(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={lightboxFrame.title}
+          aria-label="Monika photo"
         >
           <div
             className="riso-glass-panel max-w-3xl w-full p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 mb-4">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="badge badge-solid shrink-0">{lightboxFrame.folio}</span>
-                <span className="type-h3 truncate">{lightboxFrame.title}</span>
-              </div>
+              <span
+                className="font-heading italic text-lg tracking-[0.42em] lowercase"
+                style={{ color: "var(--primary)" }}
+              >
+                monika
+              </span>
               <button
                 type="button"
                 onClick={() => setLightboxIdx(null)}
@@ -194,40 +170,37 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
             </div>
 
             <div
-              className={`rounded-[20px] overflow-hidden border-2 max-h-[62vh] flex items-center justify-center bg-black/10 riso-duotone-wrap ${
+              className={`rounded-[20px] overflow-hidden border-2 max-h-[66vh] flex items-center justify-center bg-black/10 riso-duotone-wrap ${
                 blushFilter ? "is-duotone" : ""
               }`}
               style={{ borderColor: "rgba(255, 255, 255, 0.8)" }}
             >
               <img
                 src={lightboxFrame.src}
-                alt={lightboxFrame.title}
-                className="w-full h-full max-h-[62vh] object-contain"
+                alt="m o n i k a"
+                className="w-full h-full max-h-[66vh] object-contain"
               />
             </div>
 
-            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="type-small text-muted-foreground">{lightboxFrame.caption}</p>
-              <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIdx(
-                      (lightboxIdx - 1 + PORTRAIT_FRAMES.length) % PORTRAIT_FRAMES.length
-                    )
-                  }
-                  className="btn btn-outline !min-h-[40px] !py-2 !px-4 !text-xs"
-                >
-                  <ChevronLeft className="w-4 h-4" /> Prev
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx((lightboxIdx + 1) % PORTRAIT_FRAMES.length)}
-                  className="btn btn-primary !min-h-[40px] !py-2 !px-4 !text-xs"
-                >
-                  Next <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+            <div className="mt-4 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIdx(
+                    (lightboxIdx - 1 + PORTRAIT_FRAMES.length) % PORTRAIT_FRAMES.length
+                  )
+                }
+                className="btn btn-outline !min-h-[40px] !py-2 !px-4 !text-xs"
+              >
+                <ChevronLeft className="w-4 h-4" /> Prev
+              </button>
+              <button
+                type="button"
+                onClick={() => setLightboxIdx((lightboxIdx + 1) % PORTRAIT_FRAMES.length)}
+                className="btn btn-primary !min-h-[40px] !py-2 !px-4 !text-xs"
+              >
+                Next <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>

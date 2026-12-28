@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   Camera,
   Cake,
   Heart,
@@ -21,7 +20,7 @@ import {
 } from "@/components/glass-toolbar";
 import { LiquidGlass } from "@/components/liquid-glass";
 
-export type SectionId = "cover" | "story" | "frames" | "jude" | "wishes" | "finale";
+export type SectionId = "cover" | "frames" | "jude" | "wishes" | "finale";
 
 interface FloatingNavProps {
   activeSection: SectionId;
@@ -36,7 +35,6 @@ interface FloatingNavProps {
 
 const NAV_ITEMS: { id: SectionId; label: string; short: string; icon: typeof Sparkles }[] = [
   { id: "cover", label: "Cover", short: "Cover", icon: Sparkles },
-  { id: "story", label: "Sweet 18", short: "Story", icon: BookOpen },
   { id: "frames", label: "Photos", short: "Photos", icon: Camera },
   { id: "jude", label: "VIP Guests", short: "VIPs ♡", icon: Trophy },
   { id: "wishes", label: "Wishes", short: "Wishes", icon: Heart },

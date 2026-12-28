@@ -17,7 +17,7 @@ import { installGlobalClickSounds, setSfxMuted } from "@/lib/sound";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECTION_IDS: SectionId[] = ["cover", "story", "frames", "jude", "wishes", "finale"];
+const SECTION_IDS: SectionId[] = ["cover", "frames", "jude", "wishes", "finale"];
 const TARGET_MUSIC_VOLUME = 0.42;
 
 export function App() {
