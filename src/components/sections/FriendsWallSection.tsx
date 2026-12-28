@@ -296,9 +296,9 @@ export function FriendsWallSection({
       </div>
 
       {/* PART A: Featured Love Letter */}
-      <article className="featured-letter-card riso-glass-panel p-7 sm:p-11 mb-16 relative overflow-hidden">
+      <article className="featured-letter-card riso-glass-panel p-6 sm:p-8 mb-9 relative overflow-hidden">
         <div
-          className="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b"
+          className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b"
           style={{ borderColor: "var(--border)" }}
         >
           <span className="badge badge-soft" data-tone="pink">
@@ -309,7 +309,7 @@ export function FriendsWallSection({
           </span>
         </div>
 
-        <div className="max-w-[62ch] mx-auto space-y-5">
+        <div className="max-w-[62ch] mx-auto space-y-3.5">
           <h2 className="type-h2 italic" style={{ color: "var(--primary)" }}>
             {FEATURED_LETTER.greeting}
           </h2>
@@ -597,7 +597,7 @@ export function FriendsWallSection({
 
       {/* Friends' Wishes Grid OR Clean Empty State (Zero Fake Comments) */}
       {filteredMessages.length === 0 ? (
-        <div className="riso-glass-panel p-10 sm:p-14 text-center space-y-5">
+        <div className="riso-glass-panel p-7 sm:p-9 text-center space-y-4">
           <div className="flex justify-center">
             <span className="badge badge-soft" data-tone="pink">
               <Sparkles className="w-3.5 h-3.5" /> READY FOR REAL NOTES ♡

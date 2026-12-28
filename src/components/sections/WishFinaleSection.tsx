@@ -69,7 +69,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
   };
 
   return (
-    <section id="finale" className="riso-section riso-container relative z-10 pb-28 sm:pb-20">
+    <section id="finale" className="riso-section riso-container relative z-10 pb-24 sm:pb-14">
       <div className="folio-rule">
         <span className="badge badge-solid" data-tone="pink">
           CHAPTER 06
@@ -81,9 +81,9 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
       </div>
 
       {/* Main Pink Liquid Glass 18 Candles & Wish Jar Card */}
-      <div className="riso-glass-panel p-8 sm:p-12 text-center relative overflow-hidden">
+      <div className="riso-glass-panel p-6 sm:p-9 text-center relative overflow-hidden">
         {/* Interactive Pastel Pink "18" Candles */}
-        <div ref={flamesRef} className="mx-auto mb-6 flex items-end justify-center gap-6 sm:gap-10">
+        <div ref={flamesRef} className="mx-auto mb-4 flex items-end justify-center gap-6 sm:gap-8">
           {["1", "8"].map((digit, i) => (
             <div key={digit} className="flex flex-col items-center">
               <div className="h-14 flex items-end justify-center mb-1 relative">
@@ -123,7 +123,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 <div
                   className="font-heading italic font-bold leading-none select-none"
                   style={{
-                    fontSize: "clamp(78px, 15vw, 128px)",
+                    fontSize: "clamp(64px, 12vw, 96px)",
                     background: "linear-gradient(180deg, #ff7ab8 0%, #d6337c 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -162,7 +162,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-7">
           {!candlesBlown ? (
             <LiquidGlass
               as="button"
@@ -237,7 +237,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
 
       {/* Sweet Romantic Footer */}
       <footer
-        className="mt-14 pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-medium text-muted-foreground"
+        className="mt-8 pt-5 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-medium text-muted-foreground"
         style={{ borderColor: "var(--border)" }}
       >
         <div className="inline-flex items-center gap-1.5">

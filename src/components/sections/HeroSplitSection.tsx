@@ -250,31 +250,14 @@ function MonikaDesktopCoverFront({ isDark }: { isDark: boolean }) {
   );
 }
 
-/** Dedicated Mobile (<768px) Dreamy Pink Hero — 100% full text, zero clipping */
+/** Dedicated Mobile (<768px) Dreamy Pink Hero — compact, full text, zero clipping */
 function MobileEditorialHero({ isDark }: { isDark: boolean }) {
-  const mobileRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".mobile-chapter-card", {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.14,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".mobile-chapters-stack",
-          start: "top 86%",
-          once: true,
-        },
-      });
-    }, mobileRef);
-    return () => ctx.revert();
-  }, []);
+  const [activeChapter, setActiveChapter] = useState(0);
+  const ch = HERO_CHAPTERS[activeChapter];
 
   return (
-    <div ref={mobileRef} className="riso-container pt-24 pb-12 space-y-9">
-      <div className="flex flex-col items-center text-center gap-3">
+    <div className="riso-container pt-20 pb-6 space-y-6">
+      <div className="flex flex-col items-center text-center gap-2">
         <LiquidGlass
           variant="regular"
           tone={isDark ? "dark" : "light"}
@@ -292,175 +275,120 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
         </h1>
       </div>
 
-      {/* Full-Height Plush Pink Mobile Cover Card */}
-      <article className="riso-glass-panel p-4 sm:p-6 space-y-4 overflow-hidden">
-        <div
-          className="flex items-center justify-between gap-2 pb-3 border-b"
-          style={{ borderColor: "var(--border)" }}
-        >
-          <span
-            className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider"
-            style={{ color: "var(--primary)" }}
-          >
-            <DelicateBowMark className="w-6 h-4" /> SWEET EIGHTEEN
-          </span>
-          <span className="badge badge-solid !min-h-[24px] !py-1 !px-3 !text-[10px]">
-            #05 VIP ♡
-          </span>
-        </div>
-
-        {/* Cover Portrait */}
-        <div className="relative">
+      {/* Compact Plush Pink Mobile Cover Card */}
+      <article className="riso-glass-panel p-4 space-y-3.5 overflow-hidden">
+        <div className="relative rounded-[18px] overflow-hidden border-2 aspect-[16/10]" style={{ borderColor: "rgba(255, 255, 255, 0.9)" }}>
+          <img
+            src="/images/monika-1.jpg"
+            alt="Monika turning 18 cover portrait"
+            className="w-full h-full object-cover object-center"
+          />
           <div
-            className="relative rounded-[20px] overflow-hidden border-[3px] aspect-[4/3]"
+            className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-1.5 rounded-full text-[10.5px] font-semibold uppercase tracking-wider flex items-center justify-between"
             style={{
-              borderColor: "rgba(255, 255, 255, 0.9)",
-              boxShadow: "0 16px 36px -14px rgba(217, 56, 132, 0.34)",
-            }}
-          >
-            <img
-              src="/images/monika-1.jpg"
-              alt="Monika turning 18 cover portrait"
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-1.5 rounded-full text-[10.5px] font-semibold uppercase tracking-wider flex items-center justify-between"
-              style={{
-                background: isDark ? "rgba(40,19,37,0.88)" : "rgba(255,255,255,0.92)",
-                color: "var(--primary)",
-              }}
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Heart className="w-3 h-3" fill="currentColor" /> BIRTHDAY QUEEN
-              </span>
-              <span>31 / 12</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Cover Typography */}
-        <div className="space-y-3 pt-1 text-center">
-          <span className="badge badge-soft" data-tone="pink">
-            <Sparkles className="w-3 h-3" /> Turning Eighteen · 31 December
-          </span>
-
-          <div
-            className="font-heading italic font-bold leading-[0.95]"
-            style={{
-              fontSize: "clamp(48px, 14vw, 66px)",
+              background: isDark ? "rgba(40,19,37,0.88)" : "rgba(255,255,255,0.92)",
               color: "var(--primary)",
             }}
           >
-            Monika
+            <span className="inline-flex items-center gap-1.5">
+              <Heart className="w-3 h-3" fill="currentColor" /> BIRTHDAY QUEEN
+            </span>
+            <span>31 / 12 · SWEET 18</span>
           </div>
+        </div>
 
-          <p className="type-small text-muted-foreground leading-relaxed max-w-[36ch] mx-auto">
-            Wrapped in blush silk &amp; liquid glass — celebrating eighteen radiant years on the
-            very last night of the year. ♡
-          </p>
-
-          <div className="grid grid-cols-3 gap-2 pt-1">
-            {[
-              { k: "BIRTHDAY", v: "31.12" },
-              { k: "ERA", v: "Sweet 18" },
-              { k: "VIP", v: "Jude #5" },
-            ].map((item) => (
-              <div
-                key={item.k}
-                className="px-2.5 py-2.5 rounded-2xl border text-center"
-                style={{
-                  background: "var(--card)",
-                  borderColor: "var(--border)",
-                }}
-              >
-                <div className="text-[9px] font-semibold uppercase tracking-wider opacity-65">
-                  {item.k}
-                </div>
-                <div
-                  className="font-heading font-bold text-sm leading-tight mt-0.5"
-                  style={{ color: "var(--primary)" }}
-                >
-                  {item.v}
-                </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { k: "BIRTHDAY", v: "31.12" },
+            { k: "ERA", v: "Sweet 18" },
+            { k: "VIP", v: "Jude #5" },
+          ].map((item) => (
+            <div
+              key={item.k}
+              className="px-2 py-2 rounded-2xl border text-center"
+              style={{ background: "var(--card)", borderColor: "var(--border)" }}
+            >
+              <div className="text-[9px] font-semibold uppercase tracking-wider opacity-65">
+                {item.k}
               </div>
-            ))}
-          </div>
+              <div
+                className="font-heading font-bold text-sm leading-tight mt-0.5"
+                style={{ color: "var(--primary)" }}
+              >
+                {item.v}
+              </div>
+            </div>
+          ))}
         </div>
       </article>
 
-      {/* Three Full Chapters Header */}
-      <div className="text-center space-y-2.5 pt-2">
-        <span className="badge badge-solid" data-tone="pink">
-          THREE CHAPTERS · ONE MAGICAL NIGHT
-        </span>
-        <h2 className="type-h1 text-foreground">
-          Eighteen starts at <span className="italic" style={{ color: "var(--primary)" }}>midnight.</span>
-        </h2>
-      </div>
-
-      {/* Three Full-Height, 100% Unclipped Plush Pink Chapter Cards */}
-      <div className="mobile-chapters-stack space-y-5">
-        {HERO_CHAPTERS.map((ch, idx) => (
-          <article
-            key={ch.kicker}
-            className="mobile-chapter-card riso-glass-panel p-5 sm:p-6 space-y-4"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span
-                  className="inline-flex items-center justify-center h-7 px-3 rounded-full text-xs font-semibold"
-                  style={{
-                    background: "linear-gradient(135deg, #f05ca3, #d6337c)",
-                    color: "#ffffff",
-                  }}
-                >
-                  0{idx + 1}
-                </span>
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full inline-block shrink-0"
-                    style={{ background: ch.accent }}
-                  />
-                  {ch.kicker}
-                </span>
-              </div>
-
-              {ch.glyph && (
-                <span
-                  className="font-heading italic font-bold text-2xl leading-none"
-                  style={{ color: ch.accent }}
-                >
-                  {ch.glyph}
-                </span>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="type-h2">{ch.title}</h3>
-              <p className="type-small text-muted-foreground leading-relaxed">{ch.body}</p>
-            </div>
-
-            <ul className="space-y-2 pt-1">
-              {ch.points.map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5 type-small font-medium">
-                  <Check
-                    className="w-4 h-4 shrink-0 mt-0.5"
-                    style={{ color: ch.accent }}
-                    strokeWidth={2.5}
-                  />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div
-              className="pt-3 border-t text-[11px] font-semibold uppercase tracking-wider"
-              style={{ borderColor: "var(--border)", color: "var(--primary)" }}
+      {/* Interactive 3-Chapter Switcher Card (saves ~1000px on mobile while showing 100% of text!) */}
+      <div className="space-y-3">
+        <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Birthday chapters">
+          {[
+            { label: "01 · 31.12" },
+            { label: "02 · 18" },
+            { label: "03 · #5" },
+          ].map((tab, idx) => (
+            <button
+              key={tab.label}
+              type="button"
+              role="tab"
+              aria-selected={activeChapter === idx}
+              onClick={() => setActiveChapter(idx)}
+              className="py-2.5 px-2 rounded-full text-xs font-semibold uppercase tracking-wider border cursor-pointer transition-all"
+              style={{
+                borderColor: activeChapter === idx ? "transparent" : "var(--border)",
+                background:
+                  activeChapter === idx
+                    ? "linear-gradient(135deg, #f05ca3, #d6337c)"
+                    : "var(--glass-surface)",
+                color: activeChapter === idx ? "#ffffff" : "var(--foreground)",
+              }}
             >
-              {ch.meta}
-            </div>
-          </article>
-        ))}
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <article className="riso-glass-panel p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span
+                className="w-2.5 h-2.5 rounded-full inline-block"
+                style={{ background: ch.accent }}
+              />
+              {ch.kicker}
+            </span>
+            {ch.glyph && (
+              <span
+                className="font-heading italic font-bold text-2xl leading-none"
+                style={{ color: ch.accent }}
+              >
+                {ch.glyph}
+              </span>
+            )}
+          </div>
+
+          <h2 className="type-h2">{ch.title}</h2>
+          <p className="type-small text-muted-foreground leading-relaxed">{ch.body}</p>
+
+          <ul className="space-y-1.5 pt-1">
+            {ch.points.map((pt) => (
+              <li key={pt} className="flex items-start gap-2 type-small font-medium">
+                <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: ch.accent }} strokeWidth={2.5} />
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className="pt-2.5 border-t text-[11px] font-semibold uppercase tracking-wider"
+            style={{ borderColor: "var(--border)", color: "var(--primary)" }}
+          >
+            {ch.meta}
+          </div>
+        </article>
       </div>
     </div>
   );
@@ -502,7 +430,7 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
               "--fd-ssc-muted": "var(--muted-foreground)",
             } as CSSProperties
           }
-          length={2.9}
+          length={1.9}
           cue="Scroll to open your 3 chapters"
           front={<MonikaDesktopCoverFront isDark={isDark} />}
           services={HERO_CHAPTERS}

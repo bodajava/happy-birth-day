@@ -81,7 +81,7 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
         </span>
       </div>
 
-      <div className="riso-glass-panel p-6 sm:p-10 relative overflow-hidden">
+      <div className="riso-glass-panel p-5 sm:p-7 relative overflow-hidden">
         {/* Soft blush #05 watermark */}
         <div
           aria-hidden="true"
@@ -94,9 +94,9 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
           05
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
           {/* Left: Glossy Pink-Framed Collectible Jude Card */}
-          <div className="jude-reveal lg:col-span-5 flex flex-col gap-4 max-w-[380px] mx-auto w-full">
+          <div className="jude-reveal lg:col-span-5 flex flex-col gap-3 max-w-[300px] mx-auto w-full">
             <div className="relative group">
               <div
                 className="absolute -inset-2 rounded-[30px] blur-2xl opacity-45 pointer-events-none"
@@ -189,7 +189,7 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
           </div>
 
           {/* Right: Girly VIP Shoutout + Interactive Belligol Celebration */}
-          <div className="jude-reveal lg:col-span-7 space-y-6">
+          <div className="jude-reveal lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="badge badge-solid">
                 <Trophy className="w-3 h-3" /> OFFICIAL VIP CAMEO

@@ -69,8 +69,8 @@
 
   --container-max: 1120px;
   --gutter: 20px;
-  --section-y: 88px;
-  --section-y-mobile: 52px;
+  --section-y: 44px;
+  --section-y-mobile: 30px;
   --measure: 62ch;
 
   /* Dreamy Blush Silk Light Mode */
@@ -558,10 +558,10 @@
 .folio-rule {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-bottom: 16px;
+  gap: 12px;
+  padding-bottom: 10px;
   border-bottom: 1.5px solid rgba(217, 56, 132, 0.22);
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 
 /* ==========================================================================
