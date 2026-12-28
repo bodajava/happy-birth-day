@@ -94,12 +94,13 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
           variant="regular"
           tone={isDark ? "dark" : "light"}
           radius="capsule"
+          bezel={14}
           className="lg-switch-shell self-start md:self-auto shrink-0"
         >
           <button
             type="button"
             onClick={() => setDuotoneMode(false)}
-            className="px-4 py-2 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
+            className="px-5 py-2.5 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
             style={{
               background: !duotoneMode ? "var(--primary)" : "transparent",
               color: !duotoneMode ? "var(--primary-foreground)" : "var(--foreground)",
@@ -110,7 +111,7 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
           <button
             type="button"
             onClick={() => setDuotoneMode(true)}
-            className="px-4 py-2 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            className="px-5 py-2.5 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             style={{
               background: duotoneMode ? "var(--accent)" : "transparent",
               color: duotoneMode ? "var(--accent-foreground)" : "var(--foreground)",
@@ -219,7 +220,7 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
                     <button
                       type="button"
                       onClick={() => setLightboxFrame(frame)}
-                      className="btn btn-outline !h-9 !px-3.5 !text-xs"
+                      className="btn btn-outline !min-h-[40px] !py-2 !px-4 !text-xs"
                     >
                       Open Frame
                     </button>

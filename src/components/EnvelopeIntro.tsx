@@ -185,6 +185,7 @@ export function EnvelopeIntro({ isDark, onBeginOpen, onComplete }: EnvelopeIntro
               variant="regular"
               tone={isDark ? "dark" : "light"}
               radius="capsule"
+              bezel={14}
               interactive
               tint={isDark ? "#ff6fb5" : "#1d3aa8"}
               onClick={handleOpen}

@@ -378,12 +378,13 @@ export function FriendsWallSection({
               variant="regular"
               tone={isDark ? "dark" : "light"}
               radius="capsule"
+              bezel={14}
               interactive
               tint={isDark ? "#ff6fb5" : "#1d3aa8"}
               onClick={() => onComposerOpenChange(!composerOpen)}
               className="lg-cta-pill cursor-pointer border-0"
             >
-              <span className="inline-flex items-center gap-2 font-code text-xs font-medium uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
                 {composerOpen ? <X className="w-4 h-4" /> : <MessageSquarePlus className="w-4 h-4" />}
                 {composerOpen ? "Close Composer" : "Write a Wish for Monika"}
               </span>
@@ -392,7 +393,7 @@ export function FriendsWallSection({
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="btn btn-outline !h-11 !text-xs"
+              className="btn btn-outline !text-xs"
               title="Copy a shareable URL that carries all custom friends' wishes"
             >
               {shareFeedback === "link" ? (
@@ -409,7 +410,7 @@ export function FriendsWallSection({
             <button
               type="button"
               onClick={handleCopyJson}
-              className="btn btn-outline !h-11 !px-3.5 !text-xs"
+              className="btn btn-outline !text-xs"
               title="Copy all messages JSON to save in src/data/messages.ts"
             >
               {shareFeedback === "json" ? (
@@ -492,13 +493,13 @@ export function FriendsWallSection({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <span className="type-label block">Squad Badge</span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {(["Bestie", "Squad", "Day One", "Jude Club"] as FriendCategory[]).map((cat) => (
                     <button
                       key={cat}
                       type="button"
                       onClick={() => setCategory(cat)}
-                      className="px-3 py-1.5 font-code text-xs uppercase tracking-wider border-2 cursor-pointer transition-all"
+                      className="px-4 py-2.5 font-code text-xs uppercase tracking-wider border-2 cursor-pointer transition-all"
                       style={{
                         borderColor: "var(--primary)",
                         background: category === cat ? "var(--primary)" : "transparent",
@@ -514,7 +515,7 @@ export function FriendsWallSection({
 
               <div className="space-y-2">
                 <span className="type-label block">Riso Stamp Ink</span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {(
                     [
                       { id: "pink", label: "Fluo Pink", dot: "#ff7ab8" },
@@ -526,7 +527,7 @@ export function FriendsWallSection({
                       key={opt.id}
                       type="button"
                       onClick={() => setInk(opt.id)}
-                      className="px-3 py-1.5 font-code text-xs uppercase tracking-wider border-2 cursor-pointer inline-flex items-center gap-2 transition-all"
+                      className="px-4 py-2.5 font-code text-xs uppercase tracking-wider border-2 cursor-pointer inline-flex items-center gap-2 transition-all"
                       style={{
                         borderColor: "var(--primary)",
                         background: ink === opt.id ? "var(--secondary)" : "transparent",
@@ -584,99 +585,139 @@ export function FriendsWallSection({
         </div>
       )}
 
-      {/* Friends' Wishes Masonry-Style Responsive Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredMessages.map((msg) => {
-          const liked = !!likedIds[msg.id];
-          const accentColor = getInkAccent(msg.ink);
-          return (
-            <article
-              key={msg.id}
-              data-wish-id={msg.id}
-              className="riso-glass-panel riso-glass-interactive p-6 flex flex-col justify-between gap-5"
-            >
-              {/* Top ink bar + metadata */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-10 h-10 rounded-[2px] border-2 flex items-center justify-center font-heading font-extrabold text-lg shrink-0"
+      {/* Friends' Wishes Grid OR Clean Empty State (Zero Fake Comments) */}
+      {filteredMessages.length === 0 ? (
+        <div className="riso-glass-panel p-10 sm:p-14 text-center space-y-5">
+          <div className="flex justify-center">
+            <span className="badge badge-soft" data-tone="pink">
+              <Sparkles className="w-3.5 h-3.5" /> READY FOR REAL NOTES
+            </span>
+          </div>
+          <h3 className="type-h2">
+            {messages.length === 0
+              ? "Be the First to Sign Monika's 18th Wall"
+              : `No notes in "${activeFilter}" yet`}
+          </h3>
+          <p className="type-body text-muted-foreground max-w-[50ch] mx-auto">
+            {messages.length === 0
+              ? "This wall starts completely clean — zero fake messages. Click below to stamp the very first real birthday wish for Monika (English or عربي)."
+              : "Switch to All or add a new wish under this squad badge."}
+          </p>
+          {!composerOpen && (
+            <div className="pt-2 flex justify-center">
+              <LiquidGlass
+                as="button"
+                variant="regular"
+                tone={isDark ? "dark" : "light"}
+                radius="capsule"
+                bezel={14}
+                interactive
+                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                onClick={() => onComposerOpenChange(true)}
+                className="lg-cta-pill cursor-pointer border-0"
+              >
+                <span className="inline-flex items-center gap-2.5 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
+                  <PenLine className="w-4 h-4" />
+                  Write the First Wish
+                </span>
+              </LiquidGlass>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredMessages.map((msg) => {
+            const liked = !!likedIds[msg.id];
+            const accentColor = getInkAccent(msg.ink);
+            return (
+              <article
+                key={msg.id}
+                data-wish-id={msg.id}
+                className="riso-glass-panel riso-glass-interactive p-6 sm:p-7 flex flex-col justify-between gap-5"
+              >
+                {/* Top ink bar + metadata */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-11 h-11 rounded-[2px] border-2 flex items-center justify-center font-heading font-extrabold text-lg shrink-0"
+                      style={{
+                        borderColor: "var(--primary)",
+                        background: accentColor,
+                        color: msg.ink === "pink" ? "#1a1146" : "#fbf7ea",
+                      }}
+                    >
+                      {msg.author.slice(0, 1).toUpperCase()}
+                    </div>
+                    <div dir="auto">
+                      <h3 className="type-h3 leading-tight">{msg.author}</h3>
+                      <div className="type-mono text-xs text-muted-foreground">{msg.role}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="badge badge-soft"
+                      data-tone={msg.ink === "pink" ? "pink" : undefined}
+                    >
+                      {msg.category}
+                    </span>
+                    {msg.isCustom && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteCustom(msg.id)}
+                        aria-label={`Remove ${msg.author}'s note`}
+                        title="Remove note"
+                        className="p-2 opacity-60 hover:opacity-100 cursor-pointer"
+                        style={{ color: "var(--destructive)" }}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Message body — dir="auto" makes Arabic and English both look native */}
+                <p
+                  dir="auto"
+                  className="type-body leading-relaxed flex-1"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  &ldquo;{msg.message}&rdquo;
+                </p>
+
+                {/* Footer stamp + heart reaction */}
+                <div
+                  className="pt-4 border-t border-dashed flex items-center justify-between gap-2"
+                  style={{ borderColor: "var(--border)" }}
+                >
+                  <span className="type-mono text-xs text-muted-foreground">
+                    STAMPED · {msg.date}
+                  </span>
+
+                  <button
+                    type="button"
+                    data-sound="custom"
+                    onClick={(e) => handleToggleLike(msg.id, e.currentTarget)}
+                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border font-code text-xs cursor-pointer transition-colors"
                     style={{
-                      borderColor: "var(--primary)",
-                      background: accentColor,
-                      color: msg.ink === "pink" ? "#1a1146" : "#fbf7ea",
+                      borderColor: liked ? "var(--accent)" : "var(--border)",
+                      background: liked ? "var(--secondary)" : "transparent",
+                      color: "var(--foreground)",
                     }}
                   >
-                    {msg.author.slice(0, 1).toUpperCase()}
-                  </div>
-                  <div dir="auto">
-                    <h3 className="type-h3 leading-tight">{msg.author}</h3>
-                    <div className="type-mono text-xs text-muted-foreground">{msg.role}</div>
-                  </div>
+                    <Heart
+                      className="w-3.5 h-3.5"
+                      fill={liked ? "var(--accent)" : "none"}
+                      style={{ color: liked ? "var(--primary)" : "currentColor" }}
+                    />
+                    <span className="tabular-nums">{msg.likes}</span>
+                  </button>
                 </div>
-
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="badge badge-soft"
-                    data-tone={msg.ink === "pink" ? "pink" : undefined}
-                  >
-                    {msg.category}
-                  </span>
-                  {msg.isCustom && (
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteCustom(msg.id)}
-                      aria-label={`Remove ${msg.author}'s note`}
-                      title="Remove note"
-                      className="p-1.5 opacity-60 hover:opacity-100 cursor-pointer"
-                      style={{ color: "var(--destructive)" }}
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Message body — dir="auto" makes Arabic and English both look native */}
-              <p
-                dir="auto"
-                className="type-body leading-relaxed flex-1"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                &ldquo;{msg.message}&rdquo;
-              </p>
-
-              {/* Footer stamp + heart reaction */}
-              <div
-                className="pt-3.5 border-t border-dashed flex items-center justify-between gap-2"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <span className="type-mono text-xs text-muted-foreground">
-                  STAMPED · {msg.date} {msg.isCustom ? "· LIVE NOTE" : ""}
-                </span>
-
-                <button
-                  type="button"
-                  data-sound="custom"
-                  onClick={(e) => handleToggleLike(msg.id, e.currentTarget)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-code text-xs cursor-pointer transition-colors"
-                  style={{
-                    borderColor: liked ? "var(--accent)" : "var(--border)",
-                    background: liked ? "var(--secondary)" : "transparent",
-                    color: "var(--foreground)",
-                  }}
-                >
-                  <Heart
-                    className="w-3.5 h-3.5"
-                    fill={liked ? "var(--accent)" : "none"}
-                    style={{ color: liked ? "var(--primary)" : "currentColor" }}
-                  />
-                  <span className="tabular-nums">{msg.likes}</span>
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

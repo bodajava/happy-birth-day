@@ -41,6 +41,7 @@ export function ItalianMusicPlayer({
         variant="regular"
         tone={isDark ? "dark" : "light"}
         radius="capsule"
+        bezel={14}
         className="lg-music-pill"
       >
         <button

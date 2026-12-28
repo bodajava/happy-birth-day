@@ -72,6 +72,7 @@ export function FloatingNav({
                 variant="regular"
                 tone={tone}
                 radius="capsule"
+                bezel={14}
                 interactive
                 tint={isDark ? "#ff6fb5" : "#1d3aa8"}
                 onClick={() => onNavigate("cover")}
@@ -82,7 +83,7 @@ export function FloatingNav({
                   MONIKA
                 </span>
                 <span
-                  className="inline-flex items-center justify-center px-2 py-0.5 text-[10px] font-code font-medium rounded-full"
+                  className="inline-flex items-center justify-center px-2.5 py-0.5 text-[11px] font-code font-medium rounded-full"
                   style={{
                     background: isDark ? "#1a0f2e" : "#ff7ab8",
                     color: isDark ? "#ff8ec4" : "#1a1146",

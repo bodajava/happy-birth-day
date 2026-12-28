@@ -163,6 +163,7 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
                 variant="regular"
                 tone={isDark ? "dark" : "light"}
                 radius="capsule"
+                bezel={14}
                 className="lg-switch-shell"
               >
                 {JUDE_PHOTOS.map((p, idx) => (
@@ -170,7 +171,7 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
                     key={p.id}
                     type="button"
                     onClick={() => setPhotoIdx(idx)}
-                    className="px-4 py-2 rounded-full font-code text-[11px] uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
+                    className="px-5 py-2.5 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
                     style={{
                       background: photoIdx === idx ? "var(--primary)" : "transparent",
                       color:
@@ -293,6 +294,7 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
                 variant="regular"
                 tone={isDark ? "dark" : "light"}
                 radius="capsule"
+                bezel={14}
                 interactive
                 tint={isDark ? "#ff6fb5" : "#1d3aa8"}
                 onClick={triggerBelligol}

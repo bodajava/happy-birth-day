@@ -169,6 +169,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
               variant="regular"
               tone={isDark ? "dark" : "light"}
               radius="capsule"
+              bezel={14}
               interactive
               tint="#ff48a0"
               onClick={handleBlowCandles}
@@ -186,6 +187,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 variant="regular"
                 tone={isDark ? "dark" : "light"}
                 radius="capsule"
+                bezel={14}
                 interactive
                 tint={isDark ? "#ff6fb5" : "#1d3aa8"}
                 onClick={handlePullWish}
@@ -197,7 +199,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 </span>
               </LiquidGlass>
 
-              <button type="button" onClick={handleRelight} className="btn btn-outline !h-12">
+              <button type="button" onClick={handleRelight} className="btn btn-outline">
                 <RotateCcw className="w-4 h-4" />
                 Relight Candles
               </button>

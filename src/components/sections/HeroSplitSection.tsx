@@ -111,7 +111,7 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
             31 DECEMBER · NEW YEAR&apos;S EVE EDITION
           </span>
           <span
-            className="font-code text-[10px] sm:text-xs px-2 py-0.5 uppercase font-medium"
+            className="font-code text-[10px] sm:text-xs px-3 py-1 uppercase font-medium"
             style={{
               background: "var(--primary)",
               color: "var(--primary-foreground)",
@@ -124,7 +124,7 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
         {/* Left Editorial Typography Block */}
         <div className="col-span-7 sm:col-span-7 flex flex-col justify-between py-1 sm:py-2 min-w-0">
           <div className="space-y-1.5 sm:space-y-2">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-current/40 backdrop-blur-md" style={{ background: "var(--glass-surface)" }}>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-current/40 backdrop-blur-md" style={{ background: "var(--glass-surface)" }}>
               <span className="w-2 h-2 rounded-full" style={{ background: "var(--accent)" }} />
               <span className="font-code text-[10px] sm:text-[11px] uppercase tracking-widest">
                 Turning Eighteen
@@ -160,9 +160,9 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
             <div
-              className="px-2.5 py-1.5 border backdrop-blur-md"
+              className="px-3.5 py-2 border backdrop-blur-md"
               style={{
                 background: "var(--glass-surface-strong)",
                 borderColor: "var(--primary)",
@@ -172,7 +172,7 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
               <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">31.12</div>
             </div>
             <div
-              className="px-2.5 py-1.5 border backdrop-blur-md"
+              className="px-3.5 py-2 border backdrop-blur-md"
               style={{
                 background: "var(--glass-surface-strong)",
                 borderColor: "var(--primary)",
@@ -182,7 +182,7 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
               <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">NO. 18</div>
             </div>
             <div
-              className="hidden sm:block px-2.5 py-1.5 border backdrop-blur-md"
+              className="hidden sm:block px-3.5 py-2 border backdrop-blur-md"
               style={{
                 background: "var(--glass-surface-strong)",
                 borderColor: "var(--primary)",
@@ -215,9 +215,9 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
               />
               {/* Subtle edge glass label inside portrait */}
               <div
-                className="absolute bottom-2 left-2 right-2 px-2.5 py-1.5 backdrop-blur-md border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
+                className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-2 backdrop-blur-md border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
                 style={{
-                  background: isDark ? "rgba(21,20,43,0.68)" : "rgba(251,247,234,0.78)",
+                  background: isDark ? "rgba(21,20,43,0.68)" : "rgba(251,247,234,0.82)",
                   borderColor: "var(--primary)",
                   color: "var(--foreground)",
                 }}
@@ -276,6 +276,7 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
               variant="regular"
               tone={isDark ? "dark" : "light"}
               radius="capsule"
+              bezel={12}
               tint={isDark ? "#ff6fb5" : "#1d3aa8"}
               className="lg-badge-pill"
             >
