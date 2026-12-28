@@ -33,7 +33,7 @@ export const PORTRAIT_FRAMES: PortraitFrame[] = [
   {
     id: "frame-01",
     folio: "FRAME 01 / 03",
-    src: "./images/monika-1.jpg",
+    src: "/images/monika-1.jpg",
     title: "Golden Hour Poise",
     subtitle: "Natural light, effortless main-character presence.",
     caption:
@@ -45,7 +45,7 @@ export const PORTRAIT_FRAMES: PortraitFrame[] = [
   {
     id: "frame-02",
     folio: "FRAME 02 / 03",
-    src: "./images/monika-2.jpg",
+    src: "/images/monika-2.jpg",
     title: "Warmth & Glow",
     subtitle: "Soft light, sharp wit, unforgettable energy.",
     caption:
@@ -57,7 +57,7 @@ export const PORTRAIT_FRAMES: PortraitFrame[] = [
   {
     id: "frame-03",
     folio: "FRAME 03 / 03",
-    src: "./images/monika-3.jpg",
+    src: "/images/monika-3.jpg",
     title: "After-Dark Edition",
     subtitle: "Iconic night-print drama & fearless creativity.",
     caption:
@@ -115,14 +115,14 @@ export const JUDE_PHOTOS = [
   {
     id: "fc25",
     label: "Riso Blue Fit",
-    src: "./images/jude-fc25.jpg",
+    src: "/images/jude-fc25.jpg",
     tag: "ROYAL BLUE EDITION · FC25",
     caption: "Matching Monika's Risograph Blue palette — certified iconic.",
   },
   {
     id: "matchday",
     label: "Matchday Portrait",
-    src: "./images/jude-bellingham.jpg",
+    src: "/images/jude-bellingham.jpg",
     tag: "ENGLAND & MADRID #5",
     caption: "Locked in for the 90th-minute birthday winner.",
   },

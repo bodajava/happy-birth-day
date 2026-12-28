@@ -185,7 +185,7 @@ export function App() {
         {/* Gentle Italian Happy Birthday Serenade ("Tanti Auguri a Te") */}
         <audio
           ref={audioRef}
-          src="./audio/tanti-auguri-italiana.mp3"
+          src="/audio/tanti-auguri-italiana.mp3"
           loop
           preload="auto"
         />

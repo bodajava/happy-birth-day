@@ -209,7 +209,7 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
               style={{ borderColor: "var(--primary)" }}
             >
               <img
-                src="./images/monika-1.jpg"
+                src="/images/monika-1.jpg"
                 alt="Monika turning 18 cover portrait"
                 className="w-full h-full object-cover object-center"
               />

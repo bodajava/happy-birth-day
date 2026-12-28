@@ -21,6 +21,13 @@ npm run dev
 npm run build
 ```
 
+## Deploy to Vercel
+- **Via Vercel Dashboard:** Import `bodajava/happy-birth-day` on [vercel.com/new](https://vercel.com/new) — `vercel.json` is preconfigured for Vite (`npm run build` → `dist`, SPA rewrites, audio byte-range headers, and immutable asset caching).
+- **Via Vercel CLI:**
+```bash
+vercel --prod
+```
+
 ## Customizing Content
 - Edit the featured letter and baked-in friends' messages in `src/data/messages.ts`.
 - Edit traits, portrait captions, and wish-jar notes in `src/data/monika.ts`.
