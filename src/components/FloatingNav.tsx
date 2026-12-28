@@ -1,0 +1,195 @@
+import {
+  BookOpen,
+  Camera,
+  Cake,
+  Heart,
+  Moon,
+  Music2,
+  PartyPopper,
+  PenLine,
+  Sparkles,
+  Sun,
+  Trophy,
+  VolumeX,
+} from "lucide-react";
+import {
+  GlassToolbar,
+  ScrollEdge,
+  ToolbarGroup,
+  ToolbarItem,
+  ToolbarSpacer,
+} from "@/components/glass-toolbar";
+import { LiquidGlass } from "@/components/liquid-glass";
+
+export type SectionId = "cover" | "story" | "frames" | "jude" | "wishes" | "finale";
+
+interface FloatingNavProps {
+  activeSection: SectionId;
+  onNavigate: (id: SectionId) => void;
+  isDark: boolean;
+  onToggleTheme: () => void;
+  onCelebrate: () => void;
+  onOpenComposer: () => void;
+  isMusicPlaying: boolean;
+  onToggleMusic: () => void;
+}
+
+const NAV_ITEMS: { id: SectionId; label: string; short: string; icon: typeof Sparkles }[] = [
+  { id: "cover", label: "01 Cover", short: "Cover", icon: Sparkles },
+  { id: "story", label: "02 Story", short: "Story", icon: BookOpen },
+  { id: "frames", label: "03 Frames", short: "Frames", icon: Camera },
+  { id: "jude", label: "04 Jude #5", short: "Jude #5", icon: Trophy },
+  { id: "wishes", label: "05 Wishes", short: "Wishes", icon: Heart },
+  { id: "finale", label: "06 Wish 18", short: "Wish", icon: Cake },
+];
+
+export function FloatingNav({
+  activeSection,
+  onNavigate,
+  isDark,
+  onToggleTheme,
+  onCelebrate,
+  onOpenComposer,
+  isMusicPlaying,
+  onToggleMusic,
+}: FloatingNavProps) {
+  const tone = isDark ? "dark" : "light";
+
+  return (
+    <>
+      {/* Soft Liquid Glass scroll edge blur under the floating top bar */}
+      <div className="fixed inset-x-0 top-0 z-40 pointer-events-none">
+        <ScrollEdge edge="top" size={94} tone={tone} />
+      </div>
+
+      <header className="fixed inset-x-0 top-3 sm:top-4 z-50 flex justify-center px-3 pointer-events-none">
+        <div className="pointer-events-auto flex items-center gap-2 max-w-full">
+          {/* Desktop / Tablet Liquid Glass Toolbar */}
+          <div className="hidden md:flex items-center">
+            <GlassToolbar label="Monika 18th Birthday Navigation" tone={tone} tooltips="below">
+              <LiquidGlass
+                as="button"
+                variant="regular"
+                tone={tone}
+                radius="capsule"
+                interactive
+                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                onClick={() => onNavigate("cover")}
+                aria-label="Scroll to top cover"
+                className="lg-brand-pill cursor-pointer border-0"
+              >
+                <span className="font-code text-xs font-medium tracking-widest uppercase">
+                  MONIKA
+                </span>
+                <span
+                  className="inline-flex items-center justify-center px-2 py-0.5 text-[10px] font-code font-medium rounded-full"
+                  style={{
+                    background: isDark ? "#1a0f2e" : "#ff7ab8",
+                    color: isDark ? "#ff8ec4" : "#1a1146",
+                  }}
+                >
+                  18
+                </span>
+              </LiquidGlass>
+
+              <ToolbarSpacer />
+
+              <ToolbarGroup
+                label="Zine sections"
+                selectable
+                value={activeSection}
+                onChange={(val) => onNavigate(val as SectionId)}
+              >
+                {NAV_ITEMS.map((item) => (
+                  <ToolbarItem
+                    key={item.id}
+                    id={item.id}
+                    label={item.label}
+                    text={item.short}
+                  />
+                ))}
+              </ToolbarGroup>
+
+              <ToolbarSpacer />
+
+              <ToolbarGroup label="Quick actions">
+                <ToolbarItem
+                  id="music"
+                  label={isMusicPlaying ? "Pause Tanti Auguri a Te 🇮🇹" : "Play Italian Birthday Song 🇮🇹"}
+                  pressed={isMusicPlaying}
+                  icon={
+                    isMusicPlaying ? (
+                      <Music2 className="w-[18px] h-[18px]" />
+                    ) : (
+                      <VolumeX className="w-[18px] h-[18px]" />
+                    )
+                  }
+                  onClick={onToggleMusic}
+                />
+                <ToolbarItem
+                  id="sign-wall"
+                  label="Write a Wish for Monika"
+                  icon={<PenLine className="w-[18px] h-[18px]" />}
+                  onClick={onOpenComposer}
+                />
+                <ToolbarItem
+                  id="confetti"
+                  label="Celebrate with Riso Confetti"
+                  icon={<PartyPopper className="w-[18px] h-[18px]" />}
+                  onClick={onCelebrate}
+                />
+                <ToolbarItem
+                  id="theme"
+                  label={isDark ? "Switch to Paper Light Mode" : "Switch to Night Print Mode"}
+                  icon={isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+                  onClick={onToggleTheme}
+                />
+              </ToolbarGroup>
+            </GlassToolbar>
+          </div>
+
+          {/* Mobile compact Liquid Glass Toolbar (icons + active lens) */}
+          <div className="flex md:hidden items-center">
+            <GlassToolbar label="Monika Mobile Navigation" tone={tone} tooltips="below">
+              <ToolbarGroup
+                label="Sections"
+                selectable
+                value={activeSection}
+                onChange={(val) => onNavigate(val as SectionId)}
+              >
+                {NAV_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <ToolbarItem
+                      key={item.id}
+                      id={item.id}
+                      label={item.label}
+                      icon={<Icon className="w-[17px] h-[17px]" />}
+                    />
+                  );
+                })}
+              </ToolbarGroup>
+
+              <ToolbarSpacer />
+
+              <ToolbarGroup label="Actions">
+                <ToolbarItem
+                  id="m-theme"
+                  label={isDark ? "Light Paper Mode" : "Night Print Mode"}
+                  icon={isDark ? <Sun className="w-[17px] h-[17px]" /> : <Moon className="w-[17px] h-[17px]" />}
+                  onClick={onToggleTheme}
+                />
+                <ToolbarItem
+                  id="m-sign"
+                  label="Write a Wish"
+                  icon={<PenLine className="w-[17px] h-[17px]" />}
+                  onClick={onOpenComposer}
+                />
+              </ToolbarGroup>
+            </GlassToolbar>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
