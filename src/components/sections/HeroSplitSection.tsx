@@ -100,18 +100,21 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
         18
       </div>
 
-      {/* Cover grid: Left editorial typography + Right Monika Portrait */}
-      <div className="relative z-10 w-full h-full grid grid-cols-12 items-stretch p-4 sm:p-7 gap-3 sm:gap-5">
+      {/* Cover layout: Stacked editorial on mobile (<640px), 12-col zine spread on desktop */}
+      <div className="relative z-10 w-full h-full flex flex-col sm:grid sm:grid-cols-12 items-stretch p-3.5 sm:p-7 gap-3 sm:gap-5">
         {/* Top colophon strip spanning full width */}
-        <div className="col-span-12 flex items-center justify-between border-b-2 pb-2.5 self-start" style={{ borderColor: "var(--primary)" }}>
-          <span className="font-code text-[10px] sm:text-xs tracking-[0.12em] uppercase font-medium">
-            RISOGRAPH ZINE · ISSUE NO. 18
+        <div
+          className="sm:col-span-12 flex items-center justify-between border-b-2 pb-2 self-start w-full shrink-0"
+          style={{ borderColor: "var(--primary)" }}
+        >
+          <span className="font-code text-[10px] sm:text-xs tracking-[0.1em] uppercase font-medium">
+            RISO ZINE · ISSUE NO. 18
           </span>
           <span className="hidden sm:inline font-code text-[11px] tracking-[0.1em] uppercase opacity-80">
             31 DECEMBER · NEW YEAR&apos;S EVE EDITION
           </span>
           <span
-            className="font-code text-[10px] sm:text-xs px-3 py-1 uppercase font-medium"
+            className="font-code text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 uppercase font-medium"
             style={{
               background: "var(--primary)",
               color: "var(--primary-foreground)",
@@ -121,87 +124,12 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
           </span>
         </div>
 
-        {/* Left Editorial Typography Block */}
-        <div className="col-span-7 sm:col-span-7 flex flex-col justify-between py-1 sm:py-2 min-w-0">
-          <div className="space-y-1.5 sm:space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-current/40 backdrop-blur-md" style={{ background: "var(--glass-surface)" }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: "var(--accent)" }} />
-              <span className="font-code text-[10px] sm:text-[11px] uppercase tracking-widest">
-                Turning Eighteen
-              </span>
-            </div>
-
-            <div className="relative pt-1">
-              <div
-                aria-hidden="true"
-                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
-                style={{
-                  fontSize: "clamp(36px, 7.6vw, 96px)",
-                  color: "var(--accent)",
-                  opacity: isDark ? 0.65 : 0.85,
-                }}
-              >
-                MONIKA
-              </div>
-              <div
-                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] relative"
-                style={{
-                  fontSize: "clamp(36px, 7.6vw, 96px)",
-                  color: "var(--foreground)",
-                }}
-              >
-                MONIKA
-              </div>
-            </div>
-
-            <p className="font-body text-xs sm:text-base max-w-[34ch] leading-snug opacity-90 pt-1">
-              Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the
-              very last night of the year.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
-            <div
-              className="px-3.5 py-2 border backdrop-blur-md"
-              style={{
-                background: "var(--glass-surface-strong)",
-                borderColor: "var(--primary)",
-              }}
-            >
-              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">DATE</div>
-              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">31.12</div>
-            </div>
-            <div
-              className="px-3.5 py-2 border backdrop-blur-md"
-              style={{
-                background: "var(--glass-surface-strong)",
-                borderColor: "var(--primary)",
-              }}
-            >
-              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">CHAPTER</div>
-              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">NO. 18</div>
-            </div>
-            <div
-              className="hidden sm:block px-3.5 py-2 border backdrop-blur-md"
-              style={{
-                background: "var(--glass-surface-strong)",
-                borderColor: "var(--primary)",
-              }}
-            >
-              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">VIP GUEST</div>
-              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
-                JUDE #5
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Portrait Frame (Monika Photo 1) */}
-        <div className="col-span-5 sm:col-span-5 flex items-center justify-center relative py-1">
-          <div className="relative w-full h-full max-h-[340px]">
+        {/* Portrait Frame: Top on mobile, Right side on desktop */}
+        <div className="order-1 sm:order-2 sm:col-span-5 flex items-center justify-center relative h-[46%] sm:h-auto shrink-0 sm:py-1">
+          <div className="relative w-full h-full sm:max-h-[340px]">
             {/* Misregistered Pink offset plate behind photo */}
             <div
-              className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-[4px]"
+              className="absolute inset-0 translate-x-[5px] translate-y-[5px] sm:translate-x-[6px] sm:translate-y-[6px] rounded-[4px]"
               style={{ background: "var(--accent)", opacity: 0.85 }}
             />
             <div
@@ -215,15 +143,101 @@ function MonikaCoverFront({ isDark }: { isDark: boolean }) {
               />
               {/* Subtle edge glass label inside portrait */}
               <div
-                className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-2 backdrop-blur-md border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
+                className="absolute bottom-2 left-2 right-2 px-3 py-1.5 backdrop-blur-md border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
                 style={{
-                  background: isDark ? "rgba(21,20,43,0.68)" : "rgba(251,247,234,0.82)",
+                  background: isDark ? "rgba(21,20,43,0.72)" : "rgba(251,247,234,0.85)",
                   borderColor: "var(--primary)",
                   color: "var(--foreground)",
                 }}
               >
                 <span>COVER STAR</span>
                 <span>31/12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Editorial Typography Block: Below photo on mobile, Left side on desktop */}
+        <div className="order-2 sm:order-1 sm:col-span-7 flex flex-col justify-between flex-1 py-0.5 sm:py-2 min-w-0">
+          <div className="space-y-1.5 sm:space-y-2">
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 border border-current/40 backdrop-blur-md"
+              style={{ background: "var(--glass-surface)" }}
+            >
+              <span className="w-2 h-2 rounded-full" style={{ background: "var(--accent)" }} />
+              <span className="font-code text-[10px] sm:text-[11px] uppercase tracking-widest">
+                Turning Eighteen
+              </span>
+            </div>
+
+            <div className="relative pt-0.5 sm:pt-1">
+              <div
+                aria-hidden="true"
+                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                style={{
+                  fontSize: "clamp(38px, 7.6vw, 96px)",
+                  color: "var(--accent)",
+                  opacity: isDark ? 0.65 : 0.85,
+                }}
+              >
+                MONIKA
+              </div>
+              <div
+                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] relative"
+                style={{
+                  fontSize: "clamp(38px, 7.6vw, 96px)",
+                  color: "var(--foreground)",
+                }}
+              >
+                MONIKA
+              </div>
+            </div>
+
+            <p className="hidden sm:block font-body text-sm sm:text-base max-w-[34ch] leading-snug opacity-90 pt-1">
+              Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the
+              very last night of the year.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
+            <div
+              className="px-3 py-1.5 sm:px-3.5 sm:py-2 border backdrop-blur-md"
+              style={{
+                background: "var(--glass-surface-strong)",
+                borderColor: "var(--primary)",
+              }}
+            >
+              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">DATE</div>
+              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
+                31.12
+              </div>
+            </div>
+            <div
+              className="px-3 py-1.5 sm:px-3.5 sm:py-2 border backdrop-blur-md"
+              style={{
+                background: "var(--glass-surface-strong)",
+                borderColor: "var(--primary)",
+              }}
+            >
+              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">
+                CHAPTER
+              </div>
+              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
+                NO. 18
+              </div>
+            </div>
+            <div
+              className="px-3 py-1.5 sm:px-3.5 sm:py-2 border backdrop-blur-md"
+              style={{
+                background: "var(--glass-surface-strong)",
+                borderColor: "var(--primary)",
+              }}
+            >
+              <div className="font-code text-[9px] uppercase tracking-widest opacity-70">
+                VIP GUEST
+              </div>
+              <div className="font-heading font-extrabold text-sm sm:text-lg leading-tight">
+                JUDE #5
               </div>
             </div>
           </div>

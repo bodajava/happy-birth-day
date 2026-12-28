@@ -101,9 +101,9 @@ export function ScrollSplitCard({
       let H: number;
       if (rows) {
         gap = 12;
-        R = 20;
-        W = Math.min(w - 32, 520);
-        H = Math.min(h * 0.6, 560);
+        R = 18;
+        W = Math.min(w - 28, 480);
+        H = Math.min(h * 0.56, 480);
       } else {
         gap = Math.round(Math.min(32, w * 0.022));
         R = 26;
@@ -128,7 +128,10 @@ export function ScrollSplitCard({
       const fan = Math.sin(Math.PI * seg(p, 0.05, 0.46));
       // one whole card while closed: hides sub-pixel seams between panels
       const split = p > 0.051;
-      if (whole.current) whole.current.style.opacity = split ? "0" : "1";
+      if (whole.current) {
+        whole.current.style.opacity = split ? "0" : "1";
+        whole.current.style.visibility = split ? "hidden" : "visible";
+      }
       const ri = Math.round(R * sep * 10) / 10;
       if (ri !== lastRi) {
         cd.style.setProperty("--fd-ssc-ri", `${ri}px`);
@@ -146,10 +149,10 @@ export function ScrollSplitCard({
         let t: string;
         if (rows) {
           const y = d * gap * sep;
-          const x = fan * (d === 0 ? -10 : 14 * d);
-          const rz = -d * 2.4 * fan;
-          const rx = -d * 16 * fan;
-          t = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${(lift * 70 + fan * 20).toFixed(2)}px) rotateZ(${rz.toFixed(3)}deg) rotateX(${(rx - 180 * f).toFixed(3)}deg)`;
+          const x = fan * (d === 0 ? -8 : 10 * d);
+          const rz = -d * 2.0 * fan;
+          const rx = -d * 14 * fan;
+          t = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${(lift * 60 + fan * 16).toFixed(2)}px) rotateZ(${rz.toFixed(3)}deg) rotateX(${(rx - 180 * f).toFixed(3)}deg)`;
         } else {
           const x = d * gap * sep;
           const y = fan * (d === 0 ? -14 : 18) - lift * 14;
@@ -159,6 +162,19 @@ export function ScrollSplitCard({
         }
         pn.style.transform = t;
         pn.style.zIndex = String(lift > 0.05 ? 3 : d === 0 ? 2 : 1);
+
+        // Explicit front/back visibility switch at 90deg so iOS Safari/WebKit NEVER bleeds flipped front faces through back faces
+        const showBack = f >= 0.5;
+        const frontFace = pn.querySelector<HTMLElement>(".fd-ssc-front");
+        const backFace = pn.querySelector<HTMLElement>(".fd-ssc-back");
+        if (frontFace) {
+          frontFace.style.opacity = showBack ? "0" : "1";
+          frontFace.style.visibility = showBack ? "hidden" : "visible";
+        }
+        if (backFace) {
+          backFace.style.opacity = showBack ? "1" : "0";
+          backFace.style.visibility = showBack ? "visible" : "hidden";
+        }
       }
 
       const swap = easeInOut(seg(p, 0.36, 0.56));

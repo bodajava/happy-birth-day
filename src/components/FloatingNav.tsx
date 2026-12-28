@@ -62,7 +62,7 @@ export function FloatingNav({
         <ScrollEdge edge="top" size={94} tone={tone} />
       </div>
 
-      <header className="fixed inset-x-0 top-3 sm:top-4 z-50 flex justify-center px-3 pointer-events-none">
+      <header className="fixed inset-x-0 top-[max(10px,env(safe-area-inset-top))] sm:top-4 z-50 flex justify-center px-3 pointer-events-none">
         <div className="pointer-events-auto flex items-center gap-2 max-w-full">
           {/* Desktop / Tablet Liquid Glass Toolbar */}
           <div className="hidden md:flex items-center">

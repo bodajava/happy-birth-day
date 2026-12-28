@@ -123,16 +123,18 @@ export function JudeTributeSection({ isDark }: JudeTributeSectionProps) {
                     variant="clear"
                     dim
                     radius="capsule"
-                    className="lg-photo-tag text-white font-code text-[11px] uppercase tracking-wider"
+                    bezel={10}
+                    className="lg-photo-tag text-white font-code text-[10px] sm:text-[11px] uppercase tracking-wider max-w-[75%] overflow-hidden"
                   >
-                    {currentPhoto.tag}
+                    <span className="truncate">{currentPhoto.tag}</span>
                   </LiquidGlass>
                   <LiquidGlass
                     variant="clear"
                     dim
                     radius="capsule"
+                    bezel={10}
                     tint="#1d3aa8"
-                    className="lg-photo-tag text-white font-heading font-extrabold text-sm"
+                    className="lg-photo-tag text-white font-heading font-extrabold text-xs sm:text-sm shrink-0"
                   >
                     #5
                   </LiquidGlass>

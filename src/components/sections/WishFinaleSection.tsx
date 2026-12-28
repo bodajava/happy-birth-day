@@ -73,7 +73,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
   };
 
   return (
-    <section id="finale" className="riso-section riso-container relative z-10 pb-16">
+    <section id="finale" className="riso-section riso-container relative z-10 pb-28 sm:pb-20">
       {/* Folio 06 Rule */}
       <div className="folio-rule">
         <span className="badge badge-solid" data-tone="pink">

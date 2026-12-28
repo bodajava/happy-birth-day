@@ -8,6 +8,8 @@ export interface PortraitFrame {
   dateTag: string;
   tiltDeg: number;
   mood: "golden" | "warm" | "midnight";
+  orientation: "landscape" | "portrait";
+  featured?: boolean;
 }
 
 export interface TraitCard {
@@ -32,39 +34,84 @@ export const MONIKA_META = {
 export const PORTRAIT_FRAMES: PortraitFrame[] = [
   {
     id: "frame-01",
-    folio: "FRAME 01 / 03",
+    folio: "FRAME 01 / 06",
     src: "/images/monika-1.jpg",
     title: "Golden Hour Poise",
     subtitle: "Natural light, effortless main-character presence.",
     caption:
       "The kind of quiet confidence that turns an ordinary Tuesday into a magazine cover without even trying.",
     dateTag: "CHAPTER 18 · DAYLIGHT",
-    tiltDeg: -1.2,
+    tiltDeg: -1.1,
     mood: "golden",
+    orientation: "landscape",
+    featured: true,
   },
   {
     id: "frame-02",
-    folio: "FRAME 02 / 03",
+    folio: "FRAME 02 / 06",
+    src: "/images/monika-6.jpg",
+    title: "Milan Street Editorial",
+    subtitle: "Black cap, mirror frame, pure Italian chic.",
+    caption:
+      "Effortless styling, sharp silhouette, and that unmistakable cool energy that belongs straight on a Vogue Italia spread.",
+    dateTag: "LOOKBOOK · ISSUE 18",
+    tiltDeg: 1.2,
+    mood: "warm",
+    orientation: "portrait",
+    featured: true,
+  },
+  {
+    id: "frame-03",
+    folio: "FRAME 03 / 06",
     src: "/images/monika-2.jpg",
     title: "Warmth & Glow",
     subtitle: "Soft light, sharp wit, unforgettable energy.",
     caption:
       "Every room gets warmer the second you walk in — and somehow every story gets ten times funnier when you tell it.",
     dateTag: "31.12 · ARCHIVE PRINT",
-    tiltDeg: 1.4,
+    tiltDeg: -0.9,
     mood: "warm",
+    orientation: "landscape",
+    featured: true,
   },
   {
-    id: "frame-03",
-    folio: "FRAME 03 / 03",
+    id: "frame-04",
+    folio: "FRAME 04 / 06",
+    src: "/images/monika-4.jpg",
+    title: "Golden Hour Glamour",
+    subtitle: "Gold watch, effortless pose, timeless aura.",
+    caption:
+      "Poised, radiant, and stepping into eighteen with the confidence of someone who owns every second.",
+    dateTag: "EVENING PRINT · 18",
+    tiltDeg: -1.3,
+    mood: "golden",
+    orientation: "landscape",
+  },
+  {
+    id: "frame-05",
+    folio: "FRAME 05 / 06",
+    src: "/images/monika-5.jpg",
+    title: "Midnight Smile",
+    subtitle: "Soft shadows, bright eyes, fearless charm.",
+    caption:
+      "Always ready to bring warmth, laughter, and iconic energy long after the sun goes down.",
+    dateTag: "NIGHT PRINT · 31.12",
+    tiltDeg: 1.1,
+    mood: "midnight",
+    orientation: "portrait",
+  },
+  {
+    id: "frame-06",
+    folio: "FRAME 06 / 06",
     src: "/images/monika-3.jpg",
     title: "After-Dark Edition",
     subtitle: "Iconic night-print drama & fearless creativity.",
     caption:
-      "Unapologetically bold, always ready for the bit, and effortlessly iconic even in low light.",
-    dateTag: "NIGHT PRINT · LIMITED",
-    tiltDeg: -0.9,
+      "Unapologetically bold, always down for the aesthetic, and effortlessly iconic even in low light.",
+    dateTag: "COLLECTOR'S FRAME",
+    tiltDeg: -0.8,
     mood: "midnight",
+    orientation: "landscape",
   },
 ];
 
@@ -137,6 +184,6 @@ export const WISH_JAR_NOTES: string[] = [
   "Your friends are endlessly proud of the woman you are becoming.",
   "May every single photo you take at 18 look like an editorial cover.",
   "Keep chasing the things that make your heart race — we are cheering from the front row.",
-  "Eighteen looks unreal on you, Monika. Happy Birthday, legend!",
+  "Eighteen looks unreal on you, Monika. Buon compleanno, legend!",
   "Arms wide open to 18: embrace every wild, beautiful chapter ahead.",
 ];
