@@ -310,7 +310,7 @@ export function FriendsWallSection({
         </div>
 
         <div className="max-w-[62ch] mx-auto space-y-3.5">
-          <h2 className="type-h2 italic" style={{ color: "var(--primary)" }}>
+          <h2 className="type-h2" style={{ color: "var(--primary)" }}>
             {FEATURED_LETTER.greeting}
           </h2>
 
@@ -325,10 +325,14 @@ export function FriendsWallSection({
             style={{ borderColor: "var(--border)" }}
           >
             <div>
-              <p className="type-small text-muted-foreground italic">{FEATURED_LETTER.closing}</p>
-              <p className="type-h3 italic mt-1" style={{ color: "var(--primary)" }}>
-                {FEATURED_LETTER.signature}
+              <p className="type-h3 leading-snug" style={{ color: "var(--primary)" }}>
+                {FEATURED_LETTER.closing}
               </p>
+              {FEATURED_LETTER.signature && (
+                <p className="type-small text-muted-foreground italic mt-1">
+                  {FEATURED_LETTER.signature}
+                </p>
+              )}
             </div>
 
             <svg
@@ -366,17 +370,17 @@ export function FriendsWallSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
             <span className="badge badge-solid mb-3" data-tone="pink">
-              OPEN GUESTBOOK · FRIENDS&apos; CORNER ♡
+              FRIENDS&apos; BIRTHDAY WALL ♡
             </span>
             <h2 className="type-h1 mb-2">
-              Notes From Your{" "}
+              Leave Monika a{" "}
               <span className="italic" style={{ color: "var(--primary)" }}>
-                Girls &amp; Friends.
+                Little Birthday Message
               </span>
             </h2>
             <p className="type-body text-muted-foreground max-w-[58ch]">
-              Every friend can sign Monika&apos;s 18th birthday wall — in English or Italiano.
-              Write your note below and pin it straight onto the blush glass board!
+              Got something to tell her? Leave a little birthday wish, a sweet message or just
+              something that&apos;ll make her smile.
             </p>
           </div>
 
@@ -595,23 +599,23 @@ export function FriendsWallSection({
         </div>
       )}
 
-      {/* Friends' Wishes Grid OR Clean Empty State (Zero Fake Comments) */}
+      {/* Friends' Wishes Grid OR Personal Empty State */}
       {filteredMessages.length === 0 ? (
         <div className="riso-glass-panel p-7 sm:p-9 text-center space-y-4">
           <div className="flex justify-center">
             <span className="badge badge-soft" data-tone="pink">
-              <Sparkles className="w-3.5 h-3.5" /> READY FOR REAL NOTES ♡
+              <Sparkles className="w-3.5 h-3.5" /> FOR MONIKA ♡
             </span>
           </div>
           <h3 className="type-h2">
             {messages.length === 0
-              ? "Be the First to Sign Monika's 18th Wall"
+              ? "Leave Monika a Little Birthday Message"
               : `No notes in "${activeFilter}" yet`}
           </h3>
           <p className="type-body text-muted-foreground max-w-[50ch] mx-auto">
             {messages.length === 0
-              ? "This wall starts completely clean — zero fake messages. Click below to post the very first real birthday wish for Monika (English or Italiano)."
-              : "Switch to All or add a new wish under this squad badge."}
+              ? "Got something to tell her? Leave a little birthday wish, a sweet message or just something that'll make her smile."
+              : "Switch to All or leave a sweet birthday wish under this badge."}
           </p>
           {!composerOpen && (
             <div className="pt-2 flex justify-center">
@@ -628,7 +632,7 @@ export function FriendsWallSection({
               >
                 <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-widest">
                   <PenLine className="w-4 h-4" />
-                  Write the First Wish
+                  Leave a Birthday Message
                 </span>
               </LiquidGlass>
             </div>

@@ -157,8 +157,8 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
 
         <p className="type-body text-muted-foreground max-w-[54ch] mx-auto mb-7">
           {candlesBlown
-            ? "Happy 18th Birthday, Monika! Whenever you want a little sparkle this year, pull a sweet note from your Birthday Wish Jar below. ♡"
-            : "December 31st, midnight on the horizon — tap below to blow out your 18th birthday candles and unlock your sweet Wish Jar."}
+            ? "Happy 18th Birthday, Monika! I hope every single wish you just made comes true this year. ♡"
+            : "Tap below, blow out your candles and make a wish. I hope at least one of those wishes comes true this year."}
         </p>
 
         {/* Action Buttons */}
