@@ -8,7 +8,7 @@ import {
   PenLine,
   Sparkles,
   Sun,
-  Trophy,
+  Star,
   VolumeX,
 } from "lucide-react";
 import {
@@ -34,11 +34,11 @@ interface FloatingNavProps {
 }
 
 const NAV_ITEMS: { id: SectionId; label: string; short: string; icon: typeof Sparkles }[] = [
-  { id: "cover", label: "Cover", short: "Cover", icon: Sparkles },
-  { id: "frames", label: "Photos", short: "Photos", icon: Camera },
-  { id: "jude", label: "VIP Guests", short: "VIPs ♡", icon: Trophy },
-  { id: "wishes", label: "Wishes", short: "Wishes", icon: Heart },
-  { id: "finale", label: "Make a Wish", short: "Wish", icon: Cake },
+  { id: "cover", label: "01 Cover", short: "Cover", icon: Sparkles },
+  { id: "frames", label: "02 Photos", short: "Photos", icon: Camera },
+  { id: "jude", label: "03 VIP Guest", short: "VIP ♡", icon: Star },
+  { id: "wishes", label: "04 Wishes", short: "Wishes", icon: Heart },
+  { id: "finale", label: "05 Wish 18", short: "Wish", icon: Cake },
 ];
 
 export function FloatingNav({
@@ -71,29 +71,29 @@ export function FloatingNav({
                 radius="capsule"
                 bezel={14}
                 interactive
-                tint="#e13c88"
+                tint="#d61f7a"
                 onClick={() => onNavigate("cover")}
                 aria-label="Scroll to top cover"
                 className="lg-brand-pill cursor-pointer border-0"
               >
-                <span className="font-heading italic text-base font-bold tracking-normal">
-                  Monika
+                <span className="font-code text-xs font-medium tracking-widest uppercase">
+                  MONIKA
                 </span>
                 <span
-                  className="inline-flex items-center justify-center px-2.5 py-0.5 text-[11px] font-semibold rounded-full"
+                  className="inline-flex items-center justify-center px-2.5 py-0.5 text-[11px] font-code font-medium rounded-full"
                   style={{
-                    background: "rgba(255, 255, 255, 0.92)",
-                    color: "#c92772",
+                    background: isDark ? "#24081d" : "#ffd6ea",
+                    color: isDark ? "#ff8ec4" : "#6e1145",
                   }}
                 >
-                  18 ♡
+                  18
                 </span>
               </LiquidGlass>
 
               <ToolbarSpacer />
 
               <ToolbarGroup
-                label="Birthday sections"
+                label="Zine sections"
                 selectable
                 value={activeSection}
                 onChange={(val) => onNavigate(val as SectionId)}
@@ -130,19 +130,19 @@ export function FloatingNav({
                 />
                 <ToolbarItem
                   id="sign-wall"
-                  label="Write a Wish for Monika"
+                  label="Leave a Birthday Message"
                   icon={<PenLine className="w-[18px] h-[18px]" />}
                   onClick={onOpenComposer}
                 />
                 <ToolbarItem
                   id="confetti"
-                  label="Pink Confetti Shower"
+                  label="Celebrate with Pink Confetti"
                   icon={<PartyPopper className="w-[18px] h-[18px]" />}
                   onClick={onCelebrate}
                 />
                 <ToolbarItem
                   id="theme"
-                  label={isDark ? "Switch to Blush Pink Day" : "Switch to Velvet Rose Night"}
+                  label={isDark ? "Switch to Pink Paper Mode" : "Switch to Night Print Mode"}
                   icon={
                     isDark ? (
                       <Sun className="w-[18px] h-[18px]" />
@@ -183,7 +183,7 @@ export function FloatingNav({
               <ToolbarGroup label="Actions">
                 <ToolbarItem
                   id="m-theme"
-                  label={isDark ? "Blush Day" : "Velvet Night"}
+                  label={isDark ? "Pink Paper Mode" : "Night Print Mode"}
                   icon={
                     isDark ? (
                       <Sun className="w-[17px] h-[17px]" />
@@ -195,7 +195,7 @@ export function FloatingNav({
                 />
                 <ToolbarItem
                   id="m-sign"
-                  label="Write a Wish"
+                  label="Leave a Message"
                   icon={<PenLine className="w-[17px] h-[17px]" />}
                   onClick={onOpenComposer}
                 />

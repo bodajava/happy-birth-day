@@ -54,8 +54,8 @@ export function ItalianMusicPlayer({
           aria-label={isPlaying ? "Pause Italian birthday song" : "Play Italian birthday song"}
           className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-90 text-white"
           style={{
-            background: "linear-gradient(135deg, #f05ca3, #d6337c)",
-            boxShadow: "0 6px 14px -4px rgba(214, 51, 124, 0.45)",
+            background: "var(--primary)",
+            color: "var(--primary-foreground)",
           }}
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 translate-x-[1px]" />}

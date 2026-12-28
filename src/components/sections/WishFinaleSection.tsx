@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { animate } from "animejs";
-import { Flame, Heart, RotateCcw, Shuffle, Sparkles } from "lucide-react";
+import { Flame, RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import { LiquidGlass } from "@/components/liquid-glass";
 import { WISH_JAR_NOTES } from "@/data/monika";
 import { launchRisoConfetti } from "@/lib/confetti";
@@ -65,25 +65,24 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
         ease: "outBack",
       });
     }
-    launchRisoConfetti({ count: 42, originX: 0.5, originY: 0.65 });
+    launchRisoConfetti({ count: 40, originX: 0.5, originY: 0.65 });
   };
 
   return (
-    <section id="finale" className="riso-section riso-container relative z-10 pb-24 sm:pb-14">
+    <section id="finale" className="riso-section riso-container relative z-10 pb-24 sm:pb-16">
       <div className="folio-rule">
         <span className="badge badge-solid" data-tone="pink">
-          CHAPTER 06
+          FOLIO 05
         </span>
         <span className="type-label text-muted-foreground">MAKE AN 18TH WISH · 31 DECEMBER</span>
         <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-          SWEET EIGHTEEN FINALE ♡
+          FINALE SPREAD
         </span>
       </div>
 
-      {/* Main Pink Liquid Glass 18 Candles & Wish Jar Card */}
-      <div className="riso-glass-panel p-6 sm:p-9 text-center relative overflow-hidden">
-        {/* Interactive Pastel Pink "18" Candles */}
-        <div ref={flamesRef} className="mx-auto mb-4 flex items-end justify-center gap-6 sm:gap-8">
+      {/* Original Risograph 18 Candles & Wish Jar Card */}
+      <div className="riso-glass-panel p-7 sm:p-10 text-center relative overflow-hidden">
+        <div ref={flamesRef} className="mx-auto mb-5 flex items-end justify-center gap-6 sm:gap-9">
           {["1", "8"].map((digit, i) => (
             <div key={digit} className="flex flex-col items-center">
               <div className="h-14 flex items-end justify-center mb-1 relative">
@@ -98,36 +97,41 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 >
                   <path
                     d="M20 4 C29 18, 34 30, 32 40 C30 49, 25 53, 20 53 C15 53, 10 49, 8 40 C6 30, 11 18, 20 4 Z"
-                    fill="#ff5ca8"
+                    fill="#ff48a0"
                   />
                   <path
                     d="M20 17 C25 26, 27 34, 26 42 C25 47, 22 50, 20 50 C18 50, 15 47, 14 42 C13 34, 15 26, 20 17 Z"
-                    fill="#ffd27d"
+                    fill="#ffc233"
                   />
-                  <circle cx="20" cy="42" r="4" fill="#ffffff" />
+                  <circle cx="20" cy="42" r="4" fill="#fff5fa" />
                 </svg>
 
                 {candlesBlown && (
-                  <span
-                    className="absolute bottom-2 text-sm"
-                    style={{ color: "var(--primary)" }}
-                  >
+                  <span className="absolute bottom-2 font-code text-xs uppercase tracking-widest opacity-65">
                     ✦
                   </span>
                 )}
               </div>
 
-              <div className="w-[3px] h-3 mb-0.5 rounded-full" style={{ background: "var(--primary)" }} />
+              <div className="w-[3px] h-3 mb-0.5" style={{ background: "var(--foreground)" }} />
 
               <div className="relative">
                 <div
-                  className="font-heading italic font-bold leading-none select-none"
+                  aria-hidden="true"
+                  className="font-heading font-extrabold leading-none select-none absolute inset-0 translate-x-[4px] translate-y-[4px]"
                   style={{
                     fontSize: "clamp(64px, 12vw, 96px)",
-                    background: "linear-gradient(180deg, #ff7ab8 0%, #d6337c 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    filter: "drop-shadow(0 12px 22px rgba(214, 51, 124, 0.28))",
+                    color: "var(--accent)",
+                    opacity: 0.85,
+                  }}
+                >
+                  {digit}
+                </div>
+                <div
+                  className="font-heading font-extrabold leading-none select-none relative"
+                  style={{
+                    fontSize: "clamp(64px, 12vw, 96px)",
+                    color: "var(--primary)",
                   }}
                 >
                   {digit}
@@ -138,31 +142,16 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
         </div>
 
         <h2 className="type-h1 mb-3">
-          {candlesBlown ? (
-            <>
-              Wish Locked In for{" "}
-              <span className="italic" style={{ color: "var(--primary)" }}>
-                18! ✨
-              </span>
-            </>
-          ) : (
-            <>
-              Close Your Eyes &amp;{" "}
-              <span className="italic" style={{ color: "var(--primary)" }}>
-                Make a Wish.
-              </span>
-            </>
-          )}
+          {candlesBlown ? "Wish Locked In for 18! ✨" : "Close Your Eyes & Make a Wish."}
         </h2>
 
-        <p className="type-body text-muted-foreground max-w-[54ch] mx-auto mb-7">
+        <p className="type-body text-muted-foreground max-w-[54ch] mx-auto mb-6">
           {candlesBlown
-            ? "Happy 18th Birthday, Monika! I hope every single wish you just made comes true this year. ♡"
+            ? "Happy 18th Birthday, Monika! I hope at least one of those wishes comes true this year. ♡"
             : "Tap below, blow out your candles and make a wish. I hope at least one of those wishes comes true this year."}
         </p>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-7">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
           {!candlesBlown ? (
             <LiquidGlass
               as="button"
@@ -172,11 +161,11 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
               radius="capsule"
               bezel={14}
               interactive
-              tint="#e13c88"
+              tint="#d61f7a"
               onClick={handleBlowCandles}
               className="lg-cta-pill cursor-pointer border-0"
             >
-              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
                 <Flame className="w-4 h-4" />
                 Blow Out the Candles
               </span>
@@ -190,11 +179,11 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 radius="capsule"
                 bezel={14}
                 interactive
-                tint="#e13c88"
+                tint="#d61f7a"
                 onClick={handlePullWish}
                 className="lg-cta-pill cursor-pointer border-0"
               >
-                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
                   <Shuffle className="w-4 h-4" />
                   Pull Another Wish ({wishIdx + 1}/{WISH_JAR_NOTES.length})
                 </span>
@@ -208,12 +197,12 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
           )}
         </div>
 
-        {/* Sweet Blush Wish Jar Card */}
+        {/* Risograph Wish Jar Box */}
         <div
           ref={wishCardRef}
-          className="max-w-xl mx-auto p-6 sm:p-7 rounded-[24px] border text-left relative"
+          className="max-w-xl mx-auto p-5 sm:p-6 rounded-[4px] border-2 text-left relative"
           style={{
-            borderColor: "var(--border)",
+            borderColor: "var(--primary)",
             background: "var(--glass-surface-strong)",
             boxShadow: "var(--shadow-sm)",
           }}
@@ -225,30 +214,29 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
             <button
               type="button"
               onClick={handlePullWish}
-              className="text-xs font-semibold underline cursor-pointer"
+              className="type-mono text-xs underline cursor-pointer"
               style={{ color: "var(--primary)" }}
             >
-              Next wish →
+              Next note →
             </button>
           </div>
           <p className="type-h3 leading-snug">&ldquo;{WISH_JAR_NOTES[wishIdx]}&rdquo;</p>
         </div>
       </div>
 
-      {/* Sweet Romantic Footer */}
+      {/* Pink Risograph Colophon Footer */}
       <footer
-        className="mt-8 pt-5 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-medium text-muted-foreground"
-        style={{ borderColor: "var(--border)" }}
+        className="mt-10 pt-5 border-t-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 type-mono text-xs text-muted-foreground"
+        style={{ borderColor: "var(--primary)" }}
       >
-        <div className="inline-flex items-center gap-1.5">
-          <Heart className="w-3.5 h-3.5" fill="var(--primary)" style={{ color: "var(--primary)" }} />
-          <strong className="text-foreground">Monika · Sweet 18</strong> — Buon 18° Compleanno · 31
-          December
+        <div>
+          <strong className="text-foreground">MONIKA · ISSUE NO. 18</strong> — DECEMBER 31 PINK
+          BIRTHDAY PRESS
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <span>Tanti Auguri a Te 🇮🇹</span>
-          <span>♡</span>
-          <span>Made with endless love for Monika</span>
+          <span>TANTI AUGURI A TE 🇮🇹</span>
+          <span>·</span>
+          <span>MADE WITH LOVE FOR MONIKA ♡</span>
         </div>
       </footer>
     </section>

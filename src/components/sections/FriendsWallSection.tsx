@@ -33,9 +33,9 @@ interface FriendsWallSectionProps {
   onComposerOpenChange: (open: boolean) => void;
 }
 
-const STORAGE_KEY = "monika_18_friend_wishes_v1";
-const LIKES_KEY = "monika_18_friend_likes_v1";
-const CATEGORIES: ("All" | FriendCategory)[] = ["All", "Bestie", "Squad", "Day One", "Jude Club"];
+const STORAGE_KEY = "monika_18_friend_wishes_v2";
+const LIKES_KEY = "monika_18_friend_likes_v2";
+const CATEGORIES: ("All" | FriendCategory)[] = ["All", "Bestie", "Squad", "Day One", "VIP"];
 
 function encodeWishesToHash(wishes: FriendMessage[]): string {
   try {
@@ -79,7 +79,7 @@ function loadInitialMessages(): FriendMessage[] {
       if (Array.isArray(parsed)) fromStorage = parsed;
     }
   } catch {
-    // ignore storage errors
+    // ignore
   }
 
   const map = new Map<string, FriendMessage>();
@@ -140,21 +140,21 @@ export function FriendsWallSection({
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".letter-para", {
-        y: 18,
+        y: 16,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.14,
+        duration: 0.6,
+        stagger: 0.12,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".featured-letter-card",
-          start: "top 80%",
+          start: "top 82%",
           once: true,
         },
       });
 
       ScrollTrigger.create({
         trigger: ".signature-trigger",
-        start: "top 88%",
+        start: "top 90%",
         once: true,
         onEnter: () => {
           const svgEl = sigSvgRef.current;
@@ -163,8 +163,8 @@ export function FriendsWallSection({
           const drawables = svg.createDrawable(paths);
           animate(drawables, {
             draw: ["0 0", "0 1"],
-            duration: 1600,
-            delay: stagger(180),
+            duration: 1500,
+            delay: stagger(160),
             ease: "inOutSine",
           });
         },
@@ -212,7 +212,7 @@ export function FriendsWallSection({
     const newMsg: FriendMessage = {
       id: `custom-${Date.now()}`,
       author: cleanAuthor,
-      role: role.trim() || "Monika's Friend",
+      role: role.trim() || "Friend",
       category,
       ink,
       message: cleanText,
@@ -263,7 +263,7 @@ export function FriendsWallSection({
       setShareFeedback("link");
       window.setTimeout(() => setShareFeedback("idle"), 2500);
     } catch {
-      window.prompt("Copy this link with all friends' wishes:", url);
+      window.prompt("Copy this link with your new wishes:", url);
     }
   };
 
@@ -277,68 +277,59 @@ export function FriendsWallSection({
     }
   };
 
-  const getAvatarGradient = (theme: InkTheme) => {
-    if (theme === "pink") return "linear-gradient(135deg, #ff99cb, #e84c96)";
-    if (theme === "night") return "linear-gradient(135deg, #d896ff, #9b4dca)";
-    return "linear-gradient(135deg, #f05ca3, #b82368)";
+  const getInkAccent = (theme: InkTheme) => {
+    if (theme === "pink") return "var(--accent)";
+    if (theme === "plum") return isDark ? "#d87aff" : "#9c1f6e";
+    return "var(--primary)";
   };
 
   return (
     <section id="wishes" ref={sectionRef} className="riso-section riso-container relative z-10">
       <div className="folio-rule">
-        <span className="badge badge-solid">CHAPTER 05</span>
+        <span className="badge badge-solid">FOLIO 04</span>
         <span className="type-label text-muted-foreground">
-          LOVE LETTER &amp; FRIENDS&apos; WISHES WALL
+          THE LETTER &amp; FRIENDS&apos; WISHES WALL
         </span>
         <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-          {messages.length} {messages.length === 1 ? "WISH" : "WISHES"} ♡
+          {messages.length} NOTES PRINTED
         </span>
       </div>
 
-      {/* PART A: Featured Love Letter */}
-      <article className="featured-letter-card riso-glass-panel p-6 sm:p-8 mb-9 relative overflow-hidden">
+      {/* PART A: Lishi's Personal Featured Letter */}
+      <article className="featured-letter-card riso-glass-panel p-6 sm:p-9 mb-10 relative overflow-hidden">
         <div
-          className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b"
-          style={{ borderColor: "var(--border)" }}
+          className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3.5 border-b-2"
+          style={{ borderColor: "var(--primary)" }}
         >
           <span className="badge badge-soft" data-tone="pink">
             <Sparkles className="w-3 h-3" /> {FEATURED_LETTER.folio}
           </span>
-          <span className="type-mono text-xs text-muted-foreground">
-            31 DECEMBER · SWEET EIGHTEEN ♡
-          </span>
+          <span className="type-mono text-xs text-muted-foreground">31 DECEMBER · TURNING 18</span>
         </div>
 
-        <div className="max-w-[62ch] mx-auto space-y-3.5">
+        <div className="max-w-[62ch] mx-auto space-y-4">
           <h2 className="type-h2" style={{ color: "var(--primary)" }}>
             {FEATURED_LETTER.greeting}
           </h2>
 
           {FEATURED_LETTER.paragraphs.map((para, idx) => (
-            <p key={idx} className="letter-para type-body leading-[1.78]">
+            <p key={idx} className="letter-para type-body leading-[1.72]">
               {para}
             </p>
           ))}
 
           <div
-            className="signature-trigger pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t"
+            className="signature-trigger pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-dashed"
             style={{ borderColor: "var(--border)" }}
           >
-            <div>
-              <p className="type-h3 leading-snug" style={{ color: "var(--primary)" }}>
-                {FEATURED_LETTER.closing}
-              </p>
-              {FEATURED_LETTER.signature && (
-                <p className="type-small text-muted-foreground italic mt-1">
-                  {FEATURED_LETTER.signature}
-                </p>
-              )}
-            </div>
+            <p className="type-h3 leading-snug" style={{ color: "var(--primary)" }}>
+              {FEATURED_LETTER.closing}
+            </p>
 
             <svg
               ref={sigSvgRef}
               viewBox="0 0 210 64"
-              className="w-44 h-14 shrink-0"
+              className="w-40 h-12 shrink-0"
               fill="none"
               aria-hidden="true"
             >
@@ -365,19 +356,14 @@ export function FriendsWallSection({
         </div>
       </article>
 
-      {/* PART B: Friends' Wishes Wall Header */}
-      <div className="mb-8 space-y-6">
+      {/* PART B: Friends' Wishes Wall Header & Controls */}
+      <div className="mb-7 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
-            <span className="badge badge-solid mb-3" data-tone="pink">
-              FRIENDS&apos; BIRTHDAY WALL ♡
+            <span className="badge badge-solid mb-2.5" data-tone="pink">
+              FRIENDS&apos; BIRTHDAY WALL
             </span>
-            <h2 className="type-h1 mb-2">
-              Leave Monika a{" "}
-              <span className="italic" style={{ color: "var(--primary)" }}>
-                Little Birthday Message
-              </span>
-            </h2>
+            <h2 className="type-h1 mb-2">Leave Monika a Little Birthday Message</h2>
             <p className="type-body text-muted-foreground max-w-[58ch]">
               Got something to tell her? Leave a little birthday wish, a sweet message or just
               something that&apos;ll make her smile.
@@ -392,13 +378,13 @@ export function FriendsWallSection({
               radius="capsule"
               bezel={14}
               interactive
-              tint="#e13c88"
+              tint="#d61f7a"
               onClick={() => onComposerOpenChange(!composerOpen)}
               className="lg-cta-pill cursor-pointer border-0"
             >
-              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
                 {composerOpen ? <X className="w-4 h-4" /> : <MessageSquarePlus className="w-4 h-4" />}
-                {composerOpen ? "Close Composer" : "Write a Wish for Monika"}
+                {composerOpen ? "Close Composer" : "Leave a Birthday Message"}
               </span>
             </LiquidGlass>
 
@@ -406,7 +392,7 @@ export function FriendsWallSection({
               type="button"
               onClick={handleCopyShareLink}
               className="btn btn-outline !text-xs"
-              title="Copy a shareable URL that carries all friends' wishes"
+              title="Copy a shareable link with new wishes"
             >
               {shareFeedback === "link" ? (
                 <>
@@ -456,17 +442,17 @@ export function FriendsWallSection({
         </div>
       </div>
 
-      {/* Expandable Pink Liquid Glass Composer */}
+      {/* Expandable Risograph × Liquid Glass Wish Composer */}
       {composerOpen && (
-        <div ref={composerRef} className="mb-10">
+        <div ref={composerRef} className="mb-8">
           <form onSubmit={handleSubmit} className="riso-glass-panel p-6 sm:p-8 space-y-5">
             <div
-              className="flex items-center justify-between gap-4 pb-3 border-b"
+              className="flex items-center justify-between gap-4 pb-3 border-b border-dashed"
               style={{ borderColor: "var(--border)" }}
             >
               <div className="flex items-center gap-2.5">
                 <PenLine className="w-5 h-5" style={{ color: "var(--primary)" }} />
-                <h3 className="type-h3">Sign Monika&apos;s 18th Birthday Wall</h3>
+                <h3 className="type-h3">Leave Monika a Little Birthday Message</h3>
               </div>
               <span className="type-mono text-xs text-muted-foreground">EN / IT SUPPORTED 🇮🇹</span>
             </div>
@@ -497,7 +483,7 @@ export function FriendsWallSection({
                   maxLength={40}
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  placeholder="e.g. Migliore amica / Bestie since 2021"
+                  placeholder="e.g. Bestie / Friends / Migliore amica"
                   className="input"
                 />
               </div>
@@ -505,21 +491,19 @@ export function FriendsWallSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <span className="type-label block">Squad Badge</span>
-                <div className="flex flex-wrap gap-2.5">
-                  {(["Bestie", "Squad", "Day One", "Jude Club"] as FriendCategory[]).map((cat) => (
+                <span className="type-label block">Badge</span>
+                <div className="flex flex-wrap gap-2">
+                  {(["Bestie", "Squad", "Day One", "VIP"] as FriendCategory[]).map((cat) => (
                     <button
                       key={cat}
                       type="button"
                       onClick={() => setCategory(cat)}
-                      className="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border cursor-pointer transition-all"
+                      className="px-4 py-2 font-code text-xs uppercase tracking-wider border-2 cursor-pointer transition-all"
                       style={{
-                        borderColor: category === cat ? "transparent" : "var(--border)",
-                        background:
-                          category === cat
-                            ? "linear-gradient(135deg, #f05ca3, #d6337c)"
-                            : "var(--glass-surface)",
-                        color: category === cat ? "#ffffff" : "var(--foreground)",
+                        borderColor: "var(--primary)",
+                        background: category === cat ? "var(--primary)" : "transparent",
+                        color:
+                          category === cat ? "var(--primary-foreground)" : "var(--foreground)",
                       }}
                     >
                       {cat}
@@ -529,28 +513,28 @@ export function FriendsWallSection({
               </div>
 
               <div className="space-y-2">
-                <span className="type-label block">Card Shade</span>
-                <div className="flex flex-wrap gap-2.5">
+                <span className="type-label block">Pink Stamp Ink</span>
+                <div className="flex flex-wrap gap-2">
                   {(
                     [
-                      { id: "pink", label: "Ballet Pink", dot: "#ff8ac4" },
-                      { id: "blue", label: "Berry Rose", dot: "#d6337c" },
-                      { id: "night", label: "Pearl Lilac", dot: "#c57bf0" },
+                      { id: "pink", label: "Hot Pink", dot: "#ff5ca8" },
+                      { id: "berry", label: "Berry Ink", dot: "#d61f7a" },
+                      { id: "plum", label: "Deep Plum", dot: "#9c1f6e" },
                     ] as const
                   ).map((opt) => (
                     <button
                       key={opt.id}
                       type="button"
                       onClick={() => setInk(opt.id)}
-                      className="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border cursor-pointer inline-flex items-center gap-2 transition-all"
+                      className="px-4 py-2 font-code text-xs uppercase tracking-wider border-2 cursor-pointer inline-flex items-center gap-2 transition-all"
                       style={{
-                        borderColor: ink === opt.id ? "var(--primary)" : "var(--border)",
-                        background: ink === opt.id ? "var(--secondary)" : "var(--glass-surface)",
+                        borderColor: "var(--primary)",
+                        background: ink === opt.id ? "var(--secondary)" : "transparent",
                         color: "var(--foreground)",
                       }}
                     >
                       <span
-                        className="w-3 h-3 rounded-full inline-block"
+                        className="w-3 h-3 rounded-full inline-block border border-black/15"
                         style={{ background: opt.dot }}
                       />
                       {opt.label}
@@ -575,7 +559,7 @@ export function FriendsWallSection({
                 maxLength={360}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Write a favorite memory, inside joke, or birthday wish in English or Italiano (Tanti auguri Monika!)..."
+                placeholder="Write a sweet message, inside joke, or birthday wish (English or Italiano)..."
                 className="input !h-auto py-3 resize-y"
               />
             </div>
@@ -588,136 +572,97 @@ export function FriendsWallSection({
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <span className="type-mono text-xs text-muted-foreground">
-                Saved instantly · Use &ldquo;Share Wall Link&rdquo; to send collected wishes together ♡
+                Use &ldquo;Share Wall Link&rdquo; to share any new messages you add!
               </span>
               <button type="submit" data-sound="custom" className="btn btn-primary">
                 <Send className="w-4 h-4" />
-                Post onto Monika&apos;s Wall
+                Stamp onto Monika&apos;s Wall
               </button>
             </div>
           </form>
         </div>
       )}
 
-      {/* Friends' Wishes Grid OR Personal Empty State */}
-      {filteredMessages.length === 0 ? (
-        <div className="riso-glass-panel p-7 sm:p-9 text-center space-y-4">
-          <div className="flex justify-center">
-            <span className="badge badge-soft" data-tone="pink">
-              <Sparkles className="w-3.5 h-3.5" /> FOR MONIKA ♡
-            </span>
-          </div>
-          <h3 className="type-h2">
-            {messages.length === 0
-              ? "Leave Monika a Little Birthday Message"
-              : `No notes in "${activeFilter}" yet`}
-          </h3>
-          <p className="type-body text-muted-foreground max-w-[50ch] mx-auto">
-            {messages.length === 0
-              ? "Got something to tell her? Leave a little birthday wish, a sweet message or just something that'll make her smile."
-              : "Switch to All or leave a sweet birthday wish under this badge."}
-          </p>
-          {!composerOpen && (
-            <div className="pt-2 flex justify-center">
-              <LiquidGlass
-                as="button"
-                variant="regular"
-                tone={isDark ? "dark" : "light"}
-                radius="capsule"
-                bezel={14}
-                interactive
-                tint="#e13c88"
-                onClick={() => onComposerOpenChange(true)}
-                className="lg-cta-pill cursor-pointer border-0"
-              >
-                <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-widest">
-                  <PenLine className="w-4 h-4" />
-                  Leave a Birthday Message
-                </span>
-              </LiquidGlass>
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredMessages.map((msg) => {
-            const liked = !!likedIds[msg.id];
-            return (
-              <article
-                key={msg.id}
-                data-wish-id={msg.id}
-                className="riso-glass-panel riso-glass-interactive p-6 sm:p-7 flex flex-col justify-between gap-5"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-11 h-11 rounded-full flex items-center justify-center font-heading italic font-bold text-lg text-white shrink-0"
-                      style={{
-                        background: getAvatarGradient(msg.ink),
-                        boxShadow: "0 8px 18px -6px rgba(214, 51, 124, 0.45)",
-                      }}
-                    >
-                      {msg.author.slice(0, 1).toUpperCase()}
-                    </div>
-                    <div>
-                      <h3 className="type-h3 leading-tight">{msg.author}</h3>
-                      <div className="type-mono text-xs text-muted-foreground">{msg.role}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="badge badge-soft" data-tone="pink">
-                      {msg.category}
-                    </span>
-                    {msg.isCustom && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCustom(msg.id)}
-                        aria-label={`Remove ${msg.author}'s note`}
-                        title="Remove note"
-                        className="p-2 opacity-60 hover:opacity-100 cursor-pointer"
-                        style={{ color: "var(--destructive)" }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                <p className="type-body leading-relaxed flex-1">&ldquo;{msg.message}&rdquo;</p>
-
-                <div
-                  className="pt-4 border-t flex items-center justify-between gap-2"
-                  style={{ borderColor: "var(--border)" }}
-                >
-                  <span className="type-mono text-xs text-muted-foreground">
-                    SENT WITH LOVE · {msg.date}
-                  </span>
-
-                  <button
-                    type="button"
-                    data-sound="custom"
-                    onClick={(e) => handleToggleLike(msg.id, e.currentTarget)}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors"
+      {/* Friends' Wishes Grid — All 5 Real Friends' Messages Permanently Visible */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        {filteredMessages.map((msg) => {
+          const liked = !!likedIds[msg.id];
+          const accentColor = getInkAccent(msg.ink);
+          return (
+            <article
+              key={msg.id}
+              data-wish-id={msg.id}
+              className="riso-glass-panel riso-glass-interactive p-6 flex flex-col justify-between gap-5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-[2px] border-2 flex items-center justify-center font-heading font-extrabold text-lg shrink-0 text-white"
                     style={{
-                      borderColor: liked ? "var(--primary)" : "var(--border)",
-                      background: liked ? "var(--secondary)" : "transparent",
-                      color: "var(--foreground)",
+                      borderColor: "var(--primary)",
+                      background: accentColor,
                     }}
                   >
-                    <Heart
-                      className="w-3.5 h-3.5"
-                      fill={liked ? "var(--primary)" : "none"}
-                      style={{ color: liked ? "var(--primary)" : "currentColor" }}
-                    />
-                    <span className="tabular-nums">{msg.likes}</span>
-                  </button>
+                    {msg.author.slice(0, 1).toUpperCase()}
+                  </div>
+                  <div>
+                    <h3 className="type-h3 leading-tight">{msg.author}</h3>
+                    <div className="type-mono text-xs text-muted-foreground">{msg.role}</div>
+                  </div>
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+
+                <div className="flex items-center gap-2">
+                  <span className="badge badge-soft" data-tone="pink">
+                    {msg.category}
+                  </span>
+                  {msg.isCustom && (
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteCustom(msg.id)}
+                      aria-label={`Remove ${msg.author}'s note`}
+                      title="Remove note"
+                      className="p-1.5 opacity-60 hover:opacity-100 cursor-pointer"
+                      style={{ color: "var(--destructive)" }}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <p className="type-body leading-relaxed flex-1">&ldquo;{msg.message}&rdquo;</p>
+
+              <div
+                className="pt-3.5 border-t border-dashed flex items-center justify-between gap-2"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <span className="type-mono text-xs text-muted-foreground">
+                  SENT WITH LOVE · {msg.date}
+                </span>
+
+                <button
+                  type="button"
+                  data-sound="custom"
+                  onClick={(e) => handleToggleLike(msg.id, e.currentTarget)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border font-code text-xs cursor-pointer transition-colors"
+                  style={{
+                    borderColor: liked ? "var(--primary)" : "var(--border)",
+                    background: liked ? "var(--secondary)" : "transparent",
+                    color: "var(--foreground)",
+                  }}
+                >
+                  <Heart
+                    className="w-3.5 h-3.5"
+                    fill={liked ? "var(--primary)" : "none"}
+                    style={{ color: liked ? "var(--primary)" : "currentColor" }}
+                  />
+                  <span className="tabular-nums">{msg.likes}</span>
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }
