@@ -38,7 +38,7 @@ const NAV_ITEMS: { id: SectionId; label: string; short: string; icon: typeof Spa
   { id: "cover", label: "Cover", short: "Cover", icon: Sparkles },
   { id: "story", label: "Sweet 18", short: "Story", icon: BookOpen },
   { id: "frames", label: "Photos", short: "Photos", icon: Camera },
-  { id: "jude", label: "Jude #5", short: "Jude #5", icon: Trophy },
+  { id: "jude", label: "VIP Guests", short: "VIPs ♡", icon: Trophy },
   { id: "wishes", label: "Wishes", short: "Wishes", icon: Heart },
   { id: "finale", label: "Make a Wish", short: "Wish", icon: Cake },
 ];

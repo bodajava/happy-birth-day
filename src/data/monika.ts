@@ -175,6 +175,23 @@ export const JUDE_PHOTOS = [
   },
 ] as const;
 
+export const SECOND_VIP_PHOTOS = [
+  {
+    id: "stage",
+    label: "Stage Close-up",
+    src: "/images/vip-guest-1.jpg",
+    tag: "SPECIAL VIP ♡",
+    caption: "Dropping by to wish Monika the prettiest 18th! ✨",
+  },
+  {
+    id: "night",
+    label: "Night Walk",
+    src: "/images/vip-guest-2.jpg",
+    tag: "MAIN CHARACTER ♡",
+    caption: "Midnight birthday energy for December 31st.",
+  },
+] as const;
+
 export const WISH_JAR_NOTES: string[] = [
   "Reminder: You make everyone's world softer and brighter just by being in it. ♡",
   "May your 18th year bring as many magical wins as a 90+5' Bellingham goal.",
