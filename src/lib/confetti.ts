@@ -1,4 +1,4 @@
-// Custom lightweight Canvas Risograph-palette confetti burst (no external runtime deps)
+// Custom dreamy pink, rose-gold & pearl Canvas confetti burst
 
 interface Particle {
   x: number;
@@ -9,12 +9,20 @@ interface Particle {
   color: string;
   rotation: number;
   vRot: number;
-  shape: "rect" | "circle" | "star";
+  shape: "heart" | "circle" | "star" | "ribbon";
   alpha: number;
   decay: number;
 }
 
-const RISO_COLORS = ["#1d3aa8", "#ff48a0", "#ffb7d9", "#ffc233", "#4a2a8a", "#fbf7ea"];
+const PINK_GLAM_COLORS = [
+  "#ff6fb5",
+  "#d6337c",
+  "#ffb3d9",
+  "#ffd6ea",
+  "#f6c28b",
+  "#e2a8ff",
+  "#ffffff",
+];
 
 export function launchRisoConfetti(options?: {
   count?: number;
@@ -25,7 +33,7 @@ export function launchRisoConfetti(options?: {
   if (typeof window === "undefined") return;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
-  const count = options?.count ?? 90;
+  const count = options?.count ?? 95;
   const canvas = document.createElement("canvas");
   canvas.style.position = "fixed";
   canvas.style.inset = "0";
@@ -54,31 +62,40 @@ export function launchRisoConfetti(options?: {
 
   const particles: Particle[] = Array.from({ length: count }, (_, idx) => {
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45 * spread;
-    const speed = 6 + Math.random() * 14;
-    const shapes: Particle["shape"][] = ["rect", "circle", "star"];
+    const speed = 5.5 + Math.random() * 13;
+    const shapes: Particle["shape"][] = ["heart", "star", "ribbon", "circle"];
     return {
-      x: ox + (Math.random() - 0.5) * 80,
+      x: ox + (Math.random() - 0.5) * 90,
       y: oy + (Math.random() - 0.5) * 40,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed - 3,
       size: 6 + Math.random() * 8,
-      color: RISO_COLORS[idx % RISO_COLORS.length],
+      color: PINK_GLAM_COLORS[idx % PINK_GLAM_COLORS.length],
       rotation: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.28,
+      vRot: (Math.random() - 0.5) * 0.24,
       shape: shapes[idx % shapes.length],
       alpha: 1,
-      decay: 0.008 + Math.random() * 0.009,
+      decay: 0.0075 + Math.random() * 0.0085,
     };
   });
 
   const drawStar = (c: CanvasRenderingContext2D, r: number) => {
     c.beginPath();
     for (let i = 0; i < 8; i++) {
-      const rad = i % 2 === 0 ? r : r * 0.42;
+      const rad = i % 2 === 0 ? r : r * 0.36;
       const a = (i * Math.PI) / 4;
       if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
       else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
     }
+    c.closePath();
+    c.fill();
+  };
+
+  const drawHeart = (c: CanvasRenderingContext2D, s: number) => {
+    c.beginPath();
+    c.moveTo(0, s * 0.35);
+    c.bezierCurveTo(-s * 0.6, -s * 0.2, -s * 0.5, -s * 0.75, 0, -s * 0.3);
+    c.bezierCurveTo(s * 0.5, -s * 0.75, s * 0.6, -s * 0.2, 0, s * 0.35);
     c.closePath();
     c.fill();
   };
@@ -91,7 +108,7 @@ export function launchRisoConfetti(options?: {
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.28;
+      p.vy += 0.24;
       p.vx *= 0.988;
       p.rotation += p.vRot;
       p.alpha -= p.decay;
@@ -105,12 +122,14 @@ export function launchRisoConfetti(options?: {
       ctx.rotate(p.rotation);
       ctx.fillStyle = p.color;
 
-      if (p.shape === "rect") {
-        ctx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.64);
+      if (p.shape === "ribbon") {
+        ctx.fillRect(-p.size / 2, -p.size * 0.28, p.size, p.size * 0.56);
       } else if (p.shape === "circle") {
         ctx.beginPath();
-        ctx.arc(0, 0, p.size * 0.36, 0, Math.PI * 2);
+        ctx.arc(0, 0, p.size * 0.34, 0, Math.PI * 2);
         ctx.fill();
+      } else if (p.shape === "heart") {
+        drawHeart(ctx, p.size * 0.9);
       } else {
         drawStar(ctx, p.size * 0.55);
       }

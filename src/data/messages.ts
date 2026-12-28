@@ -15,20 +15,20 @@ export interface FriendMessage {
 
 export const FEATURED_LETTER = {
   from: "Your Best Friend",
-  folio: "EDITION NO. 18 · FEATURED LETTER",
+  folio: "BIRTHDAY LOVE LETTER · 18",
   greeting: "Dearest Monika,",
   paragraphs: [
-    "Eighteen whole years of you making the world brighter, funnier, and infinitely warmer — and somehow you still manage to top yourself every single year.",
-    "I wanted to give you something that doesn't fade like flowers or sit forgotten in a drawer: a little digital zine printed just for you, filled with your portraits, a mandatory Jude Bellingham #5 appearance, and a wall where everyone who adores you can leave a piece of their heart.",
-    "Thank you for every late-night laugh, every honest conversation, and for always being unmistakably, unapologetically yourself. As the clock hits midnight on December 31st, remember that the fireworks aren't just for the new year — they are celebrating you turning 18.",
+    "Eighteen whole years of you making the world sweeter, brighter, and infinitely warmer — and somehow you still manage to shine even more every single year.",
+    "I wanted to give you something that never fades like flowers: your own dreamy pink corner on the internet, filled with your prettiest photos, a mandatory Jude Bellingham #5 appearance, an Italian birthday serenade, and a wall where everyone who adores you can leave a note from the heart.",
+    "Thank you for every late-night laugh, every honest talk, and for always being so effortlessly, beautifully yourself. As the clock strikes midnight on December 31st, remember that the fireworks aren't just for the new year — they are celebrating you turning 18.",
   ],
-  closing: "Forever in your corner, cheering louder than a full stadium,",
-  signature: "Your Bestie",
+  closing: "Forever in your corner, loving and cheering for you always,",
+  signature: "Your Bestie ♡",
 };
 
 /**
  * Starts completely empty (no fake placeholder comments).
  * Friends can post real wishes live on the wall (or you can paste exported JSON here
- * to bake collected real wishes permanently into the repo).
+ * to save collected wishes permanently).
  */
 export const INITIAL_FRIEND_MESSAGES: FriendMessage[] = [];

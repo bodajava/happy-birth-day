@@ -35,12 +35,12 @@ interface FloatingNavProps {
 }
 
 const NAV_ITEMS: { id: SectionId; label: string; short: string; icon: typeof Sparkles }[] = [
-  { id: "cover", label: "01 Cover", short: "Cover", icon: Sparkles },
-  { id: "story", label: "02 Story", short: "Story", icon: BookOpen },
-  { id: "frames", label: "03 Frames", short: "Frames", icon: Camera },
-  { id: "jude", label: "04 Jude #5", short: "Jude #5", icon: Trophy },
-  { id: "wishes", label: "05 Wishes", short: "Wishes", icon: Heart },
-  { id: "finale", label: "06 Wish 18", short: "Wish", icon: Cake },
+  { id: "cover", label: "Cover", short: "Cover", icon: Sparkles },
+  { id: "story", label: "Sweet 18", short: "Story", icon: BookOpen },
+  { id: "frames", label: "Photos", short: "Photos", icon: Camera },
+  { id: "jude", label: "Jude #5", short: "Jude #5", icon: Trophy },
+  { id: "wishes", label: "Wishes", short: "Wishes", icon: Heart },
+  { id: "finale", label: "Make a Wish", short: "Wish", icon: Cake },
 ];
 
 export function FloatingNav({
@@ -57,7 +57,6 @@ export function FloatingNav({
 
   return (
     <>
-      {/* Soft Liquid Glass scroll edge blur under the floating top bar */}
       <div className="fixed inset-x-0 top-0 z-40 pointer-events-none">
         <ScrollEdge edge="top" size={94} tone={tone} />
       </div>
@@ -74,29 +73,29 @@ export function FloatingNav({
                 radius="capsule"
                 bezel={14}
                 interactive
-                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                tint="#e13c88"
                 onClick={() => onNavigate("cover")}
                 aria-label="Scroll to top cover"
                 className="lg-brand-pill cursor-pointer border-0"
               >
-                <span className="font-code text-xs font-medium tracking-widest uppercase">
-                  MONIKA
+                <span className="font-heading italic text-base font-bold tracking-normal">
+                  Monika
                 </span>
                 <span
-                  className="inline-flex items-center justify-center px-2.5 py-0.5 text-[11px] font-code font-medium rounded-full"
+                  className="inline-flex items-center justify-center px-2.5 py-0.5 text-[11px] font-semibold rounded-full"
                   style={{
-                    background: isDark ? "#1a0f2e" : "#ff7ab8",
-                    color: isDark ? "#ff8ec4" : "#1a1146",
+                    background: "rgba(255, 255, 255, 0.92)",
+                    color: "#c92772",
                   }}
                 >
-                  18
+                  18 ♡
                 </span>
               </LiquidGlass>
 
               <ToolbarSpacer />
 
               <ToolbarGroup
-                label="Zine sections"
+                label="Birthday sections"
                 selectable
                 value={activeSection}
                 onChange={(val) => onNavigate(val as SectionId)}
@@ -116,7 +115,11 @@ export function FloatingNav({
               <ToolbarGroup label="Quick actions">
                 <ToolbarItem
                   id="music"
-                  label={isMusicPlaying ? "Pause Tanti Auguri a Te 🇮🇹" : "Play Italian Birthday Song 🇮🇹"}
+                  label={
+                    isMusicPlaying
+                      ? "Pause Tanti Auguri a Te 🇮🇹"
+                      : "Play Italian Birthday Song 🇮🇹"
+                  }
                   pressed={isMusicPlaying}
                   icon={
                     isMusicPlaying ? (
@@ -135,21 +138,27 @@ export function FloatingNav({
                 />
                 <ToolbarItem
                   id="confetti"
-                  label="Celebrate with Riso Confetti"
+                  label="Pink Confetti Shower"
                   icon={<PartyPopper className="w-[18px] h-[18px]" />}
                   onClick={onCelebrate}
                 />
                 <ToolbarItem
                   id="theme"
-                  label={isDark ? "Switch to Paper Light Mode" : "Switch to Night Print Mode"}
-                  icon={isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+                  label={isDark ? "Switch to Blush Pink Day" : "Switch to Velvet Rose Night"}
+                  icon={
+                    isDark ? (
+                      <Sun className="w-[18px] h-[18px]" />
+                    ) : (
+                      <Moon className="w-[18px] h-[18px]" />
+                    )
+                  }
                   onClick={onToggleTheme}
                 />
               </ToolbarGroup>
             </GlassToolbar>
           </div>
 
-          {/* Mobile compact Liquid Glass Toolbar (icons + active lens) */}
+          {/* Mobile compact Liquid Glass Toolbar */}
           <div className="flex md:hidden items-center">
             <GlassToolbar label="Monika Mobile Navigation" tone={tone} tooltips="below">
               <ToolbarGroup
@@ -176,8 +185,14 @@ export function FloatingNav({
               <ToolbarGroup label="Actions">
                 <ToolbarItem
                   id="m-theme"
-                  label={isDark ? "Light Paper Mode" : "Night Print Mode"}
-                  icon={isDark ? <Sun className="w-[17px] h-[17px]" /> : <Moon className="w-[17px] h-[17px]" />}
+                  label={isDark ? "Blush Day" : "Velvet Night"}
+                  icon={
+                    isDark ? (
+                      <Sun className="w-[17px] h-[17px]" />
+                    ) : (
+                      <Moon className="w-[17px] h-[17px]" />
+                    )
+                  }
                   onClick={onToggleTheme}
                 />
                 <ToolbarItem

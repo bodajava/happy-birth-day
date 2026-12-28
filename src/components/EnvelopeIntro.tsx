@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { animate, stagger, svg } from "animejs";
-import { ArrowRight, Music2, Sparkles } from "lucide-react";
+import { ArrowRight, Heart, Music2, Sparkles } from "lucide-react";
 import { LiquidGlass } from "@/components/liquid-glass";
 import { playOpenSeal } from "@/lib/sound";
 
@@ -14,28 +14,28 @@ interface EnvelopeIntroProps {
 export function EnvelopeIntro({ isDark, onBeginOpen, onComplete }: EnvelopeIntroProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const blueWipeRef = useRef<HTMLDivElement>(null);
-  const pinkWipeRef = useRef<HTMLDivElement>(null);
-  const sealSvgRef = useRef<SVGSVGElement>(null);
+  const roseWipeRef = useRef<HTMLDivElement>(null);
+  const blushWipeRef = useRef<HTMLDivElement>(null);
+  const bowSvgRef = useRef<SVGSVGElement>(null);
   const [opening, setOpening] = useState(false);
 
   useEffect(() => {
-    const root = sealSvgRef.current;
+    const root = bowSvgRef.current;
     if (!root) return;
     const paths = root.querySelectorAll("path, circle");
     const drawables = svg.createDrawable(paths);
     const anim = animate(drawables, {
       draw: ["0 0", "0 1"],
-      duration: 1500,
-      delay: stagger(160),
+      duration: 1600,
+      delay: stagger(130),
       ease: "inOutQuad",
     });
 
     if (cardRef.current) {
       gsap.fromTo(
         cardRef.current,
-        { y: 18, opacity: 0, scale: 0.97 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }
+        { y: 20, opacity: 0, scale: 0.96 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.75, ease: "power3.out" }
       );
     }
 
@@ -56,25 +56,24 @@ export function EnvelopeIntro({ isDark, onBeginOpen, onComplete }: EnvelopeIntro
       },
     });
 
-    // Risograph Press "Second Drum" stepped two-pass wipe: Blue pass first, Pink 60ms later!
     tl.to(cardRef.current, {
-      y: -16,
+      y: -18,
       opacity: 0,
       scale: 0.96,
-      duration: 0.3,
+      duration: 0.32,
       ease: "power2.in",
     })
       .fromTo(
-        blueWipeRef.current,
+        roseWipeRef.current,
         { scaleY: 0, transformOrigin: "bottom" },
-        { scaleY: 1, duration: 0.34, ease: "power3.inOut" },
+        { scaleY: 1, duration: 0.36, ease: "power3.inOut" },
         "-=0.1"
       )
       .fromTo(
-        pinkWipeRef.current,
+        blushWipeRef.current,
         { scaleY: 0, transformOrigin: "bottom" },
-        { scaleY: 1, duration: 0.34, ease: "power3.inOut" },
-        "-=0.28" // 60ms offset second drum
+        { scaleY: 1, duration: 0.36, ease: "power3.inOut" },
+        "-=0.28"
       )
       .to(overlayRef.current, {
         yPercent: -100,
@@ -86,96 +85,124 @@ export function EnvelopeIntro({ isDark, onBeginOpen, onComplete }: EnvelopeIntro
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6 riso-grain-bg"
-      style={{ backgroundColor: "var(--background)" }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-5 sm:p-6 riso-grain-bg"
+      style={{
+        background: isDark
+          ? "linear-gradient(145deg, #1b0d19 0%, #2c1228 55%, #190a17 100%)"
+          : "linear-gradient(145deg, #fff5f9 0%, #ffd9ec 50%, #fff0f7 100%)",
+      }}
     >
-      {/* Subtle ambient ink glow behind Liquid Glass */}
+      {/* Dreamy pastel aurora orbs */}
       <div
-        className="pointer-events-none absolute -top-20 -right-20 w-[420px] h-[420px] rounded-full blur-3xl opacity-45"
-        style={{ background: "var(--secondary)" }}
+        className="pointer-events-none absolute -top-24 -right-24 w-[440px] h-[440px] rounded-full blur-3xl opacity-60"
+        style={{ background: "#ff9ed0" }}
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -left-24 w-[440px] h-[440px] rounded-full blur-3xl opacity-30"
-        style={{ background: "var(--primary)" }}
+        className="pointer-events-none absolute -bottom-24 -left-24 w-[440px] h-[440px] rounded-full blur-3xl opacity-45"
+        style={{ background: "#e5a8ff" }}
       />
 
-      {/* Two-pass risograph drum curtains */}
+      {/* Silky Blush & Rose Curtain Reveal */}
       <div
-        ref={blueWipeRef}
+        ref={roseWipeRef}
         className="pointer-events-none fixed inset-0 z-30"
-        style={{ background: "var(--primary)", transform: "scaleY(0)" }}
+        style={{
+          background: "linear-gradient(135deg, #ff7ab8, #d93884)",
+          transform: "scaleY(0)",
+        }}
       />
       <div
-        ref={pinkWipeRef}
-        className="pointer-events-none fixed inset-0 z-40 mix-blend-multiply"
-        style={{ background: "var(--accent)", transform: "scaleY(0)" }}
+        ref={blushWipeRef}
+        className="pointer-events-none fixed inset-0 z-40"
+        style={{
+          background: "linear-gradient(135deg, #ffd6ea, #fff0f7)",
+          transform: "scaleY(0)",
+        }}
       />
 
       <div ref={cardRef} className="relative z-20 w-full max-w-lg">
-        <div className="riso-glass-panel p-8 sm:p-10 text-center">
-          {/* Registration corner marks */}
-          <div className="flex items-center justify-between mb-4 type-mono text-[11px] opacity-65">
-            <span>+ ISSUE 01 / 18</span>
-            <span>31.12 EDITION</span>
+        <div className="riso-glass-panel p-7 sm:p-10 text-center">
+          <div className="flex items-center justify-between mb-4 type-mono text-[11px] opacity-70">
+            <span className="inline-flex items-center gap-1">
+              <Heart className="w-3 h-3" fill="currentColor" /> FOR MONIKA
+            </span>
+            <span>31 DECEMBER · 18</span>
           </div>
 
-          {/* Anime.js live-drawn SVG Riso Star Seal */}
-          <div className="mx-auto mb-5 w-20 h-20 flex items-center justify-center">
+          {/* Anime.js live-drawn Coquette Satin Ribbon Bow + Sparkles SVG */}
+          <div className="mx-auto mb-4 w-28 h-24 flex items-center justify-center">
             <svg
-              ref={sealSvgRef}
-              viewBox="0 0 96 96"
-              className="w-20 h-20"
+              ref={bowSvgRef}
+              viewBox="0 0 140 110"
+              className="w-28 h-24"
               fill="none"
               aria-hidden="true"
             >
-              <circle
-                cx="48"
-                cy="48"
-                r="42"
+              {/* Left bow loop */}
+              <path
+                d="M66 52 C48 26, 16 24, 18 48 C20 68, 48 64, 66 54"
                 stroke="var(--primary)"
-                strokeWidth="2"
-                strokeDasharray="6 4"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
-              <circle
-                cx="50.5"
-                cy="50.5"
-                r="34"
+              {/* Right bow loop */}
+              <path
+                d="M74 52 C92 26, 124 24, 122 48 C120 68, 92 64, 74 54"
+                stroke="var(--primary)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Satin tails */}
+              <path
+                d="M66 58 C56 76, 44 90, 32 98"
                 stroke="var(--accent)"
-                strokeWidth="2"
+                strokeWidth="2.8"
+                strokeLinecap="round"
               />
               <path
-                d="M48 18 L53 41 L76 48 L53 55 L48 78 L43 55 L20 48 L43 41 Z"
+                d="M74 58 C84 76, 96 90, 108 98"
+                stroke="var(--accent)"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+              {/* Center pearl knot */}
+              <circle cx="70" cy="53" r="8" stroke="var(--primary)" strokeWidth="2.8" />
+              {/* Delicate sparkles */}
+              <path
+                d="M70 10 L72 17 L79 19 L72 21 L70 28 L68 21 L61 19 L68 17 Z"
+                stroke="var(--accent)"
+                strokeWidth="1.8"
+              />
+              <path
+                d="M116 14 L117.5 18.5 L122 20 L117.5 21.5 L116 26 L114.5 21.5 L110 20 L114.5 18.5 Z"
                 stroke="var(--primary)"
-                strokeWidth="2.2"
-                strokeLinejoin="miter"
+                strokeWidth="1.6"
+              />
+              <path
+                d="M24 14 L25.5 18.5 L30 20 L25.5 21.5 L24 26 L22.5 21.5 L18 20 L22.5 18.5 Z"
+                stroke="var(--primary)"
+                strokeWidth="1.6"
               />
             </svg>
           </div>
 
           <div className="flex items-center justify-center gap-2 mb-3">
             <span className="badge badge-soft" data-tone="pink">
-              <Sparkles className="w-3 h-3" /> Special Birthday Press
+              <Sparkles className="w-3 h-3" /> Sweet Eighteen Surprise
             </span>
           </div>
 
-          <p className="type-label text-muted-foreground mb-2">
-            PRINTED EXCLUSIVELY FOR
-          </p>
+          <p className="type-label text-muted-foreground mb-1.5">MADE WITH ENDLESS LOVE FOR</p>
 
-          <h1 className="type-h1 mb-3 relative inline-block">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 translate-x-[3px] translate-y-[3px] select-none pointer-events-none"
-              style={{ color: "var(--accent)", opacity: 0.65 }}
-            >
-              Monika, 18.
-            </span>
-            <span className="relative">Monika, 18.</span>
+          <h1 className="type-h1 italic mb-3" style={{ color: "var(--primary)" }}>
+            Monika, 18 ♡
           </h1>
 
           <p className="type-body text-muted-foreground max-w-sm mx-auto mb-7">
-            A two-ink riso &amp; liquid-glass zine from the friends who adore you — featuring
-            your portraits, birthday wishes, and one very special #5 guest.
+            A dreamy pink birthday keepsake from the friends who adore you — with your prettiest
+            photos, birthday wishes, Italian music, and a special #5 cameo.
           </p>
 
           <div className="flex flex-col items-center gap-3">
@@ -187,17 +214,17 @@ export function EnvelopeIntro({ isDark, onBeginOpen, onComplete }: EnvelopeIntro
               radius="capsule"
               bezel={14}
               interactive
-              tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+              tint="#e13c88"
               onClick={handleOpen}
               className="lg-cta-pill cursor-pointer border-0"
             >
-              <span className="inline-flex items-center gap-2.5 font-code text-xs sm:text-sm font-medium tracking-widest uppercase">
-                Open Issue No. 18
+              <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold tracking-wider uppercase">
+                Open Your 18th Gift
                 <ArrowRight className="w-4 h-4" />
               </span>
             </LiquidGlass>
             <span className="type-mono text-[11px] text-muted-foreground inline-flex items-center gap-1.5">
-              <Music2 className="w-3.5 h-3.5" /> EDITION 31.12 · PLAYS &ldquo;TANTI AUGURI A TE&rdquo; 🇮🇹
+              <Music2 className="w-3.5 h-3.5" /> 31.12 · Plays &ldquo;Tanti Auguri a Te&rdquo; 🇮🇹
             </span>
           </div>
         </div>

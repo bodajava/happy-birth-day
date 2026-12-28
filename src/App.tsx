@@ -190,19 +190,19 @@ export function App() {
           preload="auto"
         />
 
-        {/* Ambient two-ink blobs behind the frosted/refractive Liquid Glass surfaces */}
+        {/* Dreamy pastel pink, lilac & peach-rose aurora orbs behind Liquid Glass */}
         <div className="ambient-riso-mesh" aria-hidden="true">
           <div
-            className="ambient-blob w-[460px] h-[460px] -top-24 -left-24"
-            style={{ background: isDark ? "#4a54d6" : "#ffb7d9" }}
+            className="ambient-blob w-[500px] h-[500px] -top-28 -left-24"
+            style={{ background: isDark ? "#c92772" : "#ff9ed0" }}
           />
           <div
-            className="ambient-blob w-[420px] h-[420px] top-[34%] -right-28"
-            style={{ background: isDark ? "#ff6fb5" : "#1d3aa8" }}
+            className="ambient-blob w-[460px] h-[460px] top-[30%] -right-28"
+            style={{ background: isDark ? "#8b2f8c" : "#e5a8ff" }}
           />
           <div
-            className="ambient-blob w-[480px] h-[480px] bottom-[-140px] left-[22%]"
-            style={{ background: isDark ? "#2c2a63" : "#ff7ab8" }}
+            className="ambient-blob w-[520px] h-[520px] bottom-[-140px] left-[18%]"
+            style={{ background: isDark ? "#b82d6f" : "#ffb5d5" }}
           />
         </div>
 

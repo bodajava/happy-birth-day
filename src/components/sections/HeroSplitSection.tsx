@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animate, stagger } from "animejs";
-import { Check } from "lucide-react";
+import { Check, Heart, Sparkles } from "lucide-react";
 import { ScrollSplitCard, type SplitService } from "@/components/scroll-split-card";
 import { LiquidGlass } from "@/components/liquid-glass";
 
@@ -20,36 +20,36 @@ const HERO_CHAPTERS: [SplitService, SplitService, SplitService] = [
     points: [
       "Global fireworks every single year",
       "Main-character energy since day one",
-      "Turning every room warmer instantly",
+      "Making every room feel brighter & warmer",
     ],
-    meta: "DATE · 31 DECEMBER · NYE ROYALTY",
-    accent: "#ff48a0",
+    meta: "31 DECEMBER · NEW YEAR'S EVE PRINCESS ♡",
+    accent: "#e84c96",
     glyph: "31.12",
   },
   {
-    kicker: "Chapter 02 · Milestone",
+    kicker: "Chapter 02 · Sweet 18",
     title: "Welcome to Eighteen",
-    body: "Officially stepping into your boldest chapter yet — bigger dreams, unforgettable late-night stories, and friends cheering at full volume.",
+    body: "Officially stepping into your prettiest, boldest chapter yet — bigger dreams, unforgettable nights, and friends loving you at full volume.",
     points: [
-      "Fresh adventures & zero limits ahead",
-      "Eighteen years of kindness & brilliance",
-      "An entire wall of wishes waiting below",
+      "Fresh adventures & dreamy freedom ahead",
+      "Eighteen years of beauty, kindness & grace",
+      "A wall full of birthday love waiting below",
     ],
-    meta: "AGE · 18 · COLLECTOR'S ISSUE NO. 18",
-    accent: "#1d3aa8",
+    meta: "SWEET EIGHTEEN · MONIKA'S NEW ERA ✦",
+    accent: "#ff6fb5",
     glyph: "18",
   },
   {
     kicker: "Chapter 03 · VIP Guest",
     title: "Jude Bellingham #5 Approved",
-    body: "No 18th birthday zine for Monika is complete without Real Madrid & England's #5 bringing 90+5' winner clutch energy to the celebration.",
+    body: "No 18th birthday celebration for Monika is complete without her favorite #5 bringing 90+5' winner energy straight to the party.",
     points: [
       "Official Belligol arms-out tribute",
-      "Riso Blue & white matchday palette",
-      "Interactive celebration button below",
+      "Two exclusive collector portraits inside",
+      "Tap to launch the celebration confetti",
     ],
-    meta: "KIT NO. 05 · HEY JUDE SPECIAL",
-    accent: "#4a2a8a",
+    meta: "KIT NO. 05 · HEY JUDE VIP CAMEO ♡",
+    accent: "#c46de6",
     glyph: "#05",
   },
 ];
@@ -70,140 +70,159 @@ function useIsDesktop(breakpoint = 768) {
   return isDesktop;
 }
 
-/** Desktop 12-column unified cover artwork for ScrollSplitCard (no backdrop-filter inside 3D face for Safari safety) */
+function DelicateBowMark({ className = "w-9 h-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 80 56" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M38 26 C26 10, 6 10, 8 24 C10 36, 28 34, 38 28"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M42 26 C54 10, 74 10, 72 24 C70 36, 52 34, 42 28"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path d="M38 30 C32 40, 26 48, 20 52" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M42 30 C48 40, 54 48, 60 52" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="40" cy="27" r="4.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Desktop 12-column dreamy blush-pink cover artwork for ScrollSplitCard */
 function MonikaDesktopCoverFront({ isDark }: { isDark: boolean }) {
-  const plateBg = isDark ? "rgba(29, 28, 58, 0.9)" : "rgba(251, 247, 234, 0.92)";
+  const pillBg = isDark ? "rgba(46, 21, 43, 0.88)" : "rgba(255, 255, 255, 0.86)";
+  const pillBorder = isDark ? "rgba(255, 179, 217, 0.35)" : "rgba(255, 150, 200, 0.55)";
+
   return (
     <div
       className="relative w-full h-full overflow-hidden select-none"
       style={{
         background: isDark
-          ? "linear-gradient(135deg, #1a183b 0%, #111026 52%, #2a1844 100%)"
-          : "linear-gradient(135deg, #fbf7ea 0%, #f4eddc 50%, #ffe0ef 100%)",
+          ? "radial-gradient(85% 95% at 15% 15%, rgba(255, 119, 183, 0.32), transparent 60%), radial-gradient(75% 80% at 88% 85%, rgba(216, 150, 255, 0.24), transparent 62%), linear-gradient(135deg, #2b1328 0%, #1d0c1b 100%)"
+          : "radial-gradient(80% 90% at 12% 14%, rgba(255, 173, 214, 0.65), transparent 60%), radial-gradient(75% 85% at 90% 88%, rgba(255, 214, 236, 0.85), transparent 62%), linear-gradient(135deg, #fff9fc 0%, #ffe6f2 52%, #fff2f8 100%)",
         color: "var(--foreground)",
       }}
     >
-      {/* Halftone dot screen texture */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-80"
-        style={{ backgroundImage: "var(--grain)", backgroundSize: "6px 6px" }}
-      />
-
-      {/* Misregistered Fluorescent Pink press block */}
-      <div
-        className="absolute -left-10 -bottom-16 w-[48%] h-[68%] rounded-[4px] pointer-events-none"
-        style={{
-          background: isDark ? "rgba(255, 111, 181, 0.22)" : "rgba(255, 183, 217, 0.72)",
-          transform: "rotate(-4deg)",
-        }}
-      />
-      <div
-        className="absolute -left-9 -bottom-14 w-[48%] h-[68%] rounded-[4px] pointer-events-none border-2"
-        style={{ borderColor: "var(--primary)", transform: "rotate(-4deg)", opacity: 0.65 }}
-      />
-
-      {/* Giant Background Numeral "18" */}
+      {/* Giant soft watermark "18" */}
       <div
         aria-hidden="true"
-        className="absolute -left-2 top-[12%] font-heading font-extrabold leading-none pointer-events-none"
+        className="absolute -left-2 top-[8%] font-heading italic font-bold leading-none pointer-events-none"
         style={{
-          fontSize: "clamp(150px, 22vw, 290px)",
-          letterSpacing: "-0.06em",
-          color: isDark ? "rgba(244, 237, 220, 0.08)" : "rgba(29, 58, 168, 0.09)",
+          fontSize: "clamp(160px, 23vw, 290px)",
+          color: isDark ? "rgba(255, 153, 203, 0.1)" : "rgba(232, 76, 150, 0.11)",
         }}
       >
         18
       </div>
 
-      <div className="relative z-10 w-full h-full grid grid-cols-12 items-stretch p-7 gap-5">
+      {/* Decorative pastel blush glow orb */}
+      <div
+        aria-hidden="true"
+        className="absolute right-[28%] -bottom-16 w-64 h-64 rounded-full pointer-events-none"
+        style={{
+          background: isDark
+            ? "radial-gradient(circle, rgba(255, 119, 183, 0.25), transparent 70%)"
+            : "radial-gradient(circle, rgba(255, 130, 190, 0.38), transparent 70%)",
+        }}
+      />
+
+      <div className="relative z-10 w-full h-full grid grid-cols-12 items-stretch p-7 gap-6">
+        {/* Top delicate ribbon header */}
         <div
-          className="col-span-12 flex items-center justify-between border-b-2 pb-2.5 self-start"
-          style={{ borderColor: "var(--primary)" }}
+          className="col-span-12 flex items-center justify-between pb-3 border-b self-start"
+          style={{ borderColor: pillBorder }}
         >
-          <span className="font-code text-xs tracking-[0.12em] uppercase font-medium">
-            RISOGRAPH ZINE · ISSUE NO. 18
+          <span
+            className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase"
+            style={{ color: "var(--primary)" }}
+          >
+            <DelicateBowMark className="w-7 h-5" />
+            SWEET EIGHTEEN EDITION
           </span>
-          <span className="font-code text-[11px] tracking-[0.1em] uppercase opacity-80">
-            31 DECEMBER · NEW YEAR&apos;S EVE EDITION
+          <span className="text-xs font-medium tracking-[0.1em] uppercase opacity-75">
+            31 DECEMBER · NEW YEAR&apos;S EVE ♡
           </span>
           <span
-            className="font-code text-xs px-3 py-1 uppercase font-medium"
-            style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
+            className="text-[11px] font-semibold px-3.5 py-1 rounded-full uppercase tracking-wider"
+            style={{
+              background: "linear-gradient(135deg, #f05ca3, #d6337c)",
+              color: "#ffffff",
+            }}
           >
-            #05 APPROVED
+            #05 VIP APPROVED
           </span>
         </div>
 
+        {/* Left Romantic Editorial Column */}
         <div className="col-span-7 flex flex-col justify-between py-2 min-w-0">
-          <div className="space-y-2">
+          <div className="space-y-3">
             <div
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-current/40"
-              style={{ background: plateBg }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-[11px] font-semibold uppercase tracking-[0.12em]"
+              style={{ background: pillBg, borderColor: pillBorder, color: "var(--primary)" }}
             >
-              <span className="w-2 h-2 rounded-full" style={{ background: "var(--accent)" }} />
-              <span className="font-code text-[11px] uppercase tracking-widest">
-                Turning Eighteen
-              </span>
+              <Sparkles className="w-3.5 h-3.5" />
+              Turning Eighteen
             </div>
 
-            <div className="relative pt-1">
+            <div className="pt-1">
               <div
-                aria-hidden="true"
-                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                className="font-heading italic font-bold leading-[0.94] tracking-[-0.02em]"
                 style={{
-                  fontSize: "clamp(54px, 7.2vw, 94px)",
-                  color: "var(--accent)",
-                  opacity: isDark ? 0.65 : 0.85,
+                  fontSize: "clamp(56px, 7.2vw, 94px)",
+                  color: "var(--primary)",
+                  textShadow: isDark
+                    ? "0 8px 30px rgba(255, 119, 183, 0.35)"
+                    : "0 10px 26px rgba(232, 76, 150, 0.22)",
                 }}
               >
-                MONIKA
-              </div>
-              <div
-                className="font-heading font-extrabold uppercase leading-[0.88] tracking-[-0.045em] relative"
-                style={{
-                  fontSize: "clamp(54px, 7.2vw, 94px)",
-                  color: "var(--foreground)",
-                }}
-              >
-                MONIKA
+                Monika
               </div>
             </div>
 
-            <p className="font-body text-base max-w-[34ch] leading-snug opacity-90 pt-1">
-              Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the
-              very last night of the year.
+            <p className="font-body text-base max-w-[36ch] leading-relaxed opacity-85">
+              Wrapped in blush silk &amp; liquid glass — celebrating eighteen radiant, unforgettable
+              years on the very last night of the year. ♡
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {[
-              { k: "DATE", v: "31.12" },
-              { k: "CHAPTER", v: "NO. 18" },
-              { k: "VIP GUEST", v: "JUDE #5" },
+              { k: "BIRTHDAY", v: "31.12" },
+              { k: "NEW ERA", v: "Sweet 18" },
+              { k: "VIP GUEST", v: "Jude #5" },
             ].map((item) => (
               <div
                 key={item.k}
-                className="px-3.5 py-2 border"
-                style={{ background: plateBg, borderColor: "var(--primary)" }}
+                className="px-4 py-2.5 rounded-2xl border"
+                style={{ background: pillBg, borderColor: pillBorder }}
               >
-                <div className="font-code text-[9px] uppercase tracking-widest opacity-70">
+                <div className="text-[9.5px] font-semibold uppercase tracking-widest opacity-65">
                   {item.k}
                 </div>
-                <div className="font-heading font-extrabold text-lg leading-tight">{item.v}</div>
+                <div
+                  className="font-heading font-bold text-base leading-tight mt-0.5"
+                  style={{ color: "var(--primary)" }}
+                >
+                  {item.v}
+                </div>
               </div>
             ))}
           </div>
         </div>
 
+        {/* Right Portrait Frame (Soft Rounded Couture Card) */}
         <div className="col-span-5 flex items-center justify-center relative py-1">
           <div className="relative w-full h-full max-h-[340px]">
             <div
-              className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-[4px]"
-              style={{ background: "var(--accent)", opacity: 0.85 }}
-            />
-            <div
-              className="relative w-full h-full rounded-[4px] overflow-hidden border-2"
-              style={{ borderColor: "var(--primary)" }}
+              className="relative w-full h-full rounded-[24px] overflow-hidden border-[3px]"
+              style={{
+                borderColor: "rgba(255, 255, 255, 0.92)",
+                boxShadow: "0 20px 45px -16px rgba(217, 56, 132, 0.38)",
+              }}
             >
               <img
                 src="/images/monika-1.jpg"
@@ -211,15 +230,17 @@ function MonikaDesktopCoverFront({ isDark }: { isDark: boolean }) {
                 className="w-full h-full object-cover object-center"
               />
               <div
-                className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-2 border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
+                className="absolute bottom-3 left-3 right-3 px-4 py-2 rounded-full border text-[11px] font-semibold uppercase tracking-wider flex items-center justify-between"
                 style={{
-                  background: plateBg,
-                  borderColor: "var(--primary)",
-                  color: "var(--foreground)",
+                  background: pillBg,
+                  borderColor: pillBorder,
+                  color: "var(--primary)",
                 }}
               >
-                <span>COVER STAR</span>
-                <span>31/12</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Heart className="w-3 h-3" fill="currentColor" /> BIRTHDAY QUEEN
+                </span>
+                <span>31.12</span>
               </div>
             </div>
           </div>
@@ -229,14 +250,14 @@ function MonikaDesktopCoverFront({ isDark }: { isDark: boolean }) {
   );
 }
 
-/** Dedicated Mobile (<768px) Editorial Hero — 100% readable, zero clipping, zero iOS 3D bleed-through */
+/** Dedicated Mobile (<768px) Dreamy Pink Hero — 100% full text, zero clipping */
 function MobileEditorialHero({ isDark }: { isDark: boolean }) {
   const mobileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".mobile-chapter-card", {
-        y: 26,
+        y: 24,
         opacity: 0,
         duration: 0.65,
         stagger: 0.14,
@@ -252,53 +273,50 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
   }, []);
 
   return (
-    <div ref={mobileRef} className="riso-container pt-24 pb-12 space-y-10">
-      {/* Intro Heading */}
+    <div ref={mobileRef} className="riso-container pt-24 pb-12 space-y-9">
       <div className="flex flex-col items-center text-center gap-3">
         <LiquidGlass
           variant="regular"
           tone={isDark ? "dark" : "light"}
           radius="capsule"
           bezel={12}
-          tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+          tint="#e13c88"
           className="lg-badge-pill"
         >
-          <span
-            className="w-2 h-2 rounded-full shrink-0"
-            style={{ background: isDark ? "#1a0f2e" : "#ffb7d9" }}
-          />
-          <span className="type-label text-[11px]">DEC 31 · COLLECTOR&apos;S ISSUE NO. 18</span>
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <span className="type-label text-[11px]">DEC 31 · SWEET EIGHTEEN ♡</span>
         </LiquidGlass>
 
-        <h1 className="type-h1 text-foreground">Happy 18th, Monika.</h1>
+        <h1 className="type-h1 text-foreground">
+          Happy 18th, <span className="italic" style={{ color: "var(--primary)" }}>Monika.</span>
+        </h1>
       </div>
 
-      {/* Full-Height Mobile Zine Cover Card */}
+      {/* Full-Height Plush Pink Mobile Cover Card */}
       <article className="riso-glass-panel p-4 sm:p-6 space-y-4 overflow-hidden">
         <div
-          className="flex items-center justify-between gap-2 pb-2.5 border-b-2"
-          style={{ borderColor: "var(--primary)" }}
+          className="flex items-center justify-between gap-2 pb-3 border-b"
+          style={{ borderColor: "var(--border)" }}
         >
-          <span className="font-code text-[11px] uppercase tracking-wider font-medium">
-            RISO ZINE · ISSUE NO. 18
-          </span>
           <span
-            className="font-code text-[10px] px-2.5 py-1 uppercase font-medium"
-            style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
+            className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider"
+            style={{ color: "var(--primary)" }}
           >
-            #05 APPROVED
+            <DelicateBowMark className="w-6 h-4" /> SWEET EIGHTEEN
+          </span>
+          <span className="badge badge-solid !min-h-[24px] !py-1 !px-3 !text-[10px]">
+            #05 VIP ♡
           </span>
         </div>
 
         {/* Cover Portrait */}
-        <div className="relative pr-1.5 pb-1.5">
+        <div className="relative">
           <div
-            className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-[4px]"
-            style={{ background: "var(--accent)", opacity: 0.88 }}
-          />
-          <div
-            className="relative rounded-[4px] overflow-hidden border-2 aspect-[4/3]"
-            style={{ borderColor: "var(--primary)" }}
+            className="relative rounded-[20px] overflow-hidden border-[3px] aspect-[4/3]"
+            style={{
+              borderColor: "rgba(255, 255, 255, 0.9)",
+              boxShadow: "0 16px 36px -14px rgba(217, 56, 132, 0.34)",
+            }}
           >
             <img
               src="/images/monika-1.jpg"
@@ -306,71 +324,62 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
               className="w-full h-full object-cover object-center"
             />
             <div
-              className="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 border text-[10px] font-code uppercase tracking-wider flex items-center justify-between"
+              className="absolute bottom-2.5 left-2.5 right-2.5 px-3.5 py-1.5 rounded-full text-[10.5px] font-semibold uppercase tracking-wider flex items-center justify-between"
               style={{
-                background: isDark ? "rgba(21,20,43,0.88)" : "rgba(251,247,234,0.92)",
-                borderColor: "var(--primary)",
-                color: "var(--foreground)",
+                background: isDark ? "rgba(40,19,37,0.88)" : "rgba(255,255,255,0.92)",
+                color: "var(--primary)",
               }}
             >
-              <span>COVER STAR</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Heart className="w-3 h-3" fill="currentColor" /> BIRTHDAY QUEEN
+              </span>
               <span>31 / 12</span>
             </div>
           </div>
         </div>
 
-        {/* Cover Editorial Typography */}
-        <div className="space-y-3 pt-1">
+        {/* Cover Typography */}
+        <div className="space-y-3 pt-1 text-center">
           <span className="badge badge-soft" data-tone="pink">
-            TURNING EIGHTEEN · 31 DECEMBER
+            <Sparkles className="w-3 h-3" /> Turning Eighteen · 31 December
           </span>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="font-heading font-extrabold uppercase leading-[0.9] tracking-[-0.045em] absolute inset-0 translate-x-[3px] translate-y-[3px]"
-              style={{
-                fontSize: "clamp(46px, 14vw, 64px)",
-                color: "var(--accent)",
-                opacity: isDark ? 0.65 : 0.85,
-              }}
-            >
-              MONIKA
-            </div>
-            <div
-              className="font-heading font-extrabold uppercase leading-[0.9] tracking-[-0.045em] relative"
-              style={{
-                fontSize: "clamp(46px, 14vw, 64px)",
-                color: "var(--foreground)",
-              }}
-            >
-              MONIKA
-            </div>
+          <div
+            className="font-heading italic font-bold leading-[0.95]"
+            style={{
+              fontSize: "clamp(48px, 14vw, 66px)",
+              color: "var(--primary)",
+            }}
+          >
+            Monika
           </div>
 
-          <p className="type-small text-muted-foreground leading-relaxed">
-            Printed in two inks &amp; liquid glass — celebrating eighteen radiant years on the very
-            last night of the year.
+          <p className="type-small text-muted-foreground leading-relaxed max-w-[36ch] mx-auto">
+            Wrapped in blush silk &amp; liquid glass — celebrating eighteen radiant years on the
+            very last night of the year. ♡
           </p>
 
           <div className="grid grid-cols-3 gap-2 pt-1">
             {[
-              { k: "DATE", v: "31.12" },
-              { k: "CHAPTER", v: "NO. 18" },
-              { k: "VIP GUEST", v: "JUDE #5" },
+              { k: "BIRTHDAY", v: "31.12" },
+              { k: "ERA", v: "Sweet 18" },
+              { k: "VIP", v: "Jude #5" },
             ].map((item) => (
               <div
                 key={item.k}
-                className="px-2.5 py-2 border-2 text-center"
+                className="px-2.5 py-2.5 rounded-2xl border text-center"
                 style={{
                   background: "var(--card)",
-                  borderColor: "var(--primary)",
+                  borderColor: "var(--border)",
                 }}
               >
-                <div className="font-code text-[9px] uppercase tracking-wider opacity-70">
+                <div className="text-[9px] font-semibold uppercase tracking-wider opacity-65">
                   {item.k}
                 </div>
-                <div className="font-heading font-extrabold text-sm leading-tight mt-0.5">
+                <div
+                  className="font-heading font-bold text-sm leading-tight mt-0.5"
+                  style={{ color: "var(--primary)" }}
+                >
                   {item.v}
                 </div>
               </div>
@@ -382,12 +391,14 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
       {/* Three Full Chapters Header */}
       <div className="text-center space-y-2.5 pt-2">
         <span className="badge badge-solid" data-tone="pink">
-          THREE CHAPTERS · ONE ICONIC NIGHT
+          THREE CHAPTERS · ONE MAGICAL NIGHT
         </span>
-        <h2 className="type-h1 text-foreground">Eighteen starts at midnight.</h2>
+        <h2 className="type-h1 text-foreground">
+          Eighteen starts at <span className="italic" style={{ color: "var(--primary)" }}>midnight.</span>
+        </h2>
       </div>
 
-      {/* Three Full-Height, 100% Unclipped Chapter Cards */}
+      {/* Three Full-Height, 100% Unclipped Plush Pink Chapter Cards */}
       <div className="mobile-chapters-stack space-y-5">
         {HERO_CHAPTERS.map((ch, idx) => (
           <article
@@ -397,15 +408,15 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span
-                  className="inline-flex items-center justify-center h-7 px-3 rounded-full font-code text-xs font-medium"
+                  className="inline-flex items-center justify-center h-7 px-3 rounded-full text-xs font-semibold"
                   style={{
-                    background: "var(--foreground)",
-                    color: "var(--background)",
+                    background: "linear-gradient(135deg, #f05ca3, #d6337c)",
+                    color: "#ffffff",
                   }}
                 >
                   0{idx + 1}
                 </span>
-                <span className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
                   <span
                     className="w-2.5 h-2.5 rounded-full inline-block shrink-0"
                     style={{ background: ch.accent }}
@@ -416,7 +427,7 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
 
               {ch.glyph && (
                 <span
-                  className="font-heading font-extrabold text-2xl leading-none tracking-tight"
+                  className="font-heading italic font-bold text-2xl leading-none"
                   style={{ color: ch.accent }}
                 >
                   {ch.glyph}
@@ -443,8 +454,8 @@ function MobileEditorialHero({ isDark }: { isDark: boolean }) {
             </ul>
 
             <div
-              className="pt-3 border-t border-dashed font-code text-[11px] uppercase tracking-wider opacity-80"
-              style={{ borderColor: "var(--border)" }}
+              className="pt-3 border-t text-[11px] font-semibold uppercase tracking-wider"
+              style={{ borderColor: "var(--border)", color: "var(--primary)" }}
             >
               {ch.meta}
             </div>
@@ -467,7 +478,7 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
     const anim = animate(chars, {
       opacity: [0, 1],
       translateY: [18, 0],
-      delay: stagger(32, { start: 180 }),
+      delay: stagger(30, { start: 180 }),
       duration: 620,
       ease: "outExpo",
     });
@@ -492,7 +503,7 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
             } as CSSProperties
           }
           length={2.9}
-          cue="Scroll to split & flip"
+          cue="Scroll to open your 3 chapters"
           front={<MonikaDesktopCoverFront isDark={isDark} />}
           services={HERO_CHAPTERS}
           intro={
@@ -502,21 +513,24 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
                 tone={isDark ? "dark" : "light"}
                 radius="capsule"
                 bezel={12}
-                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                tint="#e13c88"
                 className="lg-badge-pill"
               >
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ background: isDark ? "#1a0f2e" : "#ffb7d9" }}
-                />
-                <span className="type-label">DEC 31 · COLLECTOR&apos;S ISSUE NO. 18</span>
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span className="type-label">DEC 31 · SWEET EIGHTEEN EDITION ♡</span>
               </LiquidGlass>
               <h1
                 ref={titleRef}
                 className="type-h1 text-foreground flex flex-wrap justify-center gap-x-[0.26em]"
               >
                 {headline.split(" ").map((word, wIdx) => (
-                  <span key={wIdx} className="inline-block whitespace-nowrap">
+                  <span
+                    key={wIdx}
+                    className={`inline-block whitespace-nowrap ${
+                      word.includes("Monika") ? "italic" : ""
+                    }`}
+                    style={word.includes("Monika") ? { color: "var(--primary)" } : undefined}
+                  >
                     {word.split("").map((ch, cIdx) => (
                       <span key={cIdx} className="hero-char inline-block">
                         {ch}
@@ -530,9 +544,14 @@ export function HeroSplitSection({ isDark }: HeroSplitSectionProps) {
           outro={
             <div className="flex flex-col items-center gap-2">
               <span className="badge badge-solid" data-tone="pink">
-                THREE CHAPTERS · ONE ICONIC NIGHT
+                THREE CHAPTERS · ONE MAGICAL NIGHT
               </span>
-              <h2 className="type-h1 text-foreground">Eighteen starts at midnight.</h2>
+              <h2 className="type-h1 text-foreground">
+                Eighteen starts at{" "}
+                <span className="italic" style={{ color: "var(--primary)" }}>
+                  midnight.
+                </span>
+              </h2>
             </div>
           }
         />

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronLeft, ChevronRight, Maximize2, Palette, Sparkles, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart, Maximize2, Sparkles, X } from "lucide-react";
 import { LiquidGlass } from "@/components/liquid-glass";
 import { PORTRAIT_FRAMES, type PortraitFrame } from "@/data/monika";
 
@@ -13,7 +13,7 @@ interface PortraitsSectionProps {
 
 export function PortraitsSection({ isDark }: PortraitsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [duotoneMode, setDuotoneMode] = useState(false);
+  const [blushFilter, setBlushFilter] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const featuredFrames = PORTRAIT_FRAMES.filter((f) => f.featured);
@@ -26,12 +26,11 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
       gsap.utils.toArray<HTMLElement>(".portrait-plate").forEach((plate, idx) => {
         gsap.fromTo(
           plate,
-          { clipPath: "inset(10% 0% 10% 0%)", opacity: 0, y: 24 },
+          { opacity: 0, y: 26 },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
             opacity: 1,
             y: 0,
-            duration: 0.78,
+            duration: 0.75,
             ease: "power3.out",
             scrollTrigger: {
               trigger: plate,
@@ -102,22 +101,26 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
 
   return (
     <section id="frames" ref={sectionRef} className="riso-section riso-container relative z-10">
-      {/* Folio 03 Rule */}
       <div className="folio-rule">
-        <span className="badge badge-solid">FOLIO 03</span>
-        <span className="type-label text-muted-foreground">PORTRAIT ARCHIVE · SIX FRAMES</span>
+        <span className="badge badge-solid">CHAPTER 03</span>
+        <span className="type-label text-muted-foreground">MONIKA&apos;S PHOTO GALLERY</span>
         <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-          TAP ANY PLATE TO INSPECT
+          TAP ANY PHOTO TO VIEW FULLSCREEN ♡
         </span>
       </div>
 
-      {/* Header + Natural vs Riso Two-Ink Duotone Toggle */}
+      {/* Header + Original Glow vs Blush Film Toggle */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <h2 className="type-h1 mb-3">Six Frames of Eighteen.</h2>
+          <h2 className="type-h1 mb-3">
+            Six Pretty Frames of{" "}
+            <span className="italic" style={{ color: "var(--primary)" }}>
+              Eighteen.
+            </span>
+          </h2>
           <p className="type-body text-muted-foreground max-w-[56ch]">
-            Every portrait is mounted like an indie press lookbook — slightly tilted on a
-            misregistered pink block, with an optional live Risograph two-ink halftone toggle.
+            Every favorite moment wrapped in glossy blush glass — switch on the dreamy Blush Film
+            filter anytime for a soft vintage rose glow.
           </p>
         </div>
 
@@ -130,31 +133,35 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
         >
           <button
             type="button"
-            onClick={() => setDuotoneMode(false)}
-            className="px-4 sm:px-5 py-2.5 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
+            onClick={() => setBlushFilter(false)}
+            className="px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap"
             style={{
-              background: !duotoneMode ? "var(--primary)" : "transparent",
-              color: !duotoneMode ? "var(--primary-foreground)" : "var(--foreground)",
+              background: !blushFilter
+                ? "linear-gradient(135deg, #f05ca3, #d6337c)"
+                : "transparent",
+              color: !blushFilter ? "#ffffff" : "var(--foreground)",
             }}
           >
-            Natural Color
+            Original Glow
           </button>
           <button
             type="button"
-            onClick={() => setDuotoneMode(true)}
-            className="px-4 sm:px-5 py-2.5 rounded-full font-code text-xs uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            onClick={() => setBlushFilter(true)}
+            className="px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5 transition-all whitespace-nowrap"
             style={{
-              background: duotoneMode ? "var(--accent)" : "transparent",
-              color: duotoneMode ? "var(--accent-foreground)" : "var(--foreground)",
+              background: blushFilter
+                ? "linear-gradient(135deg, #ff8ac4, #e84c96)"
+                : "transparent",
+              color: blushFilter ? "#ffffff" : "var(--foreground)",
             }}
           >
-            <Palette className="w-3.5 h-3.5" />
-            Riso Two-Ink
+            <Sparkles className="w-3.5 h-3.5" />
+            Blush Film
           </button>
         </LiquidGlass>
       </div>
 
-      {/* Part 1: Featured 3 Editorial Spreads */}
+      {/* Featured 3 Editorial Spreads */}
       <div className="space-y-12 sm:space-y-14 mb-16">
         {featuredFrames.map((frame, index) => {
           const reversed = index === 1;
@@ -164,9 +171,9 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
               key={frame.id}
               className="portrait-plate grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-center"
             >
-              {/* Photo Plate */}
+              {/* Glossy Rounded Photo Plate */}
               <div
-                className={`lg:col-span-7 px-2 sm:px-4 py-2 ${
+                className={`lg:col-span-7 px-1 sm:px-3 py-2 ${
                   reversed ? "lg:order-2" : "lg:order-1"
                 }`}
               >
@@ -174,23 +181,24 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
                   className={`relative group cursor-pointer ${
                     isPortrait ? "max-w-[400px] mx-auto" : "w-full"
                   }`}
-                  style={{ transform: `rotate(${frame.tiltDeg}deg)` }}
                   onClick={() => openById(frame.id)}
                 >
-                  {/* Misregistered fluorescent pink offset plate */}
+                  {/* Soft blush halo glow behind photo */}
                   <div
-                    className="absolute inset-0 translate-x-[7px] translate-y-[7px] rounded-[4px] transition-transform duration-200 group-hover:translate-x-[11px] group-hover:translate-y-[11px]"
+                    className="absolute -inset-2 rounded-[30px] blur-2xl opacity-45 group-hover:opacity-70 transition-opacity duration-300 pointer-events-none"
                     style={{
-                      background: frame.mood === "midnight" ? "var(--primary)" : "var(--accent)",
-                      opacity: 0.88,
+                      background: "linear-gradient(135deg, #ff9ed0, #e5a8ff)",
                     }}
                   />
 
                   <div
-                    className={`relative rounded-[4px] overflow-hidden border-2 ${
+                    className={`relative rounded-[26px] overflow-hidden border-[3px] ${
                       isPortrait ? "aspect-[4/5]" : "aspect-[16/10]"
-                    } riso-duotone-wrap ${duotoneMode ? "is-duotone riso-halftone-overlay" : ""}`}
-                    style={{ borderColor: "var(--primary)" }}
+                    } riso-duotone-wrap ${blushFilter ? "is-duotone" : ""}`}
+                    style={{
+                      borderColor: "rgba(255, 255, 255, 0.92)",
+                      boxShadow: "var(--shadow-lg)",
+                    }}
                   >
                     <img
                       src={frame.src}
@@ -200,35 +208,35 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
                       } will-change-transform`}
                     />
 
-                    {/* Registration label */}
                     <span
-                      className="absolute top-3 left-3 z-10 px-2.5 py-1 font-code text-[11px] uppercase tracking-wider backdrop-blur-md border"
+                      className="absolute top-3.5 left-3.5 z-10 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md border"
                       style={{
                         background: "var(--glass-surface-strong)",
-                        borderColor: "var(--primary)",
+                        borderColor: "rgba(255, 255, 255, 0.85)",
+                        color: "var(--primary)",
                       }}
                     >
-                      + {frame.folio}
+                      ♡ {frame.folio}
                     </span>
 
-                    <div className="absolute bottom-3 right-3 z-10">
+                    <div className="absolute bottom-3.5 right-3.5 z-10">
                       <LiquidGlass
                         variant="clear"
                         dim
                         radius="capsule"
                         bezel={12}
                         interactive
-                        className="lg-photo-tag text-white text-xs font-code uppercase tracking-wider"
+                        className="lg-photo-tag text-white text-xs font-semibold uppercase tracking-wider"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
-                        Inspect
+                        View
                       </LiquidGlass>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Liquid Glass Editorial Caption Card */}
+              {/* Liquid Glass Caption Card */}
               <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}>
                 <div className="riso-glass-panel p-6 sm:p-8 space-y-4">
                   <div className="flex items-center justify-between gap-2">
@@ -245,18 +253,19 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
                   <p className="type-body text-muted-foreground">{frame.caption}</p>
 
                   <div
-                    className="pt-4 border-t border-dashed flex items-center justify-between gap-2"
+                    className="pt-4 border-t flex items-center justify-between gap-2"
                     style={{ borderColor: "var(--border)" }}
                   >
-                    <span className="type-mono text-xs text-muted-foreground">
-                      STOCK: UNCOATED 180GSM
+                    <span className="type-mono text-xs text-muted-foreground inline-flex items-center gap-1.5">
+                      <Heart className="w-3.5 h-3.5" fill="var(--accent)" style={{ color: "var(--accent)" }} />
+                      MONIKA · 31.12
                     </span>
                     <button
                       type="button"
                       onClick={() => openById(frame.id)}
-                      className="btn btn-outline !min-h-[40px] !py-2 !px-4 !text-xs"
+                      className="btn btn-outline !min-h-[40px] !py-2 !px-5 !text-xs"
                     >
-                      Open Frame
+                      Open Photo
                     </button>
                   </div>
                 </div>
@@ -266,60 +275,52 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
         })}
       </div>
 
-      {/* Part 2: After-Dark Contact Sheet Triptych (Frames 04, 05, 06) */}
+      {/* Evening & After-Dark 3-Card Lookbook */}
       <div className="space-y-6">
         <div
-          className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-dashed"
+          className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b"
           style={{ borderColor: "var(--border)" }}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <span className="badge badge-solid" data-tone="pink">
-              CONTACT SHEET
+              MORE MOMENTS ♡
             </span>
-            <span className="type-h3">Evening &amp; After-Dark Prints</span>
+            <span className="type-h3">Evening &amp; Starlight Glam</span>
           </div>
-          <span className="type-mono text-xs text-muted-foreground">FRAMES 04 — 06</span>
+          <span className="type-mono text-xs text-muted-foreground">MEMORIES 04 — 06</span>
         </div>
 
         <div className="contact-sheet-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {galleryFrames.map((frame, i) => (
+          {galleryFrames.map((frame) => (
             <article
               key={frame.id}
               onClick={() => openById(frame.id)}
               className="contact-sheet-card riso-glass-panel riso-glass-interactive p-4 flex flex-col gap-4 cursor-pointer group"
             >
-              <div className="relative">
-                <div
-                  className="absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-[4px] transition-transform duration-200 group-hover:translate-x-[8px] group-hover:translate-y-[8px]"
-                  style={{
-                    background: i % 2 === 0 ? "var(--accent)" : "var(--primary)",
-                    opacity: 0.85,
-                  }}
+              <div
+                className={`relative rounded-[20px] overflow-hidden border-2 aspect-[4/5] riso-duotone-wrap ${
+                  blushFilter ? "is-duotone" : ""
+                }`}
+                style={{ borderColor: "rgba(255, 255, 255, 0.9)" }}
+              >
+                <img
+                  src={frame.src}
+                  alt={`${frame.title} — Monika`}
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <div
-                  className={`relative rounded-[4px] overflow-hidden border-2 aspect-[4/5] riso-duotone-wrap ${
-                    duotoneMode ? "is-duotone riso-halftone-overlay" : ""
-                  }`}
-                  style={{ borderColor: "var(--primary)" }}
+                <span
+                  className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md border"
+                  style={{
+                    background: "var(--glass-surface-strong)",
+                    borderColor: "rgba(255, 255, 255, 0.85)",
+                    color: "var(--primary)",
+                  }}
                 >
-                  <img
-                    src={frame.src}
-                    alt={`${frame.title} — Monika`}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                  <span
-                    className="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 font-code text-[10px] uppercase tracking-wider backdrop-blur-md border"
-                    style={{
-                      background: "var(--glass-surface-strong)",
-                      borderColor: "var(--primary)",
-                    }}
-                  >
-                    {frame.folio}
-                  </span>
-                </div>
+                  {frame.folio}
+                </span>
               </div>
 
-              <div className="space-y-1.5 flex-1 flex flex-col justify-between">
+              <div className="space-y-1.5 flex-1 flex flex-col justify-between px-1">
                 <div>
                   <div className="type-label text-muted-foreground mb-1">{frame.dateTag}</div>
                   <h3 className="type-h3">{frame.title}</h3>
@@ -328,11 +329,11 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
                   </p>
                 </div>
                 <div
-                  className="pt-3 mt-2 border-t border-dashed flex items-center justify-between text-xs font-code"
-                  style={{ borderColor: "var(--border)" }}
+                  className="pt-3 mt-2 border-t flex items-center justify-between text-xs font-semibold"
+                  style={{ borderColor: "var(--border)", color: "var(--primary)" }}
                 >
-                  <span className="opacity-70">TAP TO EXPAND</span>
-                  <Maximize2 className="w-3.5 h-3.5" style={{ color: "var(--primary)" }} />
+                  <span>Tap to expand</span>
+                  <Maximize2 className="w-3.5 h-3.5" />
                 </div>
               </div>
             </article>
@@ -340,13 +341,13 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
         </div>
       </div>
 
-      {/* Liquid Glass Lightbox Modal with Prev / Next Navigation */}
+      {/* Liquid Glass Lightbox Modal */}
       {lightboxFrame && lightboxIdx !== null && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-8"
           style={{
-            background: "rgba(21, 20, 43, 0.78)",
-            backdropFilter: "blur(12px)",
+            background: "rgba(38, 12, 32, 0.72)",
+            backdropFilter: "blur(16px)",
           }}
           onClick={() => setLightboxIdx(null)}
           role="dialog"
@@ -373,10 +374,10 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
             </div>
 
             <div
-              className={`rounded-[4px] overflow-hidden border-2 max-h-[62vh] flex items-center justify-center bg-black/10 riso-duotone-wrap ${
-                duotoneMode ? "is-duotone riso-halftone-overlay" : ""
+              className={`rounded-[20px] overflow-hidden border-2 max-h-[62vh] flex items-center justify-center bg-black/10 riso-duotone-wrap ${
+                blushFilter ? "is-duotone" : ""
               }`}
-              style={{ borderColor: "var(--primary)" }}
+              style={{ borderColor: "rgba(255, 255, 255, 0.8)" }}
             >
               <img
                 src={lightboxFrame.src}
@@ -397,14 +398,14 @@ export function PortraitsSection({ isDark }: PortraitsSectionProps) {
                       (lightboxIdx - 1 + PORTRAIT_FRAMES.length) % PORTRAIT_FRAMES.length
                     )
                   }
-                  className="btn btn-outline !min-h-[40px] !py-2 !px-3.5 !text-xs"
+                  className="btn btn-outline !min-h-[40px] !py-2 !px-4 !text-xs"
                 >
                   <ChevronLeft className="w-4 h-4" /> Prev
                 </button>
                 <button
                   type="button"
                   onClick={() => setLightboxIdx((lightboxIdx + 1) % PORTRAIT_FRAMES.length)}
-                  className="btn btn-primary !min-h-[40px] !py-2 !px-3.5 !text-xs"
+                  className="btn btn-primary !min-h-[40px] !py-2 !px-4 !text-xs"
                 >
                   Next <ChevronRight className="w-4 h-4" />
                 </button>

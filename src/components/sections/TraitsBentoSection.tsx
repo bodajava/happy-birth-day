@@ -50,11 +50,11 @@ const ICONS: Record<TraitCard["accent"], typeof Sparkles> = {
   teal: Trophy,
 };
 
-const ACCENT_FILLS: Record<TraitCard["accent"], string> = {
-  pink: "var(--accent)",
-  primary: "var(--primary)",
-  violet: "var(--chart-3)",
-  teal: "var(--chart-4)",
+const ICON_GRADIENTS: Record<TraitCard["accent"], string> = {
+  pink: "linear-gradient(135deg, #ff8ac4, #e84c96)",
+  primary: "linear-gradient(135deg, #f05ca3, #c92772)",
+  violet: "linear-gradient(135deg, #e09eff, #b75be0)",
+  teal: "linear-gradient(135deg, #ffb6c9, #e8589a)",
 };
 
 export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
@@ -91,7 +91,7 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
     const r = card.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = `perspective(900px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translate(-3px, -3px)`;
+    card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-4px)`;
   };
 
   const handleCardLeave = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -99,86 +99,78 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
   };
 
   const marqueeItems = [
-    "HAPPY 18TH MONIKA",
-    "31 DECEMBER EDITION",
-    "NEW YEAR'S EVE ICON",
-    "JUDE BELLINGHAM #5 CLUB",
-    "TWO-INK RISO × LIQUID GLASS",
-    "CHAPTER EIGHTEEN",
+    "HAPPY 18TH MONIKA ♡",
+    "31 DECEMBER PRINCESS",
+    "SWEET EIGHTEEN ERA",
+    "JUDE BELLINGHAM #5 FAN",
+    "BUON COMPLEANNO BELLISSIMA",
+    "NEW YEAR'S EVE SPARKLE",
   ];
 
   return (
     <section id="story" ref={sectionRef} className="relative z-10">
-      {/* Two-Ink Editorial Ticker Strip */}
+      {/* Silky Pink Ribbon Ticker */}
       <div
-        className="border-y-2 overflow-hidden py-3 select-none"
+        className="border-y overflow-hidden py-3.5 select-none"
         style={{
-          borderColor: "var(--primary)",
+          borderColor: "var(--border)",
           background: "var(--glass-surface)",
-          backdropFilter: "blur(14px)",
+          backdropFilter: "blur(16px)",
         }}
       >
         <div className="riso-marquee-track">
           {[...marqueeItems, ...marqueeItems].map((text, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-6 px-6 font-code text-xs sm:text-sm font-medium uppercase tracking-[0.14em]"
+              className="inline-flex items-center gap-6 px-6 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em]"
+              style={{ color: idx % 2 === 0 ? "var(--primary)" : "var(--foreground)" }}
             >
               <span>{text}</span>
-              <span
-                className="w-2.5 h-2.5 inline-block rotate-45"
-                style={{ background: idx % 2 === 0 ? "var(--accent)" : "var(--primary)" }}
-              />
+              <Heart className="w-3 h-3" fill="var(--accent)" style={{ color: "var(--accent)" }} />
             </span>
           ))}
         </div>
       </div>
 
       <div className="riso-section riso-container">
-        {/* Folio Section Break */}
         <div className="folio-rule">
-          <span className="badge badge-solid">FOLIO 02</span>
-          <span className="type-label text-muted-foreground">THE MONIKA EDITION</span>
+          <span className="badge badge-solid">CHAPTER 02</span>
+          <span className="type-label text-muted-foreground">WHY WE ADORE MONIKA</span>
           <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-            TWO INKS · RISO BLUE &amp; FLUO PINK
+            SWEET EIGHTEEN ♡
           </span>
         </div>
 
-        {/* 12-column Zine Spread Header (DESIGN.md: 8 cols headline, 3 cols mono colophon) */}
+        {/* Spread Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
           <div className="lg:col-span-8">
             <h2 className="type-h1 mb-4">
-              Eighteen looks effortless on{" "}
-              <span
-                className="inline-block px-2"
-                style={{
-                  background: "var(--secondary)",
-                  color: "var(--secondary-foreground)",
-                }}
-              >
+              Eighteen looks magical on{" "}
+              <span className="italic" style={{ color: "var(--primary)" }}>
                 Monika.
               </span>
             </h2>
             <p className="type-body text-muted-foreground max-w-[60ch]">
-              Some birthdays are just dates on a calendar. December 31st is a global finale — and
-              turning 18 on the very last day of the year is pure main-character choreography.
+              Some birthdays are just dates on a calendar. December 31st is a global celebration —
+              and turning 18 on the very last night of the year is pure fairytale energy.
             </p>
           </div>
           <div className="lg:col-span-4 lg:text-right">
             <LiquidGlass
               variant="regular"
               tone={isDark ? "dark" : "light"}
-              radius={14}
-              tint={isDark ? "#4a54d6" : "#1d3aa8"}
+              radius={22}
+              bezel={14}
+              tint="#e13c88"
               className="lg-colophon-box inline-block w-full lg:w-auto"
             >
-              <div className="type-label opacity-75 mb-1 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" /> COLOPHON · ISSUE 18
+              <div className="type-label opacity-85 mb-1.5 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5" /> BIRTHDAY CARD · 18
               </div>
-              <div className="type-mono text-xs space-y-0.5">
-                <div>SUBJECT: MONIKA (AGE 18)</div>
-                <div>BIRTHDAY: 31 / 12</div>
-                <div>STAR PLAYER: JUDE #5</div>
+              <div className="text-xs font-medium space-y-0.5 opacity-95">
+                <div>BIRTHDAY GIRL: MONIKA (18)</div>
+                <div>SPECIAL DATE: 31 DECEMBER</div>
+                <div>FAVORITE PLAYER: JUDE #5</div>
               </div>
             </LiquidGlass>
           </div>
@@ -186,14 +178,13 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
 
         {/* Live 31/12 Countdown Liquid Glass Banner */}
         <div className="mb-10">
-          <div className="riso-glass-panel p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-            <div className="flex items-center gap-3">
+          <div className="riso-glass-panel p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div className="flex items-center gap-3.5">
               <div
-                className="w-11 h-11 rounded-[4px] border-2 flex items-center justify-center shrink-0"
+                className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-white"
                 style={{
-                  borderColor: "var(--primary)",
-                  background: "var(--secondary)",
-                  color: "var(--secondary-foreground)",
+                  background: "linear-gradient(135deg, #ff7ab8, #d6337c)",
+                  boxShadow: "0 10px 20px -8px rgba(214, 51, 124, 0.45)",
                 }}
               >
                 <Clock className="w-5 h-5" />
@@ -201,12 +192,12 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
               <div>
                 <div className="type-label text-muted-foreground">
                   {countdown.isBirthdayToday
-                    ? "THE CLOCK STRUCK 31.12"
+                    ? "THE CLOCK STRUCK 31.12 ♡"
                     : `COUNTDOWN TO DECEMBER 31, ${countdown.targetYear}`}
                 </div>
                 <div className="type-h3">
                   {countdown.isBirthdayToday
-                    ? "Happy 18th Birthday, Monika! Today is officially yours!"
+                    ? "Happy 18th Birthday, Monika! Today is all yours! ♡"
                     : "Until Monika officially turns 18"}
                 </div>
               </div>
@@ -217,11 +208,12 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
                 variant="regular"
                 tone={isDark ? "dark" : "light"}
                 radius="capsule"
-                tint="#ff48a0"
+                bezel={14}
+                tint="#e13c88"
                 className="lg-badge-pill"
               >
-                <span className="font-code text-sm font-medium uppercase tracking-widest">
-                  31.12 · OFFICIALLY 18 TODAY!
+                <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                  31.12 · OFFICIALLY 18 TODAY ♡
                 </span>
               </LiquidGlass>
             ) : (
@@ -236,13 +228,17 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
                     key={unit.label}
                     variant="regular"
                     tone={isDark ? "dark" : "light"}
-                    radius={10}
+                    radius={18}
+                    bezel={12}
                     className="lg-stat-box text-center"
                   >
-                    <div className="font-heading font-extrabold text-xl sm:text-2xl leading-none tabular-nums">
+                    <div
+                      className="font-heading font-bold text-xl sm:text-2xl leading-none tabular-nums"
+                      style={{ color: "var(--primary)" }}
+                    >
                       {String(unit.val).padStart(2, "0")}
                     </div>
-                    <div className="font-code text-[10px] tracking-widest opacity-70 mt-1">
+                    <div className="text-[10px] font-semibold tracking-widest opacity-65 mt-1">
                       {unit.label}
                     </div>
                   </LiquidGlass>
@@ -252,7 +248,7 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
           </div>
         </div>
 
-        {/* 4 Interactive Liquid Glass × Risograph Bento Cards */}
+        {/* 4 Pillowy Pink Liquid Glass Bento Cards */}
         <div className="trait-bento-grid grid grid-cols-1 md:grid-cols-2 gap-6">
           {MONIKA_TRAITS.map((item) => {
             const Icon = ICONS[item.accent];
@@ -261,16 +257,13 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
                 key={item.id}
                 onMouseMove={handleCardMove}
                 onMouseLeave={handleCardLeave}
-                className="trait-bento-card riso-glass-panel riso-glass-interactive p-6 sm:p-7 flex flex-col justify-between gap-5 cursor-default will-change-transform"
+                className="trait-bento-card riso-glass-panel riso-glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-5 cursor-default will-change-transform"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="font-code text-xs font-medium px-2 py-1"
-                      style={{
-                        background: "var(--primary)",
-                        color: "var(--primary-foreground)",
-                      }}
+                      className="text-xs font-semibold px-3 py-1 rounded-full text-white"
+                      style={{ background: "linear-gradient(135deg, #f05ca3, #d6337c)" }}
                     >
                       {item.number}
                     </span>
@@ -278,11 +271,10 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
                   </div>
 
                   <div
-                    className="w-10 h-10 rounded-[2px] border-2 flex items-center justify-center shrink-0"
+                    className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-white"
                     style={{
-                      borderColor: "var(--primary)",
-                      background: ACCENT_FILLS[item.accent],
-                      color: item.accent === "pink" ? "var(--accent-foreground)" : "#fbf7ea",
+                      background: ICON_GRADIENTS[item.accent],
+                      boxShadow: "0 10px 22px -8px rgba(217, 56, 132, 0.42)",
                     }}
                   >
                     <Icon className="w-5 h-5" />
@@ -295,13 +287,13 @@ export function TraitsBentoSection({ isDark }: TraitsBentoSectionProps) {
                 </div>
 
                 <div
-                  className="pt-4 border-t border-dashed flex items-center justify-between"
+                  className="pt-4 border-t flex items-center justify-between"
                   style={{ borderColor: "var(--border)" }}
                 >
-                  <span className="badge badge-soft" data-tone={item.accent === "pink" ? "pink" : undefined}>
+                  <span className="badge badge-soft" data-tone="pink">
                     {item.stamp}
                   </span>
-                  <span className="type-mono text-xs opacity-65">ISSUE 18 / 31.12</span>
+                  <span className="type-mono text-xs opacity-60">MONIKA · 18</span>
                 </div>
               </div>
             );

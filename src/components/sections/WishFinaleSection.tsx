@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { animate } from "animejs";
-import { Flame, RotateCcw, Shuffle, Sparkles } from "lucide-react";
+import { Flame, Heart, RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import { LiquidGlass } from "@/components/liquid-glass";
 import { WISH_JAR_NOTES } from "@/data/monika";
 import { launchRisoConfetti } from "@/lib/confetti";
@@ -31,10 +31,10 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
     }
 
     setCandlesBlown(true);
-    launchRisoConfetti({ count: 140, originX: 0.5, originY: 0.48, spread: 1.3 });
+    launchRisoConfetti({ count: 145, originX: 0.5, originY: 0.48, spread: 1.3 });
     window.setTimeout(() => {
-      launchRisoConfetti({ count: 70, originX: 0.25, originY: 0.52 });
-      launchRisoConfetti({ count: 70, originX: 0.75, originY: 0.52 });
+      launchRisoConfetti({ count: 75, originX: 0.25, originY: 0.52 });
+      launchRisoConfetti({ count: 75, originX: 0.75, originY: 0.52 });
     }, 320);
   };
 
@@ -55,11 +55,7 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
   };
 
   const handlePullWish = () => {
-    setWishIdx((prev) => {
-      let next = (prev + 1) % WISH_JAR_NOTES.length;
-      if (next === prev) next = 0;
-      return next;
-    });
+    setWishIdx((prev) => (prev + 1) % WISH_JAR_NOTES.length);
     if (wishCardRef.current) {
       animate(wishCardRef.current, {
         scale: [0.95, 1],
@@ -69,29 +65,27 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
         ease: "outBack",
       });
     }
-    launchRisoConfetti({ count: 38, originX: 0.5, originY: 0.65 });
+    launchRisoConfetti({ count: 42, originX: 0.5, originY: 0.65 });
   };
 
   return (
     <section id="finale" className="riso-section riso-container relative z-10 pb-28 sm:pb-20">
-      {/* Folio 06 Rule */}
       <div className="folio-rule">
         <span className="badge badge-solid" data-tone="pink">
-          FOLIO 06
+          CHAPTER 06
         </span>
         <span className="type-label text-muted-foreground">MAKE AN 18TH WISH · 31 DECEMBER</span>
         <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-          FINALE SPREAD
+          SWEET EIGHTEEN FINALE ♡
         </span>
       </div>
 
-      {/* Main Liquid Glass 18 Candles & Wish Jar Card */}
+      {/* Main Pink Liquid Glass 18 Candles & Wish Jar Card */}
       <div className="riso-glass-panel p-8 sm:p-12 text-center relative overflow-hidden">
-        {/* Interactive "18" Candles Artwork */}
+        {/* Interactive Pastel Pink "18" Candles */}
         <div ref={flamesRef} className="mx-auto mb-6 flex items-end justify-center gap-6 sm:gap-10">
           {["1", "8"].map((digit, i) => (
             <div key={digit} className="flex flex-col items-center">
-              {/* Flame or Wish Smoke */}
               <div className="h-14 flex items-end justify-center mb-1 relative">
                 <svg
                   viewBox="0 0 40 56"
@@ -104,43 +98,36 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 >
                   <path
                     d="M20 4 C29 18, 34 30, 32 40 C30 49, 25 53, 20 53 C15 53, 10 49, 8 40 C6 30, 11 18, 20 4 Z"
-                    fill="#ff48a0"
+                    fill="#ff5ca8"
                   />
                   <path
                     d="M20 17 C25 26, 27 34, 26 42 C25 47, 22 50, 20 50 C18 50, 15 47, 14 42 C13 34, 15 26, 20 17 Z"
-                    fill="#ffc233"
+                    fill="#ffd27d"
                   />
-                  <circle cx="20" cy="42" r="4" fill="#fbf7ea" />
+                  <circle cx="20" cy="42" r="4" fill="#ffffff" />
                 </svg>
 
                 {candlesBlown && (
-                  <span className="absolute bottom-2 font-code text-xs uppercase tracking-widest opacity-65">
+                  <span
+                    className="absolute bottom-2 text-sm"
+                    style={{ color: "var(--primary)" }}
+                  >
                     ✦
                   </span>
                 )}
               </div>
 
-              {/* Candle Wick */}
-              <div className="w-[3px] h-3 mb-0.5" style={{ background: "var(--foreground)" }} />
+              <div className="w-[3px] h-3 mb-0.5 rounded-full" style={{ background: "var(--primary)" }} />
 
-              {/* Oversized Risograph "1" and "8" Wax Pillar */}
               <div className="relative">
                 <div
-                  aria-hidden="true"
-                  className="font-heading font-extrabold leading-none select-none absolute inset-0 translate-x-[4px] translate-y-[4px]"
+                  className="font-heading italic font-bold leading-none select-none"
                   style={{
-                    fontSize: "clamp(72px, 14vw, 124px)",
-                    color: "var(--accent)",
-                    opacity: 0.85,
-                  }}
-                >
-                  {digit}
-                </div>
-                <div
-                  className="font-heading font-extrabold leading-none select-none relative"
-                  style={{
-                    fontSize: "clamp(72px, 14vw, 124px)",
-                    color: "var(--primary)",
+                    fontSize: "clamp(78px, 15vw, 128px)",
+                    background: "linear-gradient(180deg, #ff7ab8 0%, #d6337c 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    filter: "drop-shadow(0 12px 22px rgba(214, 51, 124, 0.28))",
                   }}
                 >
                   {digit}
@@ -151,13 +138,27 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
         </div>
 
         <h2 className="type-h1 mb-3">
-          {candlesBlown ? "Wish Locked In for 18! ✨" : "Close Your Eyes & Make a Wish."}
+          {candlesBlown ? (
+            <>
+              Wish Locked In for{" "}
+              <span className="italic" style={{ color: "var(--primary)" }}>
+                18! ✨
+              </span>
+            </>
+          ) : (
+            <>
+              Close Your Eyes &amp;{" "}
+              <span className="italic" style={{ color: "var(--primary)" }}>
+                Make a Wish.
+              </span>
+            </>
+          )}
         </h2>
 
         <p className="type-body text-muted-foreground max-w-[54ch] mx-auto mb-7">
           {candlesBlown
-            ? "Happy 18th Birthday, Monika! Whenever you need a smile this year, pull a fresh note from your 18th Birthday Wish Jar below."
-            : "December 31st, midnight on the horizon — tap below to blow out your 18th birthday candles and unlock your Birthday Wish Jar."}
+            ? "Happy 18th Birthday, Monika! Whenever you want a little sparkle this year, pull a sweet note from your Birthday Wish Jar below. ♡"
+            : "December 31st, midnight on the horizon — tap below to blow out your 18th birthday candles and unlock your sweet Wish Jar."}
         </p>
 
         {/* Action Buttons */}
@@ -171,11 +172,11 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
               radius="capsule"
               bezel={14}
               interactive
-              tint="#ff48a0"
+              tint="#e13c88"
               onClick={handleBlowCandles}
               className="lg-cta-pill cursor-pointer border-0"
             >
-              <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest">
                 <Flame className="w-4 h-4" />
                 Blow Out the Candles
               </span>
@@ -189,11 +190,11 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
                 radius="capsule"
                 bezel={14}
                 interactive
-                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                tint="#e13c88"
                 onClick={handlePullWish}
                 className="lg-cta-pill cursor-pointer border-0"
               >
-                <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest">
                   <Shuffle className="w-4 h-4" />
                   Pull Another Wish ({wishIdx + 1}/{WISH_JAR_NOTES.length})
                 </span>
@@ -207,12 +208,12 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
           )}
         </div>
 
-        {/* The Birthday Wish Jar Card (always usable, spotlighted after blowing candles) */}
+        {/* Sweet Blush Wish Jar Card */}
         <div
           ref={wishCardRef}
-          className="max-w-xl mx-auto p-6 rounded-[4px] border-2 text-left relative"
+          className="max-w-xl mx-auto p-6 sm:p-7 rounded-[24px] border text-left relative"
           style={{
-            borderColor: "var(--primary)",
+            borderColor: "var(--border)",
             background: "var(--glass-surface-strong)",
             boxShadow: "var(--shadow-sm)",
           }}
@@ -224,31 +225,30 @@ export function WishFinaleSection({ isDark }: WishFinaleSectionProps) {
             <button
               type="button"
               onClick={handlePullWish}
-              className="type-mono text-xs underline cursor-pointer"
+              className="text-xs font-semibold underline cursor-pointer"
               style={{ color: "var(--primary)" }}
             >
-              Next note →
+              Next wish →
             </button>
           </div>
           <p className="type-h3 leading-snug">&ldquo;{WISH_JAR_NOTES[wishIdx]}&rdquo;</p>
         </div>
       </div>
 
-      {/* Authentic Risograph Press Editorial Colophon Footer */}
+      {/* Sweet Romantic Footer */}
       <footer
-        className="mt-14 pt-6 border-t-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 type-mono text-xs text-muted-foreground"
-        style={{ borderColor: "var(--primary)" }}
+        className="mt-14 pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-medium text-muted-foreground"
+        style={{ borderColor: "var(--border)" }}
       >
-        <div>
-          <strong className="text-foreground">MONIKA · ISSUE NO. 18</strong> — DECEMBER 31 SPECIAL
-          BIRTHDAY PRESS
+        <div className="inline-flex items-center gap-1.5">
+          <Heart className="w-3.5 h-3.5" fill="var(--primary)" style={{ color: "var(--primary)" }} />
+          <strong className="text-foreground">Monika · Sweet 18</strong> — Buon 18° Compleanno · 31
+          December
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <span>TWO INKS: #1D3AA8 &amp; #FF7AB8</span>
-          <span>·</span>
-          <span>LIQUID GLASS × RISOGRAPH</span>
-          <span>·</span>
-          <span>MADE WITH LOVE FOR MONIKA</span>
+          <span>Tanti Auguri a Te 🇮🇹</span>
+          <span>♡</span>
+          <span>Made with endless love for Monika</span>
         </div>
       </footer>
     </section>

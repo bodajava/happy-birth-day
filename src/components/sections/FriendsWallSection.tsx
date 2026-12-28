@@ -82,7 +82,6 @@ function loadInitialMessages(): FriendMessage[] {
     // ignore storage errors
   }
 
-  // Merge unique custom wishes from URL + localStorage ahead of built-in wishes
   const map = new Map<string, FriendMessage>();
   [...fromUrl, ...fromStorage].forEach((m) => {
     map.set(m.id, { ...m, isCustom: true });
@@ -112,17 +111,15 @@ export function FriendsWallSection({
   });
   const [activeFilter, setActiveFilter] = useState<"All" | FriendCategory>("All");
 
-  // Form state for new friend wish
   const [author, setAuthor] = useState("");
   const [role, setRole] = useState("");
-  const [category, setCategory] = useState<FriendCategory>("Squad");
+  const [category, setCategory] = useState<FriendCategory>("Bestie");
   const [ink, setInk] = useState<InkTheme>("pink");
   const [text, setText] = useState("");
   const [formError, setFormError] = useState("");
   const [justPostedId, setJustPostedId] = useState<string | null>(null);
   const [shareFeedback, setShareFeedback] = useState<"idle" | "link" | "json">("idle");
 
-  // Persist custom wishes
   useEffect(() => {
     const customOnly = messages.filter((m) => m.isCustom);
     try {
@@ -140,7 +137,6 @@ export function FriendsWallSection({
     }
   }, [likedIds]);
 
-  // GSAP ScrollTrigger for featured letter + Anime.js live SVG signature draw
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".letter-para", {
@@ -178,7 +174,6 @@ export function FriendsWallSection({
     return () => ctx.revert();
   }, []);
 
-  // Animate freshly posted wish card
   useEffect(() => {
     if (!justPostedId) return;
     const el = document.querySelector(`[data-wish-id="${justPostedId}"]`);
@@ -282,52 +277,60 @@ export function FriendsWallSection({
     }
   };
 
-  const getInkAccent = (theme: InkTheme) => {
-    if (theme === "pink") return "var(--accent)";
-    if (theme === "night") return isDark ? "#7a86ff" : "#4a2a8a";
-    return "var(--primary)";
+  const getAvatarGradient = (theme: InkTheme) => {
+    if (theme === "pink") return "linear-gradient(135deg, #ff99cb, #e84c96)";
+    if (theme === "night") return "linear-gradient(135deg, #d896ff, #9b4dca)";
+    return "linear-gradient(135deg, #f05ca3, #b82368)";
   };
 
   return (
     <section id="wishes" ref={sectionRef} className="riso-section riso-container relative z-10">
-      {/* Folio 05 Rule */}
       <div className="folio-rule">
-        <span className="badge badge-solid">FOLIO 05</span>
+        <span className="badge badge-solid">CHAPTER 05</span>
         <span className="type-label text-muted-foreground">
-          THE LETTER &amp; FRIENDS&apos; WISHES WALL
+          LOVE LETTER &amp; FRIENDS&apos; WISHES WALL
         </span>
         <span className="ml-auto type-mono text-xs text-muted-foreground hidden sm:inline">
-          {messages.length} NOTES PRINTED
+          {messages.length} {messages.length === 1 ? "WISH" : "WISHES"} ♡
         </span>
       </div>
 
-      {/* PART A: Featured Best-Friend Letter */}
+      {/* PART A: Featured Love Letter */}
       <article className="featured-letter-card riso-glass-panel p-7 sm:p-11 mb-16 relative overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b-2" style={{ borderColor: "var(--primary)" }}>
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b"
+          style={{ borderColor: "var(--border)" }}
+        >
           <span className="badge badge-soft" data-tone="pink">
             <Sparkles className="w-3 h-3" /> {FEATURED_LETTER.folio}
           </span>
           <span className="type-mono text-xs text-muted-foreground">
-            31 DECEMBER · TURNING 18
+            31 DECEMBER · SWEET EIGHTEEN ♡
           </span>
         </div>
 
         <div className="max-w-[62ch] mx-auto space-y-5">
-          <h2 className="type-h2">{FEATURED_LETTER.greeting}</h2>
+          <h2 className="type-h2 italic" style={{ color: "var(--primary)" }}>
+            {FEATURED_LETTER.greeting}
+          </h2>
 
           {FEATURED_LETTER.paragraphs.map((para, idx) => (
-            <p key={idx} className="letter-para type-body leading-[1.75]">
+            <p key={idx} className="letter-para type-body leading-[1.78]">
               {para}
             </p>
           ))}
 
-          <div className="signature-trigger pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-dashed" style={{ borderColor: "var(--border)" }}>
+          <div
+            className="signature-trigger pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t"
+            style={{ borderColor: "var(--border)" }}
+          >
             <div>
               <p className="type-small text-muted-foreground italic">{FEATURED_LETTER.closing}</p>
-              <p className="type-h3 mt-1">{FEATURED_LETTER.signature}</p>
+              <p className="type-h3 italic mt-1" style={{ color: "var(--primary)" }}>
+                {FEATURED_LETTER.signature}
+              </p>
             </div>
 
-            {/* Anime.js Live-Drawn Cursive Stamp Signature */}
             <svg
               ref={sigSvgRef}
               viewBox="0 0 210 64"
@@ -358,17 +361,22 @@ export function FriendsWallSection({
         </div>
       </article>
 
-      {/* PART B: Friends' Wall Header & Controls */}
+      {/* PART B: Friends' Wishes Wall Header */}
       <div className="mb-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
             <span className="badge badge-solid mb-3" data-tone="pink">
-              OPEN GUESTBOOK · FRIENDS&apos; CORNER
+              OPEN GUESTBOOK · FRIENDS&apos; CORNER ♡
             </span>
-            <h2 className="type-h1 mb-2">Notes From Your People.</h2>
+            <h2 className="type-h1 mb-2">
+              Notes From Your{" "}
+              <span className="italic" style={{ color: "var(--primary)" }}>
+                Girls &amp; Friends.
+              </span>
+            </h2>
             <p className="type-body text-muted-foreground max-w-[58ch]">
               Every friend can sign Monika&apos;s 18th birthday wall — in English or Italiano.
-              Add your note below and stamp it straight onto the Liquid Glass board.
+              Write your note below and pin it straight onto the blush glass board!
             </p>
           </div>
 
@@ -380,11 +388,11 @@ export function FriendsWallSection({
               radius="capsule"
               bezel={14}
               interactive
-              tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+              tint="#e13c88"
               onClick={() => onComposerOpenChange(!composerOpen)}
               className="lg-cta-pill cursor-pointer border-0"
             >
-              <span className="inline-flex items-center gap-2 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest">
                 {composerOpen ? <X className="w-4 h-4" /> : <MessageSquarePlus className="w-4 h-4" />}
                 {composerOpen ? "Close Composer" : "Write a Wish for Monika"}
               </span>
@@ -394,7 +402,7 @@ export function FriendsWallSection({
               type="button"
               onClick={handleCopyShareLink}
               className="btn btn-outline !text-xs"
-              title="Copy a shareable URL that carries all custom friends' wishes"
+              title="Copy a shareable URL that carries all friends' wishes"
             >
               {shareFeedback === "link" ? (
                 <>
@@ -411,7 +419,7 @@ export function FriendsWallSection({
               type="button"
               onClick={handleCopyJson}
               className="btn btn-outline !text-xs"
-              title="Copy all messages JSON to save in src/data/messages.ts"
+              title="Copy messages JSON"
             >
               {shareFeedback === "json" ? (
                 <>
@@ -444,11 +452,14 @@ export function FriendsWallSection({
         </div>
       </div>
 
-      {/* Expandable Liquid Glass Wish Composer for Friends */}
+      {/* Expandable Pink Liquid Glass Composer */}
       {composerOpen && (
         <div ref={composerRef} className="mb-10">
           <form onSubmit={handleSubmit} className="riso-glass-panel p-6 sm:p-8 space-y-5">
-            <div className="flex items-center justify-between gap-4 pb-3 border-b border-dashed" style={{ borderColor: "var(--border)" }}>
+            <div
+              className="flex items-center justify-between gap-4 pb-3 border-b"
+              style={{ borderColor: "var(--border)" }}
+            >
               <div className="flex items-center gap-2.5">
                 <PenLine className="w-5 h-5" style={{ color: "var(--primary)" }} />
                 <h3 className="type-h3">Sign Monika&apos;s 18th Birthday Wall</h3>
@@ -464,7 +475,6 @@ export function FriendsWallSection({
                 <input
                   id="wish-author"
                   type="text"
-                  dir="auto"
                   maxLength={40}
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
@@ -480,7 +490,6 @@ export function FriendsWallSection({
                 <input
                   id="wish-role"
                   type="text"
-                  dir="auto"
                   maxLength={40}
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
@@ -499,12 +508,14 @@ export function FriendsWallSection({
                       key={cat}
                       type="button"
                       onClick={() => setCategory(cat)}
-                      className="px-4 py-2.5 font-code text-xs uppercase tracking-wider border-2 cursor-pointer transition-all"
+                      className="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border cursor-pointer transition-all"
                       style={{
-                        borderColor: "var(--primary)",
-                        background: category === cat ? "var(--primary)" : "transparent",
-                        color:
-                          category === cat ? "var(--primary-foreground)" : "var(--foreground)",
+                        borderColor: category === cat ? "transparent" : "var(--border)",
+                        background:
+                          category === cat
+                            ? "linear-gradient(135deg, #f05ca3, #d6337c)"
+                            : "var(--glass-surface)",
+                        color: category === cat ? "#ffffff" : "var(--foreground)",
                       }}
                     >
                       {cat}
@@ -514,28 +525,28 @@ export function FriendsWallSection({
               </div>
 
               <div className="space-y-2">
-                <span className="type-label block">Riso Stamp Ink</span>
+                <span className="type-label block">Card Shade</span>
                 <div className="flex flex-wrap gap-2.5">
                   {(
                     [
-                      { id: "pink", label: "Fluo Pink", dot: "#ff7ab8" },
-                      { id: "blue", label: "Riso Blue", dot: "#1d3aa8" },
-                      { id: "night", label: "Night Ink", dot: "#4a2a8a" },
+                      { id: "pink", label: "Ballet Pink", dot: "#ff8ac4" },
+                      { id: "blue", label: "Berry Rose", dot: "#d6337c" },
+                      { id: "night", label: "Pearl Lilac", dot: "#c57bf0" },
                     ] as const
                   ).map((opt) => (
                     <button
                       key={opt.id}
                       type="button"
                       onClick={() => setInk(opt.id)}
-                      className="px-4 py-2.5 font-code text-xs uppercase tracking-wider border-2 cursor-pointer inline-flex items-center gap-2 transition-all"
+                      className="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border cursor-pointer inline-flex items-center gap-2 transition-all"
                       style={{
-                        borderColor: "var(--primary)",
-                        background: ink === opt.id ? "var(--secondary)" : "transparent",
+                        borderColor: ink === opt.id ? "var(--primary)" : "var(--border)",
+                        background: ink === opt.id ? "var(--secondary)" : "var(--glass-surface)",
                         color: "var(--foreground)",
                       }}
                     >
                       <span
-                        className="w-3 h-3 rounded-full inline-block border border-black/20"
+                        className="w-3 h-3 rounded-full inline-block"
                         style={{ background: opt.dot }}
                       />
                       {opt.label}
@@ -556,7 +567,6 @@ export function FriendsWallSection({
               </div>
               <textarea
                 id="wish-text"
-                dir="auto"
                 rows={4}
                 maxLength={360}
                 value={text}
@@ -574,11 +584,11 @@ export function FriendsWallSection({
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <span className="type-mono text-xs text-muted-foreground">
-                Saved instantly · Use &ldquo;Share Wall Link&rdquo; to send collected wishes together!
+                Saved instantly · Use &ldquo;Share Wall Link&rdquo; to send collected wishes together ♡
               </span>
               <button type="submit" data-sound="custom" className="btn btn-primary">
                 <Send className="w-4 h-4" />
-                Stamp onto Monika&apos;s Wall
+                Post onto Monika&apos;s Wall
               </button>
             </div>
           </form>
@@ -590,7 +600,7 @@ export function FriendsWallSection({
         <div className="riso-glass-panel p-10 sm:p-14 text-center space-y-5">
           <div className="flex justify-center">
             <span className="badge badge-soft" data-tone="pink">
-              <Sparkles className="w-3.5 h-3.5" /> READY FOR REAL NOTES
+              <Sparkles className="w-3.5 h-3.5" /> READY FOR REAL NOTES ♡
             </span>
           </div>
           <h3 className="type-h2">
@@ -600,7 +610,7 @@ export function FriendsWallSection({
           </h3>
           <p className="type-body text-muted-foreground max-w-[50ch] mx-auto">
             {messages.length === 0
-              ? "This wall starts completely clean — zero fake messages. Click below to stamp the very first real birthday wish for Monika (English or Italiano)."
+              ? "This wall starts completely clean — zero fake messages. Click below to post the very first real birthday wish for Monika (English or Italiano)."
               : "Switch to All or add a new wish under this squad badge."}
           </p>
           {!composerOpen && (
@@ -612,11 +622,11 @@ export function FriendsWallSection({
                 radius="capsule"
                 bezel={14}
                 interactive
-                tint={isDark ? "#ff6fb5" : "#1d3aa8"}
+                tint="#e13c88"
                 onClick={() => onComposerOpenChange(true)}
                 className="lg-cta-pill cursor-pointer border-0"
               >
-                <span className="inline-flex items-center gap-2.5 font-code text-xs sm:text-sm font-medium uppercase tracking-widest">
+                <span className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-widest">
                   <PenLine className="w-4 h-4" />
                   Write the First Wish
                 </span>
@@ -628,37 +638,31 @@ export function FriendsWallSection({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredMessages.map((msg) => {
             const liked = !!likedIds[msg.id];
-            const accentColor = getInkAccent(msg.ink);
             return (
               <article
                 key={msg.id}
                 data-wish-id={msg.id}
                 className="riso-glass-panel riso-glass-interactive p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
-                {/* Top ink bar + metadata */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-11 h-11 rounded-[2px] border-2 flex items-center justify-center font-heading font-extrabold text-lg shrink-0"
+                      className="w-11 h-11 rounded-full flex items-center justify-center font-heading italic font-bold text-lg text-white shrink-0"
                       style={{
-                        borderColor: "var(--primary)",
-                        background: accentColor,
-                        color: msg.ink === "pink" ? "#1a1146" : "#fbf7ea",
+                        background: getAvatarGradient(msg.ink),
+                        boxShadow: "0 8px 18px -6px rgba(214, 51, 124, 0.45)",
                       }}
                     >
                       {msg.author.slice(0, 1).toUpperCase()}
                     </div>
-                    <div dir="auto">
+                    <div>
                       <h3 className="type-h3 leading-tight">{msg.author}</h3>
                       <div className="type-mono text-xs text-muted-foreground">{msg.role}</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span
-                      className="badge badge-soft"
-                      data-tone={msg.ink === "pink" ? "pink" : undefined}
-                    >
+                    <span className="badge badge-soft" data-tone="pink">
                       {msg.category}
                     </span>
                     {msg.isCustom && (
@@ -676,38 +680,30 @@ export function FriendsWallSection({
                   </div>
                 </div>
 
-                {/* Message body — supports English and Italian seamlessly */}
-                <p
-                  dir="auto"
-                  className="type-body leading-relaxed flex-1"
-                  style={{ fontFamily: "var(--font-sans)" }}
-                >
-                  &ldquo;{msg.message}&rdquo;
-                </p>
+                <p className="type-body leading-relaxed flex-1">&ldquo;{msg.message}&rdquo;</p>
 
-                {/* Footer stamp + heart reaction */}
                 <div
-                  className="pt-4 border-t border-dashed flex items-center justify-between gap-2"
+                  className="pt-4 border-t flex items-center justify-between gap-2"
                   style={{ borderColor: "var(--border)" }}
                 >
                   <span className="type-mono text-xs text-muted-foreground">
-                    STAMPED · {msg.date}
+                    SENT WITH LOVE · {msg.date}
                   </span>
 
                   <button
                     type="button"
                     data-sound="custom"
                     onClick={(e) => handleToggleLike(msg.id, e.currentTarget)}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border font-code text-xs cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors"
                     style={{
-                      borderColor: liked ? "var(--accent)" : "var(--border)",
+                      borderColor: liked ? "var(--primary)" : "var(--border)",
                       background: liked ? "var(--secondary)" : "transparent",
                       color: "var(--foreground)",
                     }}
                   >
                     <Heart
                       className="w-3.5 h-3.5"
-                      fill={liked ? "var(--accent)" : "none"}
+                      fill={liked ? "var(--primary)" : "none"}
                       style={{ color: liked ? "var(--primary)" : "currentColor" }}
                     />
                     <span className="tabular-nums">{msg.likes}</span>

@@ -1,174 +1,158 @@
 @import "tailwindcss";
 
 /* ==========================================================================
- * Risograph Press, tokens.css + Liquid Glass Editorial Integration
- * Two-ink riso print: uncoated cream stock (#f4eddc), riso blue (#1d3aa8),
- * fluorescent pink (#ff7ab8 / #ffb7d9), + .dark Night Print (#15142b).
+ * Monika 18 — Dreamy Blush Pink × Liquid Glass Design System
+ * Soft pearl-pink canvas, rose quartz gradients, coquette rounded curves,
+ * Playfair Display couture serif + Plus Jakarta Sans, + Velvet Rose Dark Mode.
  * ========================================================================== */
 
 :root {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
-  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --type-display-size: clamp(49px, 34.51px + 3.714vw, 88px);
-  --type-display-leading: 0.95;
-  --type-display-weight: 800;
-  --type-display-tracking: -0.04em;
+  --type-display-size: clamp(46px, 34px + 3.4vw, 82px);
+  --type-display-leading: 1.02;
+  --type-display-weight: 700;
+  --type-display-tracking: -0.025em;
 
-  --type-h1-size: clamp(38px, 31.31px + 1.714vw, 56px);
-  --type-h1-leading: 1;
-  --type-h1-weight: 800;
-  --type-h1-tracking: -0.035em;
+  --type-h1-size: clamp(34px, 28px + 1.8vw, 54px);
+  --type-h1-leading: 1.08;
+  --type-h1-weight: 700;
+  --type-h1-tracking: -0.02em;
 
-  --type-h2-size: clamp(26px, 23.77px + 0.571vw, 32px);
-  --type-h2-leading: 1.1;
-  --type-h2-weight: 800;
-  --type-h2-tracking: -0.025em;
+  --type-h2-size: clamp(24px, 21px + 0.7vw, 32px);
+  --type-h2-leading: 1.18;
+  --type-h2-weight: 700;
+  --type-h2-tracking: -0.015em;
 
-  --type-h3-size: 21px;
-  --type-h3-leading: 1.25;
-  --type-h3-weight: 600;
+  --type-h3-size: 20px;
+  --type-h3-leading: 1.3;
+  --type-h3-weight: 700;
   --type-h3-tracking: -0.01em;
 
-  --type-body-size: 18px;
-  --type-body-leading: 1.6;
+  --type-body-size: 16.5px;
+  --type-body-leading: 1.65;
   --type-body-weight: 400;
   --type-body-tracking: 0em;
 
-  --type-small-size: 15px;
-  --type-small-leading: 1.5;
+  --type-small-size: 14.5px;
+  --type-small-leading: 1.55;
   --type-small-weight: 400;
   --type-small-tracking: 0em;
 
-  --type-label-size: 12px;
+  --type-label-size: 11.5px;
   --type-label-leading: 1.3;
-  --type-label-weight: 500;
-  --type-label-tracking: 0.06em;
+  --type-label-weight: 600;
+  --type-label-tracking: 0.1em;
 
-  --type-mono-size: 13px;
-  --type-mono-leading: 1.5;
-  --type-mono-weight: 400;
-  --type-mono-tracking: 0em;
+  --type-mono-size: 12px;
+  --type-mono-leading: 1.45;
+  --type-mono-weight: 600;
+  --type-mono-tracking: 0.06em;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --space-32: 128px;
-
-  --radius: 2px;
-  --radius-sm: 0;
-  --radius-md: 2px;
-  --radius-lg: 4px;
-  --radius-xl: 8px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
   --radius-full: 9999px;
 
-  --duration-instant: 60ms;
-  --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 360ms;
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.6, 0, 1, 1);
 
-  --reveal-distance: 8px;
-  --reveal-stagger: 60ms;
-
-  --container-max: 1100px;
-  --gutter: 24px;
-  --section-y: 96px;
-  --section-y-mobile: 56px;
+  --container-max: 1120px;
+  --gutter: 20px;
+  --section-y: 88px;
+  --section-y-mobile: 52px;
   --measure: 62ch;
 
-  --background: #f4eddc;
-  --foreground: #1a2a7a;
-  --card: #fbf7ea;
-  --card-foreground: #1a2a7a;
-  --muted: #e9dfc7;
-  --muted-foreground: #4a4f7a;
-  --primary: #1d3aa8;
-  --primary-foreground: #fbf7ea;
-  --secondary: #ffb7d9;
-  --secondary-foreground: #1a2a7a;
+  /* Dreamy Blush Silk Light Mode */
+  --background: #fff3f8;
+  --foreground: #4a1533;
+  --card: #fff9fc;
+  --card-foreground: #4a1533;
+  --muted: #fce4ef;
+  --muted-foreground: #844c6b;
+  --primary: #d93884;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd6ea;
+  --secondary-foreground: #6b1745;
   --accent: #ff7ab8;
-  --accent-foreground: #1a1146;
-  --border: rgba(26, 42, 122, 0.5);
-  --input: #1d3aa8;
-  --ring: #1d3aa8;
-  --destructive: #b3122f;
-  --destructive-foreground: #fbf7ea;
-  --success: #0b6b4f;
-  --success-foreground: #fbf7ea;
-  --warning: #ffc233;
-  --warning-foreground: #2a1d00;
+  --accent-foreground: #450f2d;
+  --border: rgba(217, 56, 132, 0.22);
+  --input: rgba(217, 56, 132, 0.32);
+  --ring: #e84c96;
+  --destructive: #cf2e5a;
+  --destructive-foreground: #ffffff;
+  --success: #c93d7e;
+  --success-foreground: #ffffff;
+  --warning: #f5b762;
+  --warning-foreground: #4a2300;
 
-  --chart-1: #1d3aa8;
-  --chart-2: #ff48a0;
-  --chart-3: #4a2a8a;
-  --chart-4: #00a99d;
-  --chart-5: #ffc233;
+  --chart-1: #e84c96;
+  --chart-2: #ff8bc2;
+  --chart-3: #c06ee8;
+  --chart-4: #f29bb8;
+  --chart-5: #f6c28b;
 
-  --shadow-sm: 2px 2px 0 rgba(255, 72, 160, 0.85);
-  --shadow-md: 4px 4px 0 rgba(255, 72, 160, 0.85);
-  --shadow-lg: 8px 8px 0 rgba(255, 72, 160, 0.85);
+  --shadow-sm: 0 8px 24px -10px rgba(217, 56, 132, 0.22);
+  --shadow-md: 0 18px 42px -16px rgba(217, 56, 132, 0.24), 0 4px 12px -4px rgba(255, 122, 184, 0.16);
+  --shadow-lg: 0 28px 60px -18px rgba(217, 56, 132, 0.3), 0 8px 20px -6px rgba(255, 122, 184, 0.2);
 
-  --grain: radial-gradient(rgba(26, 42, 122, 0.12) 1px, transparent 1.2px);
-
-  /* Liquid Glass adaptive tint tokens grounded in Risograph Press */
-  --glass-surface: rgba(251, 247, 234, 0.62);
-  --glass-surface-strong: rgba(251, 247, 234, 0.78);
-  --glass-rim: rgba(255, 255, 255, 0.85);
-  --glass-tint-pink: rgba(255, 183, 217, 0.32);
-  --glass-tint-blue: rgba(29, 58, 168, 0.12);
+  /* Soft pearl-pink Liquid Glass tokens */
+  --glass-surface: rgba(255, 255, 255, 0.62);
+  --glass-surface-strong: rgba(255, 250, 253, 0.84);
+  --glass-rim: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-pink-glow: rgba(255, 138, 194, 0.22);
 }
 
 .dark {
-  --background: #15142b;
-  --foreground: #f4eddc;
-  --card: #1d1c3a;
-  --card-foreground: #f4eddc;
-  --muted: #26254a;
-  --muted-foreground: #b8b5d6;
-  --primary: #ff6fb5;
-  --primary-foreground: #1a0f2e;
-  --secondary: #2c2a63;
-  --secondary-foreground: #f4eddc;
-  --accent: #4a54d6;
-  --accent-foreground: #ffffff;
-  --border: rgba(244, 237, 220, 0.4);
-  --input: #f4eddc;
-  --ring: #ff6fb5;
-  --destructive: #ff7a8e;
-  --destructive-foreground: #2a0610;
-  --success: #4fd6a8;
-  --success-foreground: #032419;
-  --warning: #ffc94d;
-  --warning-foreground: #2a1d00;
+  /* Midnight Velvet Rose Dark Mode */
+  --background: #1b0d19;
+  --foreground: #fff0f6;
+  --card: #281325;
+  --card-foreground: #fff0f6;
+  --muted: #381b34;
+  --muted-foreground: #dfb3cb;
+  --primary: #ff77b7;
+  --primary-foreground: #2b081d;
+  --secondary: #4a2042;
+  --secondary-foreground: #ffe4f1;
+  --accent: #ff99cb;
+  --accent-foreground: #260718;
+  --border: rgba(255, 179, 217, 0.24);
+  --input: rgba(255, 179, 217, 0.36);
+  --ring: #ff85c0;
+  --destructive: #ff7a99;
+  --destructive-foreground: #2b0612;
+  --success: #ff94c8;
+  --success-foreground: #2b081d;
+  --warning: #ffd089;
+  --warning-foreground: #331900;
 
-  --chart-1: #ff6fb5;
-  --chart-2: #7a86ff;
-  --chart-3: #f4eddc;
-  --chart-4: #4fd6a8;
-  --chart-5: #ffc94d;
+  --chart-1: #ff77b7;
+  --chart-2: #ffb3da;
+  --chart-3: #d896ff;
+  --chart-4: #ff9ec4;
+  --chart-5: #ffd19c;
 
-  --shadow-sm: 2px 2px 0 rgba(74, 84, 214, 0.9);
-  --shadow-md: 4px 4px 0 rgba(74, 84, 214, 0.9);
-  --shadow-lg: 8px 8px 0 rgba(74, 84, 214, 0.9);
+  --shadow-sm: 0 10px 26px -10px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 20px 48px -16px rgba(0, 0, 0, 0.58), 0 0 24px -6px rgba(255, 119, 183, 0.22);
+  --shadow-lg: 0 30px 64px -18px rgba(0, 0, 0, 0.68), 0 0 36px -8px rgba(255, 119, 183, 0.3);
 
-  --grain: radial-gradient(rgba(244, 237, 220, 0.1) 1px, transparent 1.2px);
-
-  --glass-surface: rgba(29, 28, 58, 0.56);
-  --glass-surface-strong: rgba(29, 28, 58, 0.76);
-  --glass-rim: rgba(244, 237, 220, 0.28);
-  --glass-tint-pink: rgba(255, 111, 181, 0.2);
-  --glass-tint-blue: rgba(74, 84, 214, 0.26);
+  --glass-surface: rgba(46, 21, 43, 0.58);
+  --glass-surface-strong: rgba(46, 21, 43, 0.84);
+  --glass-rim: rgba(255, 214, 236, 0.26);
+  --glass-border: rgba(255, 184, 222, 0.24);
+  --glass-pink-glow: rgba(255, 119, 183, 0.18);
 }
 
 @theme inline {
@@ -193,29 +177,9 @@
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --font-heading: var(--font-display);
   --font-body: var(--font-sans);
   --font-code: var(--font-mono);
-  --radius-ui-sm: var(--radius-sm);
-  --radius-ui-md: var(--radius-md);
-  --radius-ui-lg: var(--radius-lg);
-  --radius-ui-xl: var(--radius-xl);
-  --text-display: var(--type-display-size);
-  --text-h1: var(--type-h1-size);
-  --text-h2: var(--type-h2-size);
-  --text-h3: var(--type-h3-size);
-  --text-body: var(--type-body-size);
-  --text-small: var(--type-small-size);
-  --text-label: var(--type-label-size);
-  --text-mono: var(--type-mono-size);
-  --shadow-ui-sm: var(--shadow-sm);
-  --shadow-ui-md: var(--shadow-md);
-  --shadow-ui-lg: var(--shadow-lg);
 }
 
 @layer base {
@@ -226,7 +190,7 @@
   }
 
   body {
-    background: var(--background);
+    background: linear-gradient(180deg, #fff6fa 0%, #fde8f2 45%, #fff2f8 100%);
     color: var(--foreground);
     font-family: var(--font-sans);
     font-size: var(--type-body-size);
@@ -235,8 +199,14 @@
     letter-spacing: var(--type-body-tracking);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    transition: background-color var(--duration-base) var(--ease-standard),
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
       color var(--duration-base) var(--ease-standard);
+  }
+
+  .dark body,
+  html.dark body {
+    background: linear-gradient(180deg, #1b0d19 0%, #261024 50%, #180a16 100%);
   }
 
   .type-display {
@@ -272,17 +242,15 @@
     font-size: var(--type-body-size);
     line-height: var(--type-body-leading);
     font-weight: var(--type-body-weight);
-    letter-spacing: var(--type-body-tracking);
   }
   .type-small {
     font-family: var(--font-sans);
     font-size: var(--type-small-size);
     line-height: var(--type-small-leading);
     font-weight: var(--type-small-weight);
-    letter-spacing: var(--type-small-tracking);
   }
   .type-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--type-label-size);
     line-height: var(--type-label-leading);
     font-weight: var(--type-label-weight);
@@ -290,48 +258,26 @@
     text-transform: uppercase;
   }
   .type-mono {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--type-mono-size);
     line-height: var(--type-mono-leading);
     font-weight: var(--type-mono-weight);
     letter-spacing: var(--type-mono-tracking);
   }
 
-  h1 {
-    font-family: var(--font-display);
-    font-size: var(--type-h1-size);
-    line-height: var(--type-h1-leading);
-    font-weight: var(--type-h1-weight);
-    letter-spacing: var(--type-h1-tracking);
-  }
-  h2 {
-    font-family: var(--font-display);
-    font-size: var(--type-h2-size);
-    line-height: var(--type-h2-leading);
-    font-weight: var(--type-h2-weight);
-    letter-spacing: var(--type-h2-tracking);
-  }
+  h1,
+  h2,
   h3 {
     font-family: var(--font-display);
-    font-size: var(--type-h3-size);
-    line-height: var(--type-h3-leading);
-    font-weight: var(--type-h3-weight);
-    letter-spacing: var(--type-h3-tracking);
-  }
-  code,
-  kbd,
-  samp,
-  pre {
-    font-family: var(--font-mono);
   }
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: #ff8dc4;
+    color: #3a0b24;
   }
 }
 
 /* ==========================================================================
- * Risograph Press Components + Liquid Glass Fusion
+ * Dreamy Pink Coquette × Liquid Glass Component Primitives
  * ========================================================================== */
 
 @layer components {
@@ -352,34 +298,30 @@
     }
   }
 
+  /* Subtle dreamy pearlescent shimmer backdrop instead of newspaper dots */
   .riso-grain-bg {
-    background-image: var(--grain);
-    background-size: 6px 6px;
+    background-image:
+      radial-gradient(rgba(255, 130, 190, 0.14) 1px, transparent 1.5px),
+      radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.5px);
+    background-size: 32px 32px, 48px 48px;
+    background-position: 0 0, 16px 16px;
+  }
+  .dark .riso-grain-bg {
+    background-image:
+      radial-gradient(rgba(255, 160, 210, 0.12) 1px, transparent 1.5px),
+      radial-gradient(rgba(255, 220, 240, 0.08) 1px, transparent 1.5px);
+    background-size: 32px 32px, 48px 48px;
+    background-position: 0 0, 16px 16px;
   }
 
-  .riso-halftone-overlay {
-    position: relative;
-  }
-  .riso-halftone-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: var(--grain);
-    background-size: 6px 6px;
-    opacity: 0.72;
-    z-index: 2;
-  }
-
-  /* Authentic two-ink Risograph Duotone filter (optional toggle on photos) */
+  /* Optional Dreamy Blush Film Filter for Monika's Photos */
   .riso-duotone-wrap {
     position: relative;
     overflow: hidden;
-    background: var(--secondary);
+    background: #ffe0ee;
   }
   .riso-duotone-wrap.is-duotone img {
-    filter: grayscale(100%) contrast(1.18) brightness(1.04);
-    mix-blend-mode: multiply;
+    filter: contrast(1.04) saturate(1.12) brightness(1.03) sepia(0.14) hue-rotate(-28deg);
   }
   .riso-duotone-wrap.is-duotone::before {
     content: "";
@@ -387,25 +329,26 @@
     inset: 0;
     background: linear-gradient(
       135deg,
-      rgba(29, 58, 168, 0.32) 0%,
-      rgba(255, 122, 184, 0.38) 100%
+      rgba(255, 182, 217, 0.28) 0%,
+      rgba(255, 230, 242, 0.12) 55%,
+      rgba(232, 121, 185, 0.24) 100%
     );
-    mix-blend-mode: screen;
+    mix-blend-mode: soft-light;
     pointer-events: none;
     z-index: 1;
   }
 
-  /* Tactile Liquid Glass × Risograph Panel (frosted lens + specular rim + pink misregistration) */
+  /* Pillowy Pearlescent Pink Liquid Glass Panel */
   .riso-glass-panel {
     position: relative;
     background: var(--glass-surface);
-    backdrop-filter: blur(22px) saturate(175%) brightness(1.03);
-    -webkit-backdrop-filter: blur(22px) saturate(175%) brightness(1.03);
-    border: 2px solid var(--primary);
+    backdrop-filter: blur(26px) saturate(185%) brightness(1.04);
+    -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.04);
+    border: 1.5px solid var(--glass-border);
     border-radius: var(--radius-lg);
     box-shadow:
-      inset 0 1px 0 var(--glass-rim),
-      inset 0 -1px 0 rgba(26, 42, 122, 0.08),
+      inset 0 1.5px 0 var(--glass-rim),
+      inset 0 -1px 0 rgba(217, 56, 132, 0.08),
       var(--shadow-md);
     transition:
       transform var(--duration-base) var(--ease-out),
@@ -421,20 +364,20 @@
     border-radius: inherit;
     pointer-events: none;
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.05) 36%,
-      rgba(255, 122, 184, 0.08) 100%
+      140deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.08) 38%,
+      rgba(255, 148, 200, 0.14) 100%
     );
     z-index: 0;
   }
 
   .dark .riso-glass-panel::before {
     background: linear-gradient(
-      135deg,
-      rgba(244, 237, 220, 0.14) 0%,
-      rgba(255, 255, 255, 0.02) 38%,
-      rgba(255, 111, 181, 0.12) 100%
+      140deg,
+      rgba(255, 214, 236, 0.16) 0%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(255, 119, 183, 0.14) 100%
     );
   }
 
@@ -444,29 +387,28 @@
   }
 
   .riso-glass-interactive:hover {
-    transform: translate(-3px, -3px);
+    transform: translateY(-4px);
     box-shadow:
-      inset 0 1px 0 var(--glass-rim),
+      inset 0 1.5px 0 var(--glass-rim),
       var(--shadow-lg);
+    border-color: rgba(255, 140, 198, 0.7);
   }
 }
 
-/* Risograph Press exact Buttons */
+/* Silky Pill Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   min-height: 46px;
   padding: 11px 24px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  border-radius: var(--radius-md);
-  border: 2px solid var(--primary);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-full);
+  border: 1.5px solid rgba(217, 56, 132, 0.35);
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
@@ -475,126 +417,107 @@
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
     box-shadow var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+    transform var(--duration-fast) var(--ease-out);
 }
 .btn-primary {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, #f05ca3 0%, #d6337c 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 26px -8px rgba(214, 51, 124, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .btn-primary:hover:not(:disabled) {
-  box-shadow: var(--shadow-md);
-  transform: translate(-2px, -2px);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(214, 51, 124, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 .btn-primary:active:not(:disabled) {
-  box-shadow: 0 0 0 transparent;
-  transform: translate(2px, 2px);
-}
-.btn-secondary {
-  background: var(--secondary);
-  color: var(--secondary-foreground);
-  border-color: var(--secondary-foreground);
-}
-.btn-secondary:hover:not(:disabled) {
-  background: var(--accent);
-  color: var(--accent-foreground);
-  transform: translate(-1px, -1px);
+  transform: scale(0.97);
 }
 .btn-outline {
-  background: var(--glass-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--primary);
+  border-color: rgba(217, 56, 132, 0.35);
+  box-shadow: inset 0 1px 0 var(--glass-rim), var(--shadow-sm);
 }
 .btn-outline:hover:not(:disabled) {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border-color: var(--primary);
+  transform: translateY(-1px);
 }
 .btn:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 3px;
+  outline: 3px solid rgba(232, 76, 150, 0.45);
+  outline-offset: 2px;
 }
 
-/* Risograph Press exact Input & Textarea */
+/* Soft Rounded Inputs & Textareas */
 .input {
   display: block;
   width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
+  min-height: 46px;
+  padding: 11px 16px;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15px;
   color: var(--foreground);
   background: var(--glass-surface-strong);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 2px solid var(--input);
-  border-radius: var(--radius-md);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--input);
+  border-radius: 16px;
   outline: none;
   transition:
     border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 .input::placeholder {
   color: var(--muted-foreground);
-  opacity: 0.9;
+  opacity: 0.78;
 }
 .input:hover:not(:disabled):not(:focus) {
   border-color: var(--accent);
 }
 .input:focus,
 .input:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 4px 4px 0 var(--secondary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(255, 130, 190, 0.25);
 }
 
-/* Risograph Press exact Badge */
+/* Soft Pill Badges */
 .badge {
   --tone: var(--primary);
   --tone-foreground: var(--primary-foreground);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 28px;
-  padding: 5px 13px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.1;
   white-space: nowrap;
 }
 .badge[data-tone="pink"] {
-  --tone: var(--accent);
-  --tone-foreground: var(--accent-foreground);
-}
-.badge[data-tone="success"] {
-  --tone: var(--success);
-  --tone-foreground: var(--success-foreground);
-}
-.badge[data-tone="warning"] {
-  --tone: var(--warning);
-  --tone-foreground: var(--warning-foreground);
+  --tone: #ff7ab8;
+  --tone-foreground: #ffffff;
 }
 .badge-solid {
-  background: var(--tone);
-  color: var(--tone-foreground);
-  border: 1px solid var(--tone);
+  background: linear-gradient(135deg, #f05ca3 0%, #d6337c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 16px -6px rgba(214, 51, 124, 0.4);
 }
 .badge-soft {
-  background: color-mix(in oklab, var(--tone) 28%, var(--card));
+  background: color-mix(in oklab, #ff8dc4 24%, var(--card));
   color: var(--foreground);
-  border: 1px solid color-mix(in oklab, var(--tone) 48%, transparent);
-}
-.badge-outline {
-  background: transparent;
-  color: var(--foreground);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(217, 56, 132, 0.24);
 }
 
-/* Risograph Tabs */
+/* Pill Filter Tabs */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -603,47 +526,47 @@
 .tab {
   min-height: 42px;
   padding: 9px 18px;
-  border: 2px solid var(--foreground);
-  border-radius: 0;
+  border: 1.5px solid rgba(217, 56, 132, 0.26);
+  border-radius: var(--radius-full);
   background: var(--glass-surface);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   color: var(--foreground);
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   line-height: 1.1;
   transition:
     color var(--duration-base) var(--ease-standard),
     background-color var(--duration-base) var(--ease-standard),
     box-shadow var(--duration-base) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+    transform var(--duration-fast) var(--ease-out);
 }
 .tab:hover:not([aria-selected="true"]) {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--secondary);
+  border-color: var(--primary);
 }
 .tab[aria-selected="true"] {
-  background: var(--foreground);
-  color: var(--background);
-  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, #f05ca3 0%, #d6337c 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px -6px rgba(214, 51, 124, 0.45);
 }
 
-/* Section Folio Divider: 2px blue rule with mono folio number (01, 02, 03...) */
+/* Romantic Delicate Section Divider */
 .folio-rule {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--primary);
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid rgba(217, 56, 132, 0.22);
   margin-bottom: 36px;
 }
 
 /* ==========================================================================
  * Liquid Glass Unlayered Sizing Helpers (override :where(.fd-lg){padding:0})
- * + GlassToolbar Risograph Theme Overrides (generous curved-bezel padding)
+ * + Blush Pink GlassToolbar Overrides
  * ========================================================================== */
 .fd-lg.lg-brand-pill {
   height: 52px;
@@ -664,24 +587,6 @@
   gap: 10px;
   white-space: nowrap;
   max-width: 100%;
-}
-@media (max-width: 480px) {
-  .fd-lg.lg-cta-pill {
-    padding: 13px 22px;
-    white-space: normal;
-  }
-  .fd-lg.lg-badge-pill {
-    padding: 8px 16px;
-    max-width: 100%;
-  }
-  .fd-lg.lg-stat-box {
-    padding: 10px 8px;
-    min-width: 0;
-  }
-  .fd-lg.lg-music-pill {
-    padding: 7px 10px 7px 8px;
-    gap: 10px;
-  }
 }
 
 .fd-lg.lg-badge-pill {
@@ -732,7 +637,32 @@
   gap: 12px;
 }
 
-/* Generous breathing room inside GlassToolbar capsules & items */
+@media (max-width: 480px) {
+  .fd-lg.lg-cta-pill {
+    padding: 13px 22px;
+    white-space: normal;
+  }
+  .fd-lg.lg-badge-pill {
+    padding: 8px 16px;
+    max-width: 100%;
+  }
+  .fd-lg.lg-stat-box {
+    padding: 10px 8px;
+    min-width: 0;
+  }
+  .fd-lg.lg-music-pill {
+    padding: 7px 10px 7px 8px;
+    gap: 10px;
+  }
+}
+
+/* Generous breathing room & Blush Pink theme inside GlassToolbar */
+.fd-gtb {
+  color: #4a1533;
+}
+.fd-gtb--dark {
+  color: #ffe8f3;
+}
 .fd-gtb .fd-gtb-group {
   height: 52px;
   padding: 5px 8px;
@@ -740,9 +670,18 @@
 .fd-gtb .fd-gtb-inner {
   gap: 4px;
 }
+.fd-gtb .fd-gtb-lens {
+  background: rgba(232, 76, 150, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+.fd-gtb--dark .fd-gtb-lens {
+  background: rgba(255, 119, 183, 0.24);
+}
 .fd-gtb .fd-gtb-item {
   width: 42px;
   height: 42px;
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 .fd-gtb .fd-gtb-item.is-text {
   width: auto;
@@ -778,6 +717,20 @@
   }
 }
 
+.fd-gtb .fd-gtb-item[aria-pressed="true"] {
+  color: #d6337c;
+}
+.fd-gtb--dark .fd-gtb-item[aria-pressed="true"] {
+  color: #ff99cb;
+}
+.fd-gtb-edge--top.fd-gtb-edge--light {
+  background: linear-gradient(180deg, rgba(255, 243, 248, 0.94), rgba(255, 243, 248, 0));
+}
+.fd-gtb-edge--top.fd-gtb-edge--dark {
+  background: linear-gradient(180deg, rgba(27, 13, 25, 0.94), rgba(27, 13, 25, 0));
+}
+
+/* Equalizer animation */
 @keyframes eq-bounce {
   0%,
   100% {
@@ -791,7 +744,7 @@
   display: inline-block;
   width: 2.5px;
   border-radius: 9999px;
-  background: var(--accent);
+  background: #ff6fb5;
   animation: eq-bounce 0.85s ease-in-out infinite;
 }
 .eq-bar-1 {
@@ -804,22 +757,8 @@
   animation-delay: 0.44s;
 }
 
-/* Match GlassToolbar active ink & ScrollEdge blur tint to Risograph Press */
-.fd-gtb .fd-gtb-item[aria-pressed="true"] {
-  color: var(--primary);
-}
-.fd-gtb--dark .fd-gtb-item[aria-pressed="true"] {
-  color: #ff8ec4;
-}
-.fd-gtb-edge--top.fd-gtb-edge--light {
-  background: linear-gradient(180deg, rgba(244, 237, 220, 0.92), rgba(244, 237, 220, 0));
-}
-.fd-gtb-edge--top.fd-gtb-edge--dark {
-  background: linear-gradient(180deg, rgba(21, 20, 43, 0.92), rgba(21, 20, 43, 0));
-}
-
 /* ==========================================================================
- * ScrollSplitCard Hero Integration with Risograph Press × Liquid Glass
+ * ScrollSplitCard Hero — Dreamy Pink Pearl Integration (Desktop 3D)
  * ========================================================================== */
 .fd-ssc.monika-hero-split {
   --fd-ssc-bg: transparent;
@@ -828,7 +767,7 @@
   --fd-ssc-muted: var(--muted-foreground);
   --fd-ssc-sans: var(--font-sans);
   --fd-ssc-display: var(--font-display);
-  --fd-ssc-mono: var(--font-mono);
+  --fd-ssc-mono: var(--font-sans);
   background: transparent;
   color: var(--foreground);
 }
@@ -836,61 +775,72 @@
 .fd-ssc.monika-hero-split .fd-ssc-stage {
   padding: clamp(86px, 11vh, 114px) 0 24px;
 }
-@media (max-width: 639px) {
-  .fd-ssc.monika-hero-split .fd-ssc-stage {
-    padding: 80px 0 74px;
-  }
-}
 
 .fd-ssc.monika-hero-split .fd-ssc-whole {
-  border: 2px solid var(--primary);
-  box-shadow: var(--shadow-lg), 0 34px 70px -28px rgba(26, 42, 122, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(217, 56, 132, 0.14);
+  transform: translateZ(2px);
 }
 
 .fd-ssc.monika-hero-split .fd-ssc-front {
-  border: 1.5px solid var(--primary);
-  box-shadow: 0 24px 50px -24px rgba(26, 42, 122, 0.34);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-md);
   transform: translateZ(1px);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
-/* IMPORTANT: Keep .fd-ssc-back opaque without backdrop-filter so iOS Safari/WebKit preserves 3D backface-visibility cleanly */
 .fd-ssc.monika-hero-split .fd-ssc-back {
   background: var(--card);
   background-image: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(255, 255, 255, 0.04) 44%,
-    rgba(255, 122, 184, 0.1) 100%
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 240, 247, 0.5) 48%,
+    rgba(255, 194, 224, 0.32) 100%
   );
-  border: 2px solid var(--primary);
-  padding: clamp(16px, 2vw, 26px);
+  border: 1.5px solid rgba(255, 165, 210, 0.65);
+  padding: clamp(18px, 2vw, 26px);
   transform: rotateY(180deg) translateZ(1px);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   box-shadow:
-    inset 0 1px 0 var(--glass-rim),
-    var(--shadow-md),
-    0 24px 54px -26px rgba(26, 42, 122, 0.22);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    var(--shadow-md);
+}
+
+.dark .fd-ssc.monika-hero-split .fd-ssc-back {
+  background: var(--card);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 195, 226, 0.14) 0%,
+    rgba(40, 19, 37, 0.2) 45%,
+    rgba(255, 119, 183, 0.18) 100%
+  );
+  border-color: rgba(255, 165, 210, 0.32);
+}
+
+.fd-ssc.monika-hero-split .fd-ssc-num {
+  background: linear-gradient(135deg, #f05ca3, #d6337c);
+  color: #ffffff;
 }
 
 .fd-ssc.monika-hero-split .fd-ssc-glyph {
   margin: 12px 0 4px;
-  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
-  font-weight: 800;
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+  font-weight: 700;
+  font-style: italic;
 }
 
 .fd-ssc.monika-hero-split .fd-ssc-title {
   margin: 8px 0 8px;
-  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
-  line-height: 1.1;
+  font-size: clamp(1.25rem, 1.85vw, 1.65rem);
+  line-height: 1.15;
 }
 
 .fd-ssc.monika-hero-split .fd-ssc-body {
   color: var(--muted-foreground);
   font-size: 0.9rem;
-  line-height: 1.44;
+  line-height: 1.48;
 }
 
 .fd-ssc.monika-hero-split .fd-ssc-points {
@@ -901,64 +851,30 @@
 .fd-ssc.monika-hero-split .fd-ssc-meta {
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px dashed var(--border);
-  color: var(--foreground);
-}
-
-.dark .fd-ssc.monika-hero-split .fd-ssc-back {
-  background: var(--card);
-  background-image: linear-gradient(
-    145deg,
-    rgba(244, 237, 220, 0.12) 0%,
-    rgba(255, 255, 255, 0.01) 42%,
-    rgba(255, 111, 181, 0.12) 100%
-  );
-}
-
-.fd-ssc.monika-hero-split[data-orient="rows"] .fd-ssc-back {
-  transform: rotateX(180deg) translateZ(1px);
-  padding: 14px 16px;
-}
-
-.fd-ssc.monika-hero-split[data-orient="rows"] .fd-ssc-title {
-  margin: 8px 0 4px;
-  font-size: 1.125rem;
-  line-height: 1.12;
-}
-
-.fd-ssc.monika-hero-split[data-orient="rows"] .fd-ssc-body {
-  font-size: 0.8125rem;
-  line-height: 1.38;
-  -webkit-line-clamp: 3;
-}
-
-.fd-ssc.monika-hero-split .fd-ssc-body {
-  color: var(--muted-foreground);
-}
-
-.fd-ssc.monika-hero-split .fd-ssc-meta {
-  border-top: 1px dashed var(--border);
-  color: var(--foreground);
+  border-top: 1px solid rgba(217, 56, 132, 0.18);
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .fd-ssc.monika-hero-split .fd-ssc-cue {
-  color: var(--foreground);
-  opacity: 0.85;
+  color: var(--primary);
+  opacity: 0.9;
 }
 .fd-ssc.monika-hero-split .fd-ssc-cue-line {
-  background: var(--border);
+  background: rgba(217, 56, 132, 0.22);
 }
 .fd-ssc.monika-hero-split .fd-ssc-cue-line::after {
   background: var(--primary);
 }
 .fd-ssc.monika-hero-split .fd-ssc-rail {
-  background: var(--border);
+  background: rgba(217, 56, 132, 0.2);
 }
 .fd-ssc.monika-hero-split .fd-ssc-fill {
-  background: var(--primary);
+  background: linear-gradient(90deg, #ff7ab8, #d6337c);
 }
 
-/* Floating ambient ink blobs behind Liquid Glass so refraction bends real color */
+/* Soft dreamy pastel aurora orbs drifting behind Liquid Glass */
 .ambient-riso-mesh {
   position: fixed;
   inset: 0;
@@ -970,16 +886,16 @@
 .ambient-blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(72px);
-  opacity: 0.34;
+  filter: blur(80px);
+  opacity: 0.52;
   will-change: transform;
 }
 
 .dark .ambient-blob {
-  opacity: 0.26;
+  opacity: 0.3;
 }
 
-/* Marquee strip */
+/* Silk Ribbon Marquee */
 @keyframes riso-marquee {
   from {
     transform: translateX(0);
@@ -991,13 +907,13 @@
 .riso-marquee-track {
   display: flex;
   width: max-content;
-  animation: riso-marquee 28s linear infinite;
+  animation: riso-marquee 30s linear infinite;
 }
 .riso-marquee-track:hover {
   animation-play-state: paused;
 }
 
-/* Subtle candle flame flicker */
+/* Candle flame flicker */
 @keyframes candle-flicker {
   0%,
   100% {
