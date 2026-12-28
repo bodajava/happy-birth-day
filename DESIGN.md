@@ -14,7 +14,7 @@ default_mode: "light"
 Two-ink riso print (`#1d3aa8` riso blue + `#ff7ab8` / `#ffb7d9` fluorescent pink on `#f4eddc` uncoated cream paper, plus `.dark` night print `#15142b`) paired with translucent **Liquid Glass** surfaces (`glass-toolbar`, `LiquidGlass`, `ScrollSplitCard`).
 
 - Display: `Bricolage Grotesque` (600, 800)
-- Body: `Source Serif 4` (400, 600) + `Cairo` Arabic fallback
+- Body: `Source Serif 4` (400, 600)
 - Mono: `DM Mono` (400, 500)
 - Shadows: Misregistered pink offset blocks (`--shadow-sm`, `--shadow-md`, `--shadow-lg`) in light mode; indigo offset blocks in dark mode.
 - Halftone dot grain: `--grain` at 6px tile, 8% strength.

@@ -7,8 +7,8 @@
  * ========================================================================== */
 
 :root {
-  --font-display: "Bricolage Grotesque", "Cairo", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "Source Serif 4", "Cairo", ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --type-display-size: clamp(49px, 34.51px + 3.714vw, 88px);

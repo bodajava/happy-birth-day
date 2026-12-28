@@ -7,7 +7,7 @@ A bespoke 18th birthday editorial zine built for **Monika** (turning 18 on Decem
 - **3D ScrollSplitCard Hero** (`src/components/scroll-split-card.tsx`) splitting Monika's cover spread into three 3D-flipping chapters (`31.12` · `18` · `#05 Jude Bellingham`).
 - **Two-Ink Risograph Portrait Archive** featuring Monika's portraits with a live `Natural Color` / `Riso Two-Ink Duotone` toggle and Liquid Glass lightbox.
 - **Jude Bellingham #5 Special Tribute** with photo switcher and interactive Anime.js arms-wide Belligol celebration.
-- **Friends' Wishes Wall (Open Guestbook)** supporting English & Arabic (`dir="auto"`), instant local persistence, and one-click shareable URL (`#wishes=...`) + JSON export.
+- **Friends' Wishes Wall (Open Guestbook)** supporting English & Italiano, instant local persistence, and one-click shareable URL (`#wishes=...`) + JSON export.
 - **Tactile Click SFX & Italian Birthday Song** (`public/audio/tanti-auguri-italiana.mp3` + Web Audio API click/chime engine in `src/lib/sound.ts`).
 
 ## Development

@@ -367,7 +367,7 @@ export function FriendsWallSection({
             </span>
             <h2 className="type-h1 mb-2">Notes From Your People.</h2>
             <p className="type-body text-muted-foreground max-w-[58ch]">
-              Every friend can sign Monika&apos;s 18th birthday wall — in English or Arabic.
+              Every friend can sign Monika&apos;s 18th birthday wall — in English or Italiano.
               Add your note below and stamp it straight onto the Liquid Glass board.
             </p>
           </div>
@@ -453,7 +453,7 @@ export function FriendsWallSection({
                 <PenLine className="w-5 h-5" style={{ color: "var(--primary)" }} />
                 <h3 className="type-h3">Sign Monika&apos;s 18th Birthday Wall</h3>
               </div>
-              <span className="type-mono text-xs text-muted-foreground">EN / عربي SUPPORTED</span>
+              <span className="type-mono text-xs text-muted-foreground">EN / IT SUPPORTED 🇮🇹</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -468,7 +468,7 @@ export function FriendsWallSection({
                   maxLength={40}
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  placeholder="e.g. Nour / نور"
+                  placeholder="e.g. Giulia / Sofia"
                   className="input"
                 />
               </div>
@@ -484,7 +484,7 @@ export function FriendsWallSection({
                   maxLength={40}
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  placeholder="e.g. Bestie since 2021 / صاحبتك الانتيم"
+                  placeholder="e.g. Migliore amica / Bestie since 2021"
                   className="input"
                 />
               </div>
@@ -561,7 +561,7 @@ export function FriendsWallSection({
                 maxLength={360}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Write a favorite memory, inside joke, or birthday wish for Monika turning 18..."
+                placeholder="Write a favorite memory, inside joke, or birthday wish in English or Italiano (Tanti auguri Monika!)..."
                 className="input !h-auto py-3 resize-y"
               />
             </div>
@@ -600,7 +600,7 @@ export function FriendsWallSection({
           </h3>
           <p className="type-body text-muted-foreground max-w-[50ch] mx-auto">
             {messages.length === 0
-              ? "This wall starts completely clean — zero fake messages. Click below to stamp the very first real birthday wish for Monika (English or عربي)."
+              ? "This wall starts completely clean — zero fake messages. Click below to stamp the very first real birthday wish for Monika (English or Italiano)."
               : "Switch to All or add a new wish under this squad badge."}
           </p>
           {!composerOpen && (
@@ -676,7 +676,7 @@ export function FriendsWallSection({
                   </div>
                 </div>
 
-                {/* Message body — dir="auto" makes Arabic and English both look native */}
+                {/* Message body — supports English and Italian seamlessly */}
                 <p
                   dir="auto"
                   className="type-body leading-relaxed flex-1"
