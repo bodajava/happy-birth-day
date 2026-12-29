@@ -86,4 +86,15 @@ export const INITIAL_FRIEND_MESSAGES: FriendMessage[] = [
     date: "29.12",
     likes: 1,
   },
+  {
+    id: "friend-camille",
+    author: "Camille",
+    role: "Friend",
+    category: "Squad",
+    ink: "plum",
+    message:
+      "congratulations on reaching adulthood and i wish her more birthdays to come. and that i hope i get to know her more too since she was pretty cool when i last talked to her!!!",
+    date: "30.12",
+    likes: 1,
+  },
 ];
