@@ -550,13 +550,13 @@ export function FriendsWallSection({
                   Your Message for Monika *
                 </label>
                 <span className="type-mono text-[11px] text-muted-foreground">
-                  {text.length} / 360
+                  {text.length} / 2500
                 </span>
               </div>
               <textarea
                 id="wish-text"
                 rows={4}
-                maxLength={360}
+                maxLength={2500}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Write a sweet message, inside joke, or birthday wish (English or Italiano)..."
@@ -583,16 +583,19 @@ export function FriendsWallSection({
         </div>
       )}
 
-      {/* Friends' Wishes Grid — All 5 Real Friends' Messages Permanently Visible */}
+      {/* Friends' Wishes Grid — Real Friends' Messages Permanently Visible */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         {filteredMessages.map((msg) => {
           const liked = !!likedIds[msg.id];
           const accentColor = getInkAccent(msg.ink);
+          const isWideLetter = msg.isLongLetter || msg.message.length > 500;
           return (
             <article
               key={msg.id}
               data-wish-id={msg.id}
-              className="riso-glass-panel riso-glass-interactive p-6 flex flex-col justify-between gap-5"
+              className={`riso-glass-panel riso-glass-interactive p-6 flex flex-col justify-between gap-5 ${
+                isWideLetter ? "md:col-span-2" : ""
+              }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -630,7 +633,13 @@ export function FriendsWallSection({
                 </div>
               </div>
 
-              <p className="type-body leading-relaxed flex-1">&ldquo;{msg.message}&rdquo;</p>
+              <p
+                className={`type-body leading-relaxed flex-1 whitespace-pre-line ${
+                  isWideLetter ? "max-w-[70ch]" : ""
+                }`}
+              >
+                {msg.isLongLetter ? msg.message : <>&ldquo;{msg.message}&rdquo;</>}
+              </p>
 
               <div
                 className="pt-3.5 border-t border-dashed flex items-center justify-between gap-2"
